@@ -7,40 +7,38 @@ import { reel } from '../../content/media'
 import './Showreel.css'
 
 const START_SCALE = 0.62
-const RADIUS = 24
 
-function chapterAt(t) {
-  let i = 0
-  reel.chapters.forEach((c, idx) => {
-    if (t >= c.start) i = idx
-  })
-  return i
-}
+const chapterAt = (t) => Math.max(0, reel.chapters.findLastIndex((c) => t >= c.start))
 
-/** Chapter buttons under (or over) the reel, with a live progress line. */
-function Chapters({ videoRef, active, setActive, playing }) {
+/** Chapter buttons under the reel, with a live progress line for the current one. */
+function Chapters({ videoRef, playing }) {
+  const [active, setActive] = useState(0)
   const bars = useRef([])
 
   useEffect(() => {
     if (!playing) return undefined
     let raf
+    let shown = -1
     const tick = () => {
       const v = videoRef.current
       if (v) {
         const t = v.currentTime
         const i = chapterAt(t)
-        setActive(i)
+        if (i !== shown) {
+          if (bars.current[shown]) bars.current[shown].style.transform = 'scaleX(0)'
+          shown = i
+          setActive(i)
+        }
         const c = reel.chapters[i]
-        const end = reel.chapters[i + 1]?.start ?? reel.duration
-        bars.current.forEach((bar, idx) => {
-          if (bar) bar.style.transform = `scaleX(${idx === i ? Math.min(1, (t - c.start) / (end - c.start)) : 0})`
-        })
+        const end = reel.chapters[i + 1]?.start ?? v.duration
+        const bar = bars.current[i]
+        if (bar) bar.style.transform = `scaleX(${Math.min(1, (t - c.start) / (end - c.start))})`
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [playing, videoRef, setActive])
+  }, [playing, videoRef])
 
   const seek = (c) => {
     const v = videoRef.current
@@ -78,14 +76,11 @@ export default function Showreel() {
   const reduced = usePrefersReducedMotion()
   const wide = useMediaQuery('(min-width: 900px)')
   const cinematic = wide && !reduced
-  const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
 
   // The card grows from a framed preview to a large player while the stage is pinned.
   const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end end'] })
   const scale = useTransform(scrollYProgress, [0, 0.5], [START_SCALE, 1])
-  // Divide by scale so the on-screen corner radius stays constant.
-  const radius = useTransform(scale, (s) => RADIUS / s)
 
   const player = (
     <AutoVideo
@@ -118,21 +113,19 @@ export default function Showreel() {
         <div ref={stage} className="reel__stage">
           <div className="reel__sticky">
             <div className="container reel__area">
-              <div className="reel__box">
-                <motion.div className="reel__card" style={{ scale, borderRadius: radius }}>
-                  {player}
-                </motion.div>
-              </div>
+              <motion.div className="reel__card" style={{ scale }}>
+                {player}
+              </motion.div>
             </div>
             <div className="container reel__dock">
-              <Chapters videoRef={videoRef} active={active} setActive={setActive} playing={playing} />
+              <Chapters videoRef={videoRef} playing={playing} />
             </div>
           </div>
         </div>
       ) : (
         <div className="container reel__static">
           <Reveal className="reel__frame">{player}</Reveal>
-          <Chapters videoRef={videoRef} active={active} setActive={setActive} playing={playing} />
+          <Chapters videoRef={videoRef} playing={playing} />
         </div>
       )}
     </section>

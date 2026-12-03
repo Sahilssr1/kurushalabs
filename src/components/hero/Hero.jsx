@@ -79,7 +79,7 @@ export default function Hero() {
   const frameloop = !inView ? 'never' : reduced ? 'demand' : 'always'
 
   return (
-    <section ref={section} className="hero grain" aria-labelledby="hero-title">
+    <section ref={section} className="hero" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__grid" />
         <div className="hero__spot" />

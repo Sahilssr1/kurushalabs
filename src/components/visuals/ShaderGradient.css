@@ -1,0 +1,8 @@
+.shader {
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.shader.is-ready {
+  opacity: 1;
+}

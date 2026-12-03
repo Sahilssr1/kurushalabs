@@ -1,36 +1,37 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { animate, useInView } from 'framer-motion'
 import { usePrefersReducedMotion } from '../../hooks/useMedia'
+import { EASE } from '../../lib/motion'
 
-const pad = (n, digits) => String(Math.round(n)).padStart(digits, '0')
+const pad = (n) => String(Math.round(n)).padStart(2, '0')
 
 /** Counts up to a real value when it scrolls into view. Renders the final value without JS. */
-export default function CountUp({ value, digits = 2, duration = 1.4, className = '' }) {
+export default function CountUp({ value, className = '' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
   const reduced = usePrefersReducedMotion()
 
   // Start from zero (before paint) so the count is visible when it runs.
   useLayoutEffect(() => {
-    if (!reduced && ref.current) ref.current.textContent = pad(0, digits)
-  }, [reduced, digits])
+    if (!reduced && ref.current) ref.current.textContent = pad(0)
+  }, [reduced])
 
   useEffect(() => {
     const el = ref.current
     if (!el || reduced || !inView) return undefined
     const controls = animate(0, value, {
-      duration,
-      ease: [0.16, 1, 0.3, 1],
+      duration: 1.4,
+      ease: EASE,
       onUpdate: (v) => {
-        el.textContent = pad(v, digits)
+        el.textContent = pad(v)
       },
     })
     return () => controls.stop()
-  }, [inView, reduced, value, digits, duration])
+  }, [inView, reduced, value])
 
   return (
     <span ref={ref} className={className}>
-      {pad(value, digits)}
+      {pad(value)}
     </span>
   )
 }

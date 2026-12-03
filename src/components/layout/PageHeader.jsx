@@ -6,7 +6,7 @@ import './PageHeader.css'
 /** Hero for inner pages: label, two-part title (second part in serif), lead. */
 export default function PageHeader({ label, title, accent, lead, children }) {
   return (
-    <header className="page-header grain">
+    <header className="page-header">
       <div className="page-header__grid" aria-hidden="true" />
       <div className="container">
         <motion.p

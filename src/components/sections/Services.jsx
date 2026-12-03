@@ -50,7 +50,7 @@ export default function Services() {
       <div className="container">
         <div className="section-head">
           <div className="section-head__title">
-            <p className="label">03 — Our Services</p>
+            <p className="label">Our services</p>
             <h2 id="services-title" className="h2">
               <SplitText text="Engineering services," />
               <br />

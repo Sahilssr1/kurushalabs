@@ -1,33 +1,17 @@
-import ilAvif800 from '../../assets/products/influencer-league-800.avif'
-import ilAvif1600 from '../../assets/products/influencer-league-1600.avif'
-import ilWebp800 from '../../assets/products/influencer-league-800.webp'
-import ilWebp1600 from '../../assets/products/influencer-league-1600.webp'
-import mdAvif800 from '../../assets/products/mangadrifter-800.avif'
-import mdAvif1600 from '../../assets/products/mangadrifter-1600.avif'
-import mdWebp800 from '../../assets/products/mangadrifter-800.webp'
-import mdWebp1600 from '../../assets/products/mangadrifter-1600.webp'
-import arAvif800 from '../../assets/products/airesumecv-800.avif'
-import arAvif1600 from '../../assets/products/airesumecv-1600.avif'
-import arWebp800 from '../../assets/products/airesumecv-800.webp'
-import arWebp1600 from '../../assets/products/airesumecv-1600.webp'
 import AutoVideo from '../media/AutoVideo'
+import Picture from '../media/Picture'
+import { clips, shots } from '../../content/media'
 import './ProductShot.css'
 
-// Real screenshots of the live products (from kurusalabs.in), as AVIF + WebP.
-const SHOTS = {
-  'influencer-league': { avif: [ilAvif800, ilAvif1600], webp: [ilWebp800, ilWebp1600], w: 1600, h: 786 },
-  mangadrifter: { avif: [mdAvif800, mdAvif1600], webp: [mdWebp800, mdWebp1600], w: 1600, h: 757 },
-  airesumecv: { avif: [arAvif800, arAvif1600], webp: [arWebp800, arWebp1600], w: 1600, h: 749 },
-}
-
-const set = ([a, b]) => `${a} 800w, ${b} 1600w`
+const SIZES = '(min-width: 1000px) 58vw, 100vw'
 
 /**
- * A product framed as a minimal browser window: a looping screen recording
- * when one exists, otherwise the screenshot.
+ * A live product framed as a minimal browser window: its looping screen
+ * recording when one exists, otherwise its screenshot.
  */
-export default function ProductShot({ image, clip, domain, alt, sizes = '(min-width: 1000px) 58vw, 100vw' }) {
-  const shot = SHOTS[image]
+export default function ProductShot({ slug, title, domain }) {
+  const clip = clips[slug]
+  const shot = shots[slug]
   if (!shot && !clip) return null
   return (
     <figure className="shot">
@@ -39,22 +23,9 @@ export default function ProductShot({ image, clip, domain, alt, sizes = '(min-wi
         </span>
       </div>
       {clip ? (
-        <AutoVideo clip={clip} label={alt} sizes={sizes} />
+        <AutoVideo clip={clip} label={`${title} — screen recording of the live product`} sizes={SIZES} />
       ) : (
-        <picture>
-          <source type="image/avif" srcSet={set(shot.avif)} sizes={sizes} />
-          <img
-            className="shot__img"
-            src={shot.webp[0]}
-            srcSet={set(shot.webp)}
-            sizes={sizes}
-            width={shot.w}
-            height={shot.h}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
+        <Picture image={shot} sizes={SIZES} alt={`${title} — live product screenshot`} className="shot__img" />
       )}
     </figure>
   )

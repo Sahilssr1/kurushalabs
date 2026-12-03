@@ -4,7 +4,7 @@ import { SplitText } from '../ui/Reveal'
 import { process } from '../../content/company'
 import './Approach.css'
 
-export default function Approach({ label = '04 — Our Approach' }) {
+export default function Approach() {
   const root = useRef(null)
   const track = useRef(null)
 
@@ -61,7 +61,7 @@ export default function Approach({ label = '04 — Our Approach' }) {
       <div className="approach__pin">
         <div className="container approach__head">
           <div>
-            <p className="label">{label}</p>
+            <p className="label">Our approach</p>
             <h2 id="approach-title" className="h2 approach__title">
               <SplitText text="From First Idea to" />{' '}
               <SplitText text="Scalable Product." className="serif" delay={0.15} />

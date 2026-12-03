@@ -6,7 +6,7 @@ import ShaderGradient from '../visuals/ShaderGradient'
 import { contact } from '../../content/site'
 import './CallToAction.css'
 
-export default function CallToAction({ label = '08 — Let’s Talk' }) {
+export default function CallToAction() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1])
@@ -33,7 +33,7 @@ export default function CallToAction({ label = '08 — Let’s Talk' }) {
             </span>
           </div>
 
-          <p className="label cta__label">{label}</p>
+          <p className="label cta__label">Let’s talk</p>
           <h2 id="cta-title" className="cta__title">
             <SplitText text="Have an Idea?" />
             <br />

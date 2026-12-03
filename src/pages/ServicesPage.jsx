@@ -53,8 +53,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Approach label="Our approach" />
-      <CallToAction label="Let’s talk" />
+      <Approach />
+      <CallToAction />
     </>
   )
 }

@@ -35,14 +35,14 @@
 }
 
 .footer__cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 2.5rem 1.5rem;
 }
-@media (min-width: 760px) {
-  .footer__cols {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+/* Columns wrap from their content: a column never shrinks below its longest
+   word, so the email addresses drop to their own row only when they must. */
+.footer__cols > * {
+  flex: 1 1 8rem;
 }
 .footer__heading {
   margin-bottom: 1.1rem;
@@ -72,12 +72,6 @@
   font-size: 0.9rem;
   color: var(--text-dim);
   overflow-wrap: break-word;
-}
-/* Emails need a full row on phones rather than breaking mid-address */
-@media (max-width: 759px) {
-  .footer__col--contact {
-    grid-column: 1 / -1;
-  }
 }
 .footer__socials {
   margin-top: 1.4rem;

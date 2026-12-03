@@ -66,7 +66,7 @@ export default function Footer() {
                 <li><Link to="/contact">Contact</Link></li>
               </ul>
             </nav>
-            <div className="footer__col--contact">
+            <div>
               <h3 className="footer__heading">Contact</h3>
               <address className="footer__contact">
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>

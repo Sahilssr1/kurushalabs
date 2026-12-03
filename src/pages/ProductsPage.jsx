@@ -92,7 +92,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <CallToAction label="Let’s talk" />
+      <CallToAction />
     </>
   )
 }

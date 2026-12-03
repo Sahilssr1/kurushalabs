@@ -32,7 +32,7 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).
 - Product media (`src/assets/media`, `gallery`, `products/*-mobile-*`) is captured from the live sites.
-  The showreel's chapter times in `media.js` must match the video edit if the reel is re-cut.
+  If the showreel is re-cut, update the chapter `start` times and `XFADE` in `media.js` to match the edit.
 
 ## Architecture
 
@@ -54,7 +54,9 @@ out of those groups so it only loads with the lazy hero scene (`HeroScene.jsx`).
   autoplay) must check `usePrefersReducedMotion()` themselves.
 - **Raw WebGL** (`visuals/ShaderGradient.jsx`) for the CTA gradient; **R3F** for the hero scene. Both
   pause off-screen and dispose GPU resources on unmount.
-- Shared easing is `EASE` in `lib/motion.js`; media-query hooks are in `hooks/useMedia.js`.
+- Shared easing is `EASE` in `lib/motion.js`. Media-query, page-visibility (`usePageVisible`) and
+  hover-motion (`useHoverMotion`) hooks are in `hooks/useMedia.js`; use framer-motion's `useInView`
+  rather than hand-written IntersectionObservers.
 
 ### Routing, scrolling and hash links
 
@@ -68,14 +70,16 @@ that affect height, `ScrollTrigger.refresh()` is needed for pinned sections to s
 `media/AutoVideo.jsx` is the only way video is rendered: it attaches the source near the viewport, plays
 only while ≥20% visible and the tab is visible, uses the 360p encode on phones, shows the poster to
 reduced-motion/Save-Data users, and always renders a pause/play button (WCAG 2.2.2). Elements with
-`data-cursor="Label"` get the desktop cursor bubble from `ui/CursorLabel.jsx`. Images use `<picture>`
-with AVIF + WebP `srcset`s built in `content/media.js` via `import.meta.glob`.
+`data-cursor="Label"` get the desktop cursor bubble from `ui/CursorLabel.jsx`. Images render through
+`media/Picture.jsx` (AVIF + WebP `srcset`s) from the sets that `responsive()` in `content/media.js` builds
+via `import.meta.glob`. The /products gallery data lives in `content/gallery.js` so it stays out of the
+main bundle.
 
 ### Sections and pages
 
-Home composes the sections in `components/sections/` in order; their labels are numbered for Home
-("04 — Our Approach") and take a `label` prop so other pages (About, Services, Products) pass
-unnumbered labels. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
+Home composes the sections in `components/sections/` in order and the inner pages reuse them. Section
+labels are plain text (no "01 —" numbering); only `Intro` and `Projects` take a `label` prop, for
+page-specific wording. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
 crawler defaults and JSON-LD) instead of rendering new ones.
 
 ### Styling
@@ -83,4 +87,6 @@ crawler defaults and JSON-LD) instead of rendering new ones.
 Plain CSS, one file per component, imported by the component. Design tokens (colours, type scale,
 spacing, easing) are CSS custom properties in `styles/global.css`. `.section--paper` switches to the
 light editorial palette and redefines `--accent` to a darker violet for contrast; use
-`rgba(var(--accent-rgb), a)` rather than hard-coded violet values.
+`rgba(var(--accent-rgb), a)` rather than hard-coded violet values. When two `.section`s on the same
+background are adjacent, a rule in `global.css` drops the second one's top padding, so don't add
+per-pair spacing overrides.

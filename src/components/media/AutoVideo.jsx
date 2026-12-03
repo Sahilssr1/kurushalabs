@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
-import { useMediaQuery, usePrefersReducedMotion } from '../../hooks/useMedia'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useInView } from 'framer-motion'
+import Picture from './Picture'
+import { useIsMobile, usePageVisible, usePrefersReducedMotion } from '../../hooks/useMedia'
 import './AutoVideo.css'
 
 const saveData = () => typeof navigator !== 'undefined' && navigator.connection?.saveData === true
@@ -12,124 +14,51 @@ const saveData = () => typeof navigator !== 'undefined' && navigator.connection?
  * - reduced-motion and Save-Data users see the poster and can press play,
  * - a visible pause/play control satisfies WCAG 2.2.2.
  */
-export default function AutoVideo({
-  clip,
-  label,
-  className = '',
-  sizes = '100vw',
-  videoRef: outerRef,
-  eagerPoster = false,
-  onState,
-}) {
+export default function AutoVideo({ clip, label, sizes = '100vw', videoRef: outerRef, onState }) {
   const wrap = useRef(null)
   const innerRef = useRef(null)
   const reduced = usePrefersReducedMotion()
-  const small = useMediaQuery('(max-width: 767px)')
-  const [attached, setAttached] = useState(false)
+  const small = useIsMobile()
+  const near = useInView(wrap, { once: true, margin: '400px 0px' })
+  const visible = useInView(wrap, { amount: 0.2 })
+  const pageVisible = usePageVisible()
+  // null = follow the autoplay policy; true/false = the viewer pressed play/pause.
+  const [intent, setIntent] = useState(null)
   const [playing, setPlaying] = useState(false)
-  const userPaused = useRef(false)
-  const visible = useRef(false)
-  const wantPlay = useRef(false)
+
   const autoplay = !reduced && !saveData()
+  // Once the source is attached it stays attached, so pausing never drops the video.
+  const [attached, setAttached] = useState(false)
+  if (!attached && (intent === true || (autoplay && near))) setAttached(true)
+  const shouldPlay = attached && (intent ?? autoplay) && visible && pageVisible
 
-  const setRef = (el) => {
-    innerRef.current = el
-    if (outerRef) outerRef.current = el
+  useEffect(() => {
+    const v = innerRef.current
+    if (!v) return
+    if (shouldPlay && v.paused) v.play().catch(() => {})
+    else if (!shouldPlay && !v.paused) v.pause()
+  }, [shouldPlay])
+
+  const setRef = useCallback(
+    (el) => {
+      innerRef.current = el
+      if (outerRef) outerRef.current = el
+    },
+    [outerRef],
+  )
+  const report = (state) => {
+    setPlaying(state)
+    onState?.(state)
   }
 
-  // Attach the source shortly before the clip scrolls into view.
-  useEffect(() => {
-    const el = wrap.current
-    if (!el || attached) return undefined
-    if (!autoplay) return undefined
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setAttached(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '400px 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [attached, autoplay])
-
-  // Play while visible; pause when scrolled away or the tab is hidden.
-  useEffect(() => {
-    const el = wrap.current
-    if (!el) return undefined
-    const sync = () => {
-      const v = innerRef.current
-      if (!v) return
-      const shouldPlay = visible.current && !document.hidden && !userPaused.current && (autoplay || wantPlay.current)
-      if (shouldPlay && v.paused) v.play().catch(() => {})
-      else if (!shouldPlay && !v.paused) v.pause()
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        visible.current = e.isIntersecting
-        sync()
-      },
-      { threshold: 0.2 },
-    )
-    io.observe(el)
-    document.addEventListener('visibilitychange', sync)
-    const v = innerRef.current
-    v?.addEventListener('loadeddata', sync)
-    return () => {
-      io.disconnect()
-      document.removeEventListener('visibilitychange', sync)
-      v?.removeEventListener('loadeddata', sync)
-    }
-  }, [attached, autoplay])
-
-  useEffect(() => {
-    onState?.(playing)
-  }, [playing, onState])
-
-  const toggle = () => {
-    const v = innerRef.current
-    if (playing && v) {
-      userPaused.current = true
-      v.pause()
-      return
-    }
-    userPaused.current = false
-    wantPlay.current = true
-    if (!attached) {
-      setAttached(true)
-      return
-    }
-    v?.play().catch(() => {})
-  }
-
-  // A play request made before the source was attached runs once it loads.
-  useEffect(() => {
-    if (attached && wantPlay.current && !userPaused.current) innerRef.current?.play().catch(() => {})
-  }, [attached])
-
-  const poster = clip.poster
   return (
     <div
       ref={wrap}
-      className={`av ${playing ? 'av--playing' : ''} ${className}`}
+      className={`av ${playing ? 'av--playing' : ''}`}
       data-cursor={playing ? 'Pause' : 'Play'}
-      onClick={toggle}
+      onClick={() => setIntent(!playing)}
     >
-      <picture className="av__poster">
-        <source type="image/avif" srcSet={poster.avif} sizes={sizes} />
-        <img
-          src={poster.src}
-          srcSet={poster.webp}
-          sizes={sizes}
-          width={poster.w}
-          height={poster.h}
-          alt=""
-          loading={eagerPoster ? 'eager' : 'lazy'}
-          decoding="async"
-        />
-      </picture>
+      <Picture image={clip.poster} sizes={sizes} className="av__poster" />
       {attached && (
         <video
           ref={setRef}
@@ -141,22 +70,14 @@ export default function AutoVideo({
           preload="auto"
           disablePictureInPicture
           aria-label={label}
-          onPlaying={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onPlay={() => {
-            userPaused.current = false
-          }}
+          onPlaying={() => report(true)}
+          onPause={() => report(false)}
+          // Playback started elsewhere (e.g. a showreel chapter) counts as a play request.
+          onPlay={() => setIntent(true)}
         />
       )}
-      <button
-        type="button"
-        className="av__toggle"
-        onClick={(e) => {
-          e.stopPropagation()
-          toggle()
-        }}
-        aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}
-      >
+      {/* The click bubbles to the wrapper, which toggles. */}
+      <button type="button" className="av__toggle" aria-label={`${playing ? 'Pause' : 'Play'} ${label}`}>
         <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
           {playing ? (
             <path d="M4.5 3h2.2v10H4.5zM9.3 3h2.2v10H9.3z" fill="currentColor" />

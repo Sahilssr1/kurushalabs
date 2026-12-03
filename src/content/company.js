@@ -47,9 +47,8 @@ export const technologies = [
 
 /**
  * Live products — Kurusha Labs' own platforms, as described on kurusalabs.in.
- * `image` matches a screenshot set in src/assets/products/ (see
- * src/components/visuals/ProductShot.jsx). Marketing statistics from the old
- * site are deliberately left out.
+ * Their recordings and screenshots are keyed by `slug` in content/media.js.
+ * Marketing statistics from the old site are deliberately left out.
  */
 export const projects = [
   {
@@ -67,7 +66,6 @@ export const projects = [
       'A full-stack SaaS marketplace that combines creator audience audits, automated milestone escrow and verified campaign ROI attribution.',
     capabilities: ['Audience verification & fake-follower audits', 'Milestone-based escrow contracts', 'Real-time campaign attribution'],
     stack: ['Next.js', 'Node.js', 'Cloud SQL', 'Vertex AI', 'Vision API'],
-    image: 'influencer-league',
   },
   {
     slug: 'mangadrifter',
@@ -84,7 +82,6 @@ export const projects = [
       'Progressive image streaming, instant chapter pre-caching and cloud-synchronised reading history.',
     capabilities: ['Progressive image streaming', 'Chapter pre-caching', 'Synced reading history'],
     stack: ['Next.js', 'Edge CDN', 'Cloud Storage', 'PWA'],
-    image: 'mangadrifter',
   },
   {
     slug: 'airesumecv',
@@ -101,6 +98,5 @@ export const projects = [
       'An LLM-driven document engine that structures and scores content, then deterministically renders print-ready PDFs.',
     capabilities: ['LLM content structuring', 'ATS scoring', 'Deterministic PDF rendering'],
     stack: ['Generative AI', 'Next.js', 'Cloud Storage', 'Serverless PDF'],
-    image: 'airesumecv',
   },
 ]

@@ -18,7 +18,14 @@ const PILLARS = [
   { k: 'Deliver', t: 'Cloud, integration and transformation work that keeps technology moving forward.' },
 ]
 
-export default function Intro({ label = '01 — Company' }) {
+// Counts derived from the real content, so they can never drift from it.
+const STATS = [
+  { to: '/products#live', value: projects.length, text: 'Live products' },
+  { to: '/products', value: products.length, text: 'Product lines' },
+  { to: '/services', value: services.length, text: 'Service disciplines' },
+]
+
+export default function Intro({ label = 'Company' }) {
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
 
@@ -60,18 +67,12 @@ export default function Intro({ label = '01 — Company' }) {
         <div className="intro__body">
           <div className="intro__aside">
             <Reveal className="intro__split">
-              <Link to="/products#live" className="intro__split-item">
-                <CountUp className="intro__split-num" value={projects.length} />
-                <span>Live products</span>
-              </Link>
-              <Link to="/products" className="intro__split-item">
-                <CountUp className="intro__split-num" value={products.length} />
-                <span>Product lines</span>
-              </Link>
-              <Link to="/services" className="intro__split-item">
-                <CountUp className="intro__split-num" value={services.length} />
-                <span>Service disciplines</span>
-              </Link>
+              {STATS.map((s) => (
+                <Link key={s.to} to={s.to} className="intro__split-item">
+                  <CountUp className="intro__split-num" value={s.value} />
+                  <span>{s.text}</span>
+                </Link>
+              ))}
             </Reveal>
           </div>
 

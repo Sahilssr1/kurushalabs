@@ -65,7 +65,7 @@ export default function Products({ showHead = true }) {
         {showHead && (
           <div className="section-head">
             <div className="section-head__title">
-              <p className="label">02 — Products We Build</p>
+              <p className="label">Products we build</p>
               <h2 id="products-title" className="h2">
                 <SplitText text="Products engineered" />
                 <br />

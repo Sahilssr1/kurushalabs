@@ -5,7 +5,7 @@ import PhoneFrame from '../media/PhoneFrame'
 import { SplitText, Reveal } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
 import { projects } from '../../content/company'
-import { clips, phones } from '../../content/media'
+import { phones } from '../../content/media'
 import './Projects.css'
 
 function Project({ project, index }) {
@@ -30,12 +30,7 @@ function Project({ project, index }) {
         transition={{ duration: 1.4, ease: EASE }}
       >
         <motion.div className="project__frame" style={{ y }}>
-          <ProductShot
-            image={project.image}
-            clip={clips[project.slug]}
-            domain={project.domain}
-            alt={clips[project.slug] ? `${project.title} — screen recording of the live product` : `${project.title} — live product screenshot`}
-          />
+          <ProductShot slug={project.slug} title={project.title} domain={project.domain} />
         </motion.div>
         {phone && (
           <motion.div className="project__phone" style={{ y: phoneY }}>
@@ -91,7 +86,7 @@ function Project({ project, index }) {
   )
 }
 
-export default function Projects({ label = '07 — Featured Work', id = 'work' }) {
+export default function Projects({ label = 'Featured work', id = 'work' }) {
   if (!projects.length) return null
   return (
     <section id={id} className="section projects" aria-labelledby={`${id}-title`}>

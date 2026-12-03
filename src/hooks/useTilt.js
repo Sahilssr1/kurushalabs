@@ -1,14 +1,12 @@
 import { useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { useFinePointer, usePrefersReducedMotion } from './useMedia'
+import { useHoverMotion } from './useMedia'
 
 /**
  * Pointer-driven 3D tilt for cards. Also exposes the pointer position as
  * CSS custom properties (--px/--py) for spotlight effects.
  */
 export function useTilt(max = 6) {
-  const fine = useFinePointer()
-  const reduced = usePrefersReducedMotion()
-  const enabled = fine && !reduced
+  const enabled = useHoverMotion()
   const rx = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 })
   const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 })
   const rotateX = useTransform(rx, (v) => `${v}deg`)
