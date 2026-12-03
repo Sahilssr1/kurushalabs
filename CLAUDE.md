@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+npm install
+npm run dev       # Vite dev server
+npm run build     # production build → dist/
+npm run preview   # serve dist/ on :4173 (use this for visual/perf checks — dev mode is unminified)
+npm run lint      # oxlint (config: .oxlintrc.json)
+```
+
+There is no unit-test runner. Verification is done by building, running `npm run preview`, and driving
+the site with Playwright (Chromium is preinstalled in cloud sessions): check every route at desktop
+(1440×900) and phone (390×844) widths for page errors, horizontal overflow and screenshots, and re-check
+with `reducedMotion: 'reduce'`.
+
+`VITE_CONTACT_ENDPOINT` (see `.env.example`) makes the contact form POST JSON; without it the form opens
+a `mailto:` draft.
+
+Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, immutable caching for
+`/assets/*`). The custom domain www.kurusalabs.in is the canonical URL used in meta tags and the sitemap.
+
+## Content rules
+
+- All company-specific copy and data lives in `src/content/` (`site.js`, `products.js`, `services.js`,
+  `company.js`, `media.js`). Components render from these; don't hard-code copy in components.
+- The brand name is **Kurusha Labs**; the domains are kurusalabs.in / kurusalabs.com (no "h").
+- Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
+  products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
+  `null` until real ones exist (null entries are hidden).
+- Product media (`src/assets/media`, `gallery`, `products/*-mobile-*`) is captured from the live sites.
+  The showreel's chapter times in `media.js` must match the video edit if the reel is re-cut.
+
+## Architecture
+
+React 19 + Vite 8 (rolldown) SPA with react-router. `App.jsx` wraps every route in `PageTransition`
+inside `AnimatePresence`; Home is in the main bundle, all other pages are `React.lazy` chunks.
+`vite.config.js` splits long-lived vendor chunks (`react`, `motion`, `scroll`); three.js/R3F must stay
+out of those groups so it only loads with the lazy hero scene (`HeroScene.jsx`).
+
+### Animation — one system per element
+
+- **Lenis** (`layout/SmoothScroll.jsx`) smooth-scrolls the native document and is driven by GSAP's
+  ticker, calling `ScrollTrigger.update` on scroll. The instance is shared via `lenisContext.js`
+  (`useLenis()`); it is `null` for reduced-motion users, so always handle the no-Lenis path.
+- **GSAP ScrollTrigger** (`lib/gsap.js` registers the plugin) is used only for scrubbed/pinned work:
+  the Intro word scrub and the pinned horizontal Approach timeline (desktop, `gsap.matchMedia`).
+- **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText`, `Reveal`), parallax via `useScroll`,
+  page/menu transitions, the Showreel expansion and the velocity gallery. `MotionConfig
+  reducedMotion="user"` is set globally, but hand-rolled loops (rAF, `useAnimationFrame`, WebGL, video
+  autoplay) must check `usePrefersReducedMotion()` themselves.
+- **Raw WebGL** (`visuals/ShaderGradient.jsx`) for the CTA gradient; **R3F** for the hero scene. Both
+  pause off-screen and dispose GPU resources on unmount.
+- Shared easing is `EASE` in `lib/motion.js`; media-query hooks are in `hooks/useMedia.js`.
+
+### Routing, scrolling and hash links
+
+`PageTransition` resets scroll on route change and resolves `#hash` targets by retrying until the lazy
+route has rendered, then calls `lenis.resize()` and `ScrollTrigger.refresh()`. Anchor offsets come only
+from CSS `scroll-margin-top` (Lenis honours it) — don't add a second offset in JS. After layout changes
+that affect height, `ScrollTrigger.refresh()` is needed for pinned sections to stay aligned.
+
+### Media
+
+`media/AutoVideo.jsx` is the only way video is rendered: it attaches the source near the viewport, plays
+only while ≥20% visible and the tab is visible, uses the 360p encode on phones, shows the poster to
+reduced-motion/Save-Data users, and always renders a pause/play button (WCAG 2.2.2). Elements with
+`data-cursor="Label"` get the desktop cursor bubble from `ui/CursorLabel.jsx`. Images use `<picture>`
+with AVIF + WebP `srcset`s built in `content/media.js` via `import.meta.glob`.
+
+### Sections and pages
+
+Home composes the sections in `components/sections/` in order; their labels are numbered for Home
+("04 — Our Approach") and take a `label` prop so other pages (About, Services, Products) pass
+unnumbered labels. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
+crawler defaults and JSON-LD) instead of rendering new ones.
+
+### Styling
+
+Plain CSS, one file per component, imported by the component. Design tokens (colours, type scale,
+spacing, easing) are CSS custom properties in `styles/global.css`. `.section--paper` switches to the
+light editorial palette and redefines `--accent` to a darker violet for contrast; use
+`rgba(var(--accent-rgb), a)` rather than hard-coded violet values.

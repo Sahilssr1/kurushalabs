@@ -20,7 +20,7 @@ function Row({ items, reverse }) {
   )
 }
 
-export default function TechStack() {
+export default function TechStack({ label = '06 — Technology Stack' }) {
   const half = Math.ceil(technologies.length / 2)
   const groups = technologies.reduce((acc, t) => {
     ;(acc[t.group] ||= []).push(t.name)
@@ -32,7 +32,7 @@ export default function TechStack() {
       <div className="container">
         <div className="section-head">
           <div className="section-head__title">
-            <p className="label">06 — Technology Stack</p>
+            <p className="label">{label}</p>
             <h2 id="tech-title" className="h2">
               <SplitText text="Proven tools," /> <SplitText text="chosen deliberately." className="serif" delay={0.1} />
             </h2>

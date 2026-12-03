@@ -19,11 +19,11 @@ export default function About() {
         accent="company at heart."
         lead="We build our own products and partner with businesses to build theirs — with the same standards for design, engineering and long-term ownership."
       />
-      <Intro />
-      <Approach />
-      <WhyUs />
-      <TechStack />
-      <CallToAction />
+      <Intro label="Who we are" />
+      <Approach label="Our approach" />
+      <WhyUs label="Why Kurusha Labs" />
+      <TechStack label="Technology stack" />
+      <CallToAction label="Let’s talk" />
     </>
   )
 }

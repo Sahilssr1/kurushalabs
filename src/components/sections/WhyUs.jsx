@@ -4,12 +4,12 @@ import { EASE } from '../../lib/motion'
 import { principles } from '../../content/company'
 import './WhyUs.css'
 
-export default function WhyUs() {
+export default function WhyUs({ label = '05 — Why Kurusha Labs' }) {
   return (
     <section id="why" className="section section--paper why" aria-labelledby="why-title">
       <div className="container">
         <div className="why__head">
-          <p className="label">05 — Why Kurusha Labs</p>
+          <p className="label">{label}</p>
           <h2 id="why-title" className="why__title">
             <SplitText text="Built like a product company." />
             <br />

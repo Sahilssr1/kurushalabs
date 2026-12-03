@@ -18,7 +18,7 @@ const PILLARS = [
   { k: 'Deliver', t: 'Cloud, integration and transformation work that keeps technology moving forward.' },
 ]
 
-export default function Intro() {
+export default function Intro({ label = '01 — Company' }) {
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
 
@@ -48,7 +48,7 @@ export default function Intro() {
     <section id="intro" ref={ref} className="section section--paper intro" aria-labelledby="intro-title">
       <div className="container">
         <div className="intro__top">
-          <p className="label">01 — Company</p>
+          <p className="label">{label}</p>
           <h2 id="intro-title" className="intro__title">
             <SplitText text="Technology That" />
             <br />
@@ -64,12 +64,10 @@ export default function Intro() {
                 <CountUp className="intro__split-num" value={projects.length} />
                 <span>Live products</span>
               </Link>
-              <span className="intro__split-plus" aria-hidden="true">+</span>
               <Link to="/products" className="intro__split-item">
                 <CountUp className="intro__split-num" value={products.length} />
                 <span>Product lines</span>
               </Link>
-              <span className="intro__split-plus" aria-hidden="true">+</span>
               <Link to="/services" className="intro__split-item">
                 <CountUp className="intro__split-num" value={services.length} />
                 <span>Service disciplines</span>

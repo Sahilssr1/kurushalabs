@@ -157,4 +157,14 @@
   .step__num {
     font-size: clamp(4.5rem, 3rem + 3vw, 7rem);
   }
+  .step__title {
+    margin-top: 1.25rem;
+    font-size: clamp(1.6rem, 1.1rem + 1vw, 2.2rem);
+  }
+  .step__text {
+    margin-top: 0.5rem;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    max-width: 30ch;
+  }
 }

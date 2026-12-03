@@ -6,7 +6,8 @@ import { useMediaQuery, usePrefersReducedMotion } from '../../hooks/useMedia'
 import { reel } from '../../content/media'
 import './Showreel.css'
 
-const START_SCALE = 0.6
+const START_SCALE = 0.62
+const RADIUS = 24
 
 function chapterAt(t) {
   let i = 0
@@ -80,19 +81,18 @@ export default function Showreel() {
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(false)
 
-  // Card opens from a framed preview to full-bleed while the stage is pinned.
+  // The card grows from a framed preview to a large player while the stage is pinned.
   const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end end'] })
-  const scale = useTransform(scrollYProgress, [0, 0.55], [START_SCALE, 1])
-  const radius = useTransform(scrollYProgress, [0, 0.55], [28 / START_SCALE, 0])
-  const capOpacity = useTransform(scrollYProgress, [0.35, 0.55], [0, 1])
-  const scrim = useTransform(scrollYProgress, [0.3, 0.6], [0, 1])
+  const scale = useTransform(scrollYProgress, [0, 0.5], [START_SCALE, 1])
+  // Divide by scale so the on-screen corner radius stays constant.
+  const radius = useTransform(scale, (s) => RADIUS / s)
 
   const player = (
     <AutoVideo
       clip={reel}
       videoRef={videoRef}
       label="Showreel of Influencer League, MangaDrifter and AiResumeCV"
-      sizes="100vw"
+      sizes="(min-width: 1440px) 1352px, 100vw"
       onState={setPlaying}
     />
   )
@@ -117,15 +117,14 @@ export default function Showreel() {
       {cinematic ? (
         <div ref={stage} className="reel__stage">
           <div className="reel__sticky">
-            <motion.div className="reel__card" style={{ scale, borderRadius: radius }}>
-              {player}
-              <motion.div className="reel__scrim" style={{ opacity: scrim }} aria-hidden="true" />
-            </motion.div>
-            <motion.p className="reel__caption" style={{ opacity: capOpacity }}>
-              <span className="reel__rec" aria-hidden="true" />
-              Captured from the live products
-            </motion.p>
-            <div className="reel__dock container">
+            <div className="container reel__area">
+              <div className="reel__box">
+                <motion.div className="reel__card" style={{ scale, borderRadius: radius }}>
+                  {player}
+                </motion.div>
+              </div>
+            </div>
+            <div className="container reel__dock">
               <Chapters videoRef={videoRef} active={active} setActive={setActive} playing={playing} />
             </div>
           </div>

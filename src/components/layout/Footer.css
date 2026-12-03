@@ -71,7 +71,13 @@
   font-style: normal;
   font-size: 0.9rem;
   color: var(--text-dim);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* Emails need a full row on phones rather than breaking mid-address */
+@media (max-width: 759px) {
+  .footer__col--contact {
+    grid-column: 1 / -1;
+  }
 }
 .footer__socials {
   margin-top: 1.4rem;
