@@ -112,12 +112,12 @@ export default function Hero() {
           >
             <div className="glass__bar">
               <span className="glass__dots"><i /><i /><i /></span>
-              <span>release / main</span>
+              <span>kurusha / production</span>
             </div>
             <ul className="deploy">
-              <li><span className="deploy__ok" />interface<em>live</em></li>
-              <li><span className="deploy__ok" />api-gateway<em>live</em></li>
-              <li><span className="deploy__run" />ai-service<em>building</em></li>
+              <li><span className="deploy__ok" />influencerleague.in<em>live</em></li>
+              <li><span className="deploy__ok" />mangadrifter.com<em>live</em></li>
+              <li><span className="deploy__ok" />airesumcv.online<em>live</em></li>
             </ul>
             <div className="deploy__progress"><span /></div>
           </motion.div>

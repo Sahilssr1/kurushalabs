@@ -133,7 +133,16 @@ export default function Contact() {
             <div>
               <h2 className="contact__h">Email</h2>
               <a href={`mailto:${contact.email}`} className="contact__big link-arrow">{contact.email}</a>
+              {contact.emailAlt && (
+                <a href={`mailto:${contact.emailAlt}`} className="contact__alt">{contact.emailAlt}</a>
+              )}
             </div>
+            {contact.responseTime && (
+              <div>
+                <h2 className="contact__h">Response time</h2>
+                <p className="contact__big">{contact.responseTime}</p>
+              </div>
+            )}
             {contact.phone && (
               <div>
                 <h2 className="contact__h">Phone</h2>

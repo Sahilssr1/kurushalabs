@@ -103,7 +103,7 @@
   transition: stroke 0.5s calc(var(--i) * 30ms);
 }
 .pv-edge--hot {
-  stroke: rgba(255, 90, 31, 0.7);
+  stroke: rgba(var(--accent-rgb), 0.7);
   stroke-dasharray: 4 4;
   animation: dash 1.2s linear infinite;
 }

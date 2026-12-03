@@ -1,9 +1,9 @@
 /**
  * Product lines Kurusha Labs builds.
  *
- * These are the product *categories* from the company brief — not named,
- * shipped products. No real product details were available, so nothing here
- * claims a live product, customers or metrics.
+ * These are the product *lines* from the company brief. Where Kurusha Labs
+ * already runs a live product in a line, `live` names it (see `projects` in
+ * company.js for the full product details).
  *
  * To feature a real product, add an object with the same shape and set
  * `name` to the product's name, `category` to its product line and `href`
@@ -14,6 +14,7 @@
 export const products = [
   {
     slug: 'saas-platforms',
+    live: 'Influencer League',
     name: 'SaaS Platforms',
     category: 'Cloud Software',
     description:
@@ -23,6 +24,7 @@ export const products = [
   },
   {
     slug: 'ai-products',
+    live: 'AiResumeCV',
     name: 'AI-Powered Products',
     category: 'Intelligence',
     description:
@@ -32,6 +34,7 @@ export const products = [
   },
   {
     slug: 'web-applications',
+    live: 'MangaDrifter',
     name: 'Web Applications',
     category: 'Web',
     description:

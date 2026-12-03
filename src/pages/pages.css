@@ -8,6 +8,10 @@
 .jump__link {
   transition: color 0.3s, border-color 0.3s, background 0.3s;
 }
+.jump__link--live {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: var(--text);
+}
 .jump__link:hover {
   color: var(--ink);
   background: var(--text);
@@ -42,7 +46,7 @@
   border: 1px solid var(--line);
   background:
     radial-gradient(90% 80% at 80% 10%, rgba(159, 179, 255, 0.08), transparent 60%),
-    radial-gradient(70% 70% at 10% 100%, rgba(255, 90, 31, 0.08), transparent 60%),
+    radial-gradient(70% 70% at 10% 100%, rgba(var(--accent-rgb), 0.08), transparent 60%),
     var(--ink-2);
 }
 .detail__info {
@@ -185,6 +189,15 @@
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+.contact__alt {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+.contact__alt:hover {
+  color: var(--text);
+}
 .contact__socials {
   display: flex;
   flex-wrap: wrap;
@@ -326,4 +339,8 @@
 .contact__done p {
   color: var(--text-dim);
   max-width: 44ch;
+}
+
+.products-lines {
+  padding-top: 0;
 }

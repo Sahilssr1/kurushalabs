@@ -1,35 +1,35 @@
 /**
  * Kurusha Labs — global site content.
  *
- * EDIT ME: this file is the single source of truth for company details.
- * The original repository was empty and the live site could not be reached
- * while this redesign was built, so every value marked `VERIFY` must be
- * checked against the real company records before going live.
- *
- * Any social link left as `null` is hidden automatically.
+ * Single source of truth for company details. Contact details below were
+ * taken from the live site at kurusalabs.in. Social links are `null`
+ * because the live site lists none — any left as `null` are hidden.
  */
 
 export const company = {
   name: 'Kurusha Labs',
   shortName: 'Kurusha',
   domain: 'https://www.kurusalabs.in',
+  domains: ['kurusalabs.in', 'kurusalabs.com'],
   tagline: "Engineering Digital Products. Building What's Next.",
   description:
     'Kurusha Labs is a product engineering and technology company that designs, develops and scales digital products, custom software and intelligent technology solutions.',
-  founded: null, // VERIFY: e.g. 2024 — hidden when null
+  founded: 2026,
 }
 
 export const contact = {
-  email: 'hello@kurusalabs.in', // VERIFY: confirm the public enquiry address
-  phone: null, // VERIFY: e.g. '+91 00000 00000' — hidden when null
-  location: 'India', // VERIFY: city / full address
+  email: 'contact@kurusalabs.in',
+  emailAlt: 'contact@kurusalabs.com',
+  phone: null, // not published on the live site — hidden when null
+  location: 'Patna, Bihar, India',
+  responseTime: 'Within 24 hours (Mon–Sat, IST)',
   // Optional: a form endpoint (Formspree, Getform, your own API) that accepts
-  // a JSON POST. Set VITE_CONTACT_ENDPOINT in .env. Without it the contact
-  // form falls back to opening the visitor's email client.
+  // a JSON POST. Set VITE_CONTACT_ENDPOINT. Without it the contact form
+  // falls back to opening the visitor's email client.
   formEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || null,
 }
 
-// VERIFY: paste the real profile URLs. `null` entries are not rendered.
+// Add real profile URLs to show them in the header menu, footer and contact page.
 export const socials = [
   { label: 'LinkedIn', href: null },
   { label: 'GitHub', href: null },

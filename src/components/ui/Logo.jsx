@@ -1,21 +1,39 @@
 import { company } from '../../content/site'
+import logo96avif from '../../assets/brand/logo-96.avif'
+import logo96webp from '../../assets/brand/logo-96.webp'
+import logo192avif from '../../assets/brand/logo-192.avif'
+import logo192webp from '../../assets/brand/logo-192.webp'
+import logo384avif from '../../assets/brand/logo-384.avif'
+import logo384webp from '../../assets/brand/logo-384.webp'
 
-/** Kurusha Labs mark: a stem and two offset planes — layers of a product stack. */
-export function LogoMark({ size = 28 }) {
+/**
+ * The official Kurusha Labs logo (the violet "K" from kurusalabs.in),
+ * shown on its original light tile. `size` is the rendered size in px;
+ * the browser picks the best resolution and format (AVIF → WebP).
+ */
+export function LogoMark({ size = 34, className = '', eager = false }) {
+  const sizes = `${size}px`
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect x="4" y="4" width="5" height="24" rx="1.2" fill="currentColor" />
-      <path d="M12 16 24.5 4H29L16.5 16Z" fill="currentColor" />
-      <path d="M12 16 24.5 28H29L16.5 16Z" fill="currentColor" opacity="0.55" />
-      <circle cx="26.5" cy="16" r="2.4" fill="var(--accent)" />
-    </svg>
+    <picture className={`logo-mark ${className}`} style={{ '--logo-size': `${size}px` }}>
+      <source type="image/avif" srcSet={`${logo96avif} 96w, ${logo192avif} 192w, ${logo384avif} 384w`} sizes={sizes} />
+      <img
+        src={logo96webp}
+        srcSet={`${logo96webp} 96w, ${logo192webp} 192w, ${logo384webp} 384w`}
+        sizes={sizes}
+        width={size}
+        height={size}
+        alt=""
+        decoding="async"
+        loading={eager ? 'eager' : 'lazy'}
+      />
+    </picture>
   )
 }
 
 export default function Logo() {
   return (
     <span className="logo">
-      <LogoMark />
+      <LogoMark eager />
       <span className="logo__word">
         {company.shortName}
         <span className="logo__labs">Labs</span>

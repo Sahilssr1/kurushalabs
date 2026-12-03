@@ -12,21 +12,27 @@ npm run preview   # serve the production build
 npm run lint      # oxlint
 ```
 
-## Before going live — content to verify
+## Content
 
-The repository was empty and the previous site could not be reached when this redesign was
-built, so **all company-specific content lives in `src/content/` and must be checked**:
+All company-specific copy and data lives in `src/content/`, taken from the live site
+(kurusalabs.in) and the brief:
 
-| File | What to check |
+| File | Contents |
 | --- | --- |
-| `src/content/site.js` | Public email (`hello@kurusalabs.in` is a placeholder), phone, location, social profile URLs (hidden while `null`), founding year |
-| `src/content/products.js` | The six entries are product **lines** from the brief, not named products. Add real products with the same shape. |
-| `src/content/company.js` → `projects` | **Placeholders.** Shown with a "Case study in preparation" badge. Replace with real case studies (set `placeholder: false`) or empty the array to hide the section. |
-| `src/content/company.js` → `technologies` | Keep only technologies the team actively delivers with. |
+| `src/content/site.js` | Company name, domains, contact emails, location, response time, navigation. Social profile URLs are `null` (none are published yet); add a URL and it appears in the footer and contact page. |
+| `src/content/products.js` | The six product lines. `live` lists the in-house products under each line. |
+| `src/content/company.js` → `projects` | The three live in-house products (Influencer League, MangaDrifter, AiResumeCV) with their real URLs and screenshots. |
+| `src/content/company.js` → `technologies` | The technologies listed in the Tech Stack section. |
 | `src/content/services.js` | Service names, descriptions and deliverables. |
 
-The site does not contain any testimonials, client logos, statistics or awards. Add them only
-with real data.
+The site contains no testimonials, client logos, statistics or awards. Add them only with real data.
+
+### Brand
+
+The logo, favicons and app icons are the existing Kurusha Labs assets from the live site
+(`src/assets/brand/`, `public/`). The accent colour is the logo violet (`--accent: #9566ff`,
+`#6a2ee8` on light sections), defined in `src/styles/global.css`. Product screenshots are in
+`src/assets/products/` as AVIF + WebP at 800 and 1600 px.
 
 ### Contact form
 
@@ -65,5 +71,6 @@ Each element is animated by one system only:
 
 ## Deployment
 
-Any static host works. `vercel.json` and `public/_redirects` (Netlify) route all paths to
-`index.html` for client-side routing. On Apache/Nginx, add an equivalent fallback rule.
+Deployed on Vercel (Vite preset: `npm run build`, output `dist/`). `vercel.json` routes all paths
+to `index.html` for client-side routing; `public/_redirects` does the same on Netlify. On
+Apache/Nginx, add an equivalent fallback rule.

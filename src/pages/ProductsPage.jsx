@@ -4,7 +4,9 @@ import PageHeader from '../components/layout/PageHeader'
 import ProductVisual from '../components/visuals/ProductVisual'
 import { Reveal } from '../components/ui/Reveal'
 import CallToAction from '../components/sections/CallToAction'
+import Projects from '../components/sections/Projects'
 import { products } from '../content/products'
+import { projects } from '../content/company'
 import './pages.css'
 
 export default function ProductsPage() {
@@ -12,7 +14,7 @@ export default function ProductsPage() {
     <>
       <Seo
         title="Products"
-        description="The digital products Kurusha Labs builds: SaaS platforms, AI-powered products, web and mobile applications, business automation and custom software."
+        description="Kurusha Labs builds and operates its own products — Influencer League, MangaDrifter and AiResumeCV — across SaaS, AI, web, mobile, automation and custom software."
       />
       <PageHeader
         label="Products"
@@ -20,7 +22,12 @@ export default function ProductsPage() {
         accent="build and operate."
         lead="Kurusha Labs builds products across six product lines. Each is engineered as a long-lived platform — designed for real users, run on scalable infrastructure and improved continuously."
       >
-        <nav className="jump" aria-label="Product lines">
+        <nav className="jump" aria-label="Products and product lines">
+          {projects.map((p) => (
+            <Link key={p.slug} to={`/products#${p.slug}`} className="tag jump__link jump__link--live">
+              {p.title}
+            </Link>
+          ))}
           {products.map((p) => (
             <Link key={p.slug} to={`/products#${p.slug}`} className="tag jump__link">
               {p.name}
@@ -29,7 +36,20 @@ export default function ProductsPage() {
         </nav>
       </PageHeader>
 
-      <section className="section" aria-label="Product lines">
+      <Projects label="Live products" id="live" />
+
+      <section className="section products-lines" aria-labelledby="lines-title">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head__title">
+              <p className="label">Product lines</p>
+              <h2 id="lines-title" className="h2">
+                What we build <span className="serif">next.</span>
+              </h2>
+            </div>
+            <p className="lead">The six product lines we design and engineer — for our own portfolio and for clients.</p>
+          </div>
+        </div>
         <div className="container detail-list">
           {products.map((p, i) => (
             <article id={p.slug} key={p.slug} className="detail pv-host" aria-labelledby={`${p.slug}-title`}>

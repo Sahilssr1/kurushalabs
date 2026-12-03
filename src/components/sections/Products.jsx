@@ -27,6 +27,12 @@ function ProductCard({ product, index }) {
       >
         <div className="product__visual">
           <ProductVisual type={product.visual} />
+          {product.live && (
+            <span className="product__live">
+              <i aria-hidden="true" />
+              Live · {product.live}
+            </span>
+          )}
         </div>
         <div className="product__meta">
           <span className="product__cat">{product.category}</span>
@@ -67,8 +73,8 @@ export default function Products({ showHead = true }) {
               </h2>
             </div>
             <Reveal as="p" className="lead" delay={0.2}>
-              We build and own digital products across six product lines — each one designed, engineered and
-              operated with the same care we bring to client work.
+              We build and own digital products across six product lines — including live platforms like
+              Influencer League, MangaDrifter and AiResumeCV.
             </Reveal>
           </div>
         )}

@@ -18,8 +18,11 @@
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.16);
   --line-dark: rgba(10, 10, 11, 0.14);
-  --accent: #ff5a1f;
-  --accent-soft: rgba(255, 90, 31, 0.14);
+  /* Brand violet, sampled from the Kurusha Labs logo and lifted for 5.3:1 contrast on ink */
+  --accent: #9566ff;
+  --accent-bright: #9566ff;
+  --accent-soft: rgba(149, 102, 255, 0.16);
+  --accent-rgb: 149, 102, 255;
   --cool: #9fb3ff;
 
   /* Type */
@@ -153,6 +156,8 @@ ol {
 }
 
 .section--paper {
+  /* Deeper logo violet keeps accent text above 4.5:1 on paper */
+  --accent: #6a2ee8;
   background: var(--paper);
   color: var(--ink-text);
   color-scheme: light;

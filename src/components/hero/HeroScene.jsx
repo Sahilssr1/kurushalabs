@@ -10,7 +10,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
  * digital product engineering without resorting to a laptop mockup.
  */
 
-const ACCENT = new THREE.Color('#ff5a1f')
+const ACCENT = new THREE.Color('#8841ff') // logo violet
 const COOL = new THREE.Color('#9fb3ff')
 const LAYERS = 4
 const SLAB = { w: 2.7, h: 0.11, d: 1.9 }
@@ -44,7 +44,7 @@ function useStackResources() {
     const blockAccent = new THREE.MeshStandardMaterial({
       color: ACCENT,
       emissive: ACCENT,
-      emissiveIntensity: 0.55,
+      emissiveIntensity: 0.28,
       roughness: 0.35,
     })
     const blockCool = new THREE.MeshStandardMaterial({ color: COOL, roughness: 0.35, metalness: 0.2 })

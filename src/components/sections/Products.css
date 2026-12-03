@@ -67,7 +67,7 @@
   border-radius: calc(var(--radius-l) - 8px);
   background:
     radial-gradient(120% 90% at 85% 0%, rgba(159, 179, 255, 0.07), transparent 60%),
-    radial-gradient(80% 80% at 10% 100%, rgba(255, 90, 31, 0.06), transparent 60%),
+    radial-gradient(80% 80% at 10% 100%, rgba(var(--accent-rgb), 0.06), transparent 60%),
     #0e0e11;
   border: 1px solid var(--line);
   overflow: hidden;
@@ -163,4 +163,30 @@
     opacity: 1;
     transform: none;
   }
+}
+
+.product__live {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.72);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.product__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6fd39b;
 }

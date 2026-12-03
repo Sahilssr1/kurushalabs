@@ -90,7 +90,7 @@
 .footer__mark {
   display: flex;
   align-items: center;
-  gap: 0.04em;
+  gap: 0.12em;
   margin-top: clamp(3rem, 2rem + 5vw, 6rem);
   font-size: clamp(4rem, 1rem + 15.5vw, 16.5rem);
   font-weight: 600;
@@ -99,11 +99,12 @@
   color: var(--ink-3);
   user-select: none;
 }
-.footer__mark svg {
-  width: 0.78em;
-  height: 0.78em;
-  flex: none;
-  color: var(--ink-3);
+.footer__logo {
+  width: 0.62em !important;
+  height: 0.62em !important;
+}
+.footer__logo img {
+  border-radius: 18%;
 }
 .footer__mark span {
   background: linear-gradient(180deg, #2a2a30 0%, var(--ink-2) 95%);

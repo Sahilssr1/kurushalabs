@@ -89,6 +89,6 @@
   }
   .why__item:hover .why__idx,
   .why__item:focus-visible .why__idx {
-    color: var(--accent);
+    color: var(--accent-bright);
   }
 }

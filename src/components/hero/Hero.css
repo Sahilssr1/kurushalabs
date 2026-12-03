@@ -42,7 +42,7 @@
 .hero__spot {
   position: absolute;
   inset: 0;
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 90, 31, 0.08), transparent 60%);
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.08), transparent 60%);
   transition: background 0.2s;
 }
 .hero__horizon {
@@ -80,7 +80,7 @@
   border-radius: 50%;
   background:
     radial-gradient(circle at 40% 40%, rgba(159, 179, 255, 0.22), transparent 55%),
-    radial-gradient(circle at 60% 65%, rgba(255, 90, 31, 0.25), transparent 50%);
+    radial-gradient(circle at 60% 65%, rgba(var(--accent-rgb), 0.25), transparent 50%);
   filter: blur(30px);
 }
 .hero__scene:has(.hero__fallback) {
@@ -147,7 +147,7 @@
 .deploy {
   display: grid;
   gap: 0.55rem;
-  min-width: 210px;
+  min-width: 250px;
   padding: 0.85rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;

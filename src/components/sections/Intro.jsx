@@ -5,13 +5,14 @@ import { SplitText, Reveal } from '../ui/Reveal'
 import { usePrefersReducedMotion } from '../../hooks/useMedia'
 import { products } from '../../content/products'
 import { services } from '../../content/services'
+import { projects } from '../../content/company'
 import './Intro.css'
 
 const STATEMENT =
   'Kurusha Labs is a technology company that builds its own digital products, engineers custom software for ambitious teams, and delivers technology solutions designed to scale — from the first prototype to platforms used every day.'
 
 const PILLARS = [
-  { k: 'Build', t: 'Our own digital products — SaaS, AI and automation platforms built and owned in-house.' },
+  { k: 'Build', t: 'Our own digital products — Influencer League, MangaDrifter and AiResumeCV, built and run in-house.' },
   { k: 'Develop', t: 'Custom software, web and mobile applications engineered for your business.' },
   { k: 'Deliver', t: 'Cloud, integration and transformation work that keeps technology moving forward.' },
 ]
@@ -58,6 +59,11 @@ export default function Intro() {
         <div className="intro__body">
           <div className="intro__aside">
             <Reveal className="intro__split">
+              <Link to="/products#live" className="intro__split-item">
+                <span className="intro__split-num">{String(projects.length).padStart(2, '0')}</span>
+                <span>Live products</span>
+              </Link>
+              <span className="intro__split-plus" aria-hidden="true">+</span>
               <Link to="/products" className="intro__split-item">
                 <span className="intro__split-num">{String(products.length).padStart(2, '0')}</span>
                 <span>Product lines</span>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../ui/Logo'
 import { company, contact, socials } from '../../content/site'
-import { products } from '../../content/products'
+import { projects } from '../../content/company'
 import { services } from '../../content/services'
 import { useLenis } from './lenisContext'
 import './Footer.css'
@@ -34,11 +34,17 @@ export default function Footer() {
             <nav aria-label="Products">
               <h3 className="footer__heading">Products</h3>
               <ul>
-                {products.map((p) => (
+                {projects.map((p) => (
                   <li key={p.slug}>
-                    <Link to={`/products#${p.slug}`}>{p.name}</Link>
+                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                      {p.title}
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
                   </li>
                 ))}
+                <li>
+                  <Link to="/products">All product lines</Link>
+                </li>
               </ul>
             </nav>
             <nav aria-label="Services">
@@ -64,6 +70,7 @@ export default function Footer() {
               <h3 className="footer__heading">Contact</h3>
               <address className="footer__contact">
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                {contact.emailAlt && <a href={`mailto:${contact.emailAlt}`}>{contact.emailAlt}</a>}
                 {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>}
                 {contact.location && <span>{contact.location}</span>}
               </address>
@@ -83,12 +90,14 @@ export default function Footer() {
         </div>
 
         <div className="footer__mark" aria-hidden="true">
-          <LogoMark size={'100%'} />
+          <LogoMark size={240} className="footer__logo" />
           <span>Kurusha</span>
         </div>
 
         <div className="footer__bottom">
-          <p>© {YEAR} {company.name}. All rights reserved.</p>
+          <p>
+            © {YEAR} {company.name}. All rights reserved · {company.domains.join(' · ')}
+          </p>
           <button type="button" className="footer__top-btn" onClick={toTop}>
             Back to top
             <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
