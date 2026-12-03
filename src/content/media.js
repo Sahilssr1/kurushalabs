@@ -64,8 +64,8 @@ export const shots = {
   airesumecv: picture('products', 'airesumecv', [800, 1600], 1600, 749),
 }
 
-/** Mobile screens (captured at iPhone 13 size). */
+/** Mobile screens (the top of each product's home page at iPhone 13 width). */
 export const phones = {
-  'influencer-league': picture('products', 'il-mobile', [390, 780], 390, 844),
-  mangadrifter: picture('products', 'md-mobile', [390, 780], 390, 844),
+  'influencer-league': picture('products', 'il-mobile', [390, 780], 390, 664),
+  mangadrifter: picture('products', 'md-mobile', [390, 780], 390, 664),
 }
