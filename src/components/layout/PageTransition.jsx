@@ -35,11 +35,18 @@ export default function PageTransition({ children }) {
       scrollTo(0, true)
       return undefined
     }
+    // A malformed escape in the hash (e.g. "#%") must not throw.
+    let targetId = hash.slice(1)
+    try {
+      targetId = decodeURIComponent(targetId)
+    } catch {
+      /* keep the raw id */
+    }
     // The route chunk may still be loading: retry until the target exists.
     let tries = 0
     let id = 0
     const attempt = () => {
-      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      const el = document.getElementById(targetId)
       if (el) {
         // Lenis caches the scroll limit; re-measure now that the route rendered.
         lenis?.resize()
