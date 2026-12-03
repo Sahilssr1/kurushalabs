@@ -1,0 +1,29 @@
+.phone {
+  position: relative;
+  margin: 0;
+  padding: 5%;
+  border-radius: 18% / 8.4%;
+  background: linear-gradient(160deg, #2a2a31, #0d0d10 60%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 50px 80px -30px rgba(0, 0, 0, 0.9),
+    0 20px 40px -20px rgba(var(--accent-rgb), 0.35);
+}
+.phone__island {
+  position: absolute;
+  top: 6.5%;
+  left: 50%;
+  z-index: 2;
+  width: 30%;
+  height: 2.6%;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.phone__screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13.5% / 6.2%;
+}

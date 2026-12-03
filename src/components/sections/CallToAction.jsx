@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Button from '../ui/Button'
 import { SplitText } from '../ui/Reveal'
+import ShaderGradient from '../visuals/ShaderGradient'
 import { contact } from '../../content/site'
 import './CallToAction.css'
 
@@ -15,6 +16,7 @@ export default function CallToAction() {
     <section ref={ref} className="cta" aria-labelledby="cta-title">
       <div className="container">
         <motion.div className="cta__card" style={{ scale, borderRadius: radius }}>
+          <ShaderGradient className="cta__shader" />
           <div className="cta__badge" aria-hidden="true">
             <svg viewBox="0 0 120 120">
               <defs>

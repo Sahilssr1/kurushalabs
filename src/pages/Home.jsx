@@ -1,6 +1,7 @@
 import Seo from '../components/ui/Seo'
 import Hero from '../components/hero/Hero'
 import Intro from '../components/sections/Intro'
+import Showreel from '../components/sections/Showreel'
 import Products from '../components/sections/Products'
 import Services from '../components/sections/Services'
 import Approach from '../components/sections/Approach'
@@ -15,6 +16,7 @@ export default function Home() {
       <Seo />
       <Hero />
       <Intro />
+      <Showreel />
       <Products />
       <Services />
       <Approach />

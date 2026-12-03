@@ -1,15 +1,19 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import ProductShot from '../visuals/ProductShot'
+import PhoneFrame from '../media/PhoneFrame'
 import { SplitText, Reveal } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
 import { projects } from '../../content/company'
+import { clips, phones } from '../../content/media'
 import './Projects.css'
 
 function Project({ project, index }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['4%', '-4%'])
+  const phoneY = useTransform(scrollYProgress, [0, 1], ['22%', '-14%'])
+  const phone = phones[project.slug]
 
   return (
     <article
@@ -19,15 +23,25 @@ function Project({ project, index }) {
       aria-labelledby={`project-${project.slug}`}
     >
       <motion.div
-        className="project__media"
+        className={`project__media ${phone ? 'project__media--phone' : ''}`}
         initial={{ clipPath: 'inset(10% 6% 10% 6% round 28px)' }}
         whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
         viewport={{ once: true, margin: '0px 0px -15% 0px' }}
         transition={{ duration: 1.4, ease: EASE }}
       >
         <motion.div className="project__frame" style={{ y }}>
-          <ProductShot image={project.image} domain={project.domain} alt={`${project.title} — live product screenshot`} />
+          <ProductShot
+            image={project.image}
+            clip={clips[project.slug]}
+            domain={project.domain}
+            alt={clips[project.slug] ? `${project.title} — screen recording of the live product` : `${project.title} — live product screenshot`}
+          />
         </motion.div>
+        {phone && (
+          <motion.div className="project__phone" style={{ y: phoneY }}>
+            <PhoneFrame image={phone} alt={`${project.title} on a phone`} />
+          </motion.div>
+        )}
       </motion.div>
 
       <div className="project__info">

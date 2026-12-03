@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap } from '../../lib/gsap'
 import { SplitText, Reveal } from '../ui/Reveal'
+import CountUp from '../ui/CountUp'
 import { usePrefersReducedMotion } from '../../hooks/useMedia'
 import { products } from '../../content/products'
 import { services } from '../../content/services'
@@ -60,17 +61,17 @@ export default function Intro() {
           <div className="intro__aside">
             <Reveal className="intro__split">
               <Link to="/products#live" className="intro__split-item">
-                <span className="intro__split-num">{String(projects.length).padStart(2, '0')}</span>
+                <CountUp className="intro__split-num" value={projects.length} />
                 <span>Live products</span>
               </Link>
               <span className="intro__split-plus" aria-hidden="true">+</span>
               <Link to="/products" className="intro__split-item">
-                <span className="intro__split-num">{String(products.length).padStart(2, '0')}</span>
+                <CountUp className="intro__split-num" value={products.length} />
                 <span>Product lines</span>
               </Link>
               <span className="intro__split-plus" aria-hidden="true">+</span>
               <Link to="/services" className="intro__split-item">
-                <span className="intro__split-num">{String(services.length).padStart(2, '0')}</span>
+                <CountUp className="intro__split-num" value={services.length} />
                 <span>Service disciplines</span>
               </Link>
             </Reveal>

@@ -10,6 +10,7 @@ import arAvif800 from '../../assets/products/airesumecv-800.avif'
 import arAvif1600 from '../../assets/products/airesumecv-1600.avif'
 import arWebp800 from '../../assets/products/airesumecv-800.webp'
 import arWebp1600 from '../../assets/products/airesumecv-1600.webp'
+import AutoVideo from '../media/AutoVideo'
 import './ProductShot.css'
 
 // Real screenshots of the live products (from kurusalabs.in), as AVIF + WebP.
@@ -21,10 +22,13 @@ const SHOTS = {
 
 const set = ([a, b]) => `${a} 800w, ${b} 1600w`
 
-/** A product screenshot framed as a minimal browser window. */
-export default function ProductShot({ image, domain, alt, sizes = '(min-width: 1000px) 58vw, 100vw' }) {
+/**
+ * A product framed as a minimal browser window: a looping screen recording
+ * when one exists, otherwise the screenshot.
+ */
+export default function ProductShot({ image, clip, domain, alt, sizes = '(min-width: 1000px) 58vw, 100vw' }) {
   const shot = SHOTS[image]
-  if (!shot) return null
+  if (!shot && !clip) return null
   return (
     <figure className="shot">
       <div className="shot__bar" aria-hidden="true">
@@ -34,20 +38,24 @@ export default function ProductShot({ image, domain, alt, sizes = '(min-width: 1
           {domain}
         </span>
       </div>
-      <picture>
-        <source type="image/avif" srcSet={set(shot.avif)} sizes={sizes} />
-        <img
-          className="shot__img"
-          src={shot.webp[0]}
-          srcSet={set(shot.webp)}
-          sizes={sizes}
-          width={shot.w}
-          height={shot.h}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      {clip ? (
+        <AutoVideo clip={clip} label={alt} sizes={sizes} />
+      ) : (
+        <picture>
+          <source type="image/avif" srcSet={set(shot.avif)} sizes={sizes} />
+          <img
+            className="shot__img"
+            src={shot.webp[0]}
+            srcSet={set(shot.webp)}
+            sizes={sizes}
+            width={shot.w}
+            height={shot.h}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      )}
     </figure>
   )
 }

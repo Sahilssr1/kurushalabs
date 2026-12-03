@@ -5,6 +5,7 @@ import ProductVisual from '../components/visuals/ProductVisual'
 import { Reveal } from '../components/ui/Reveal'
 import CallToAction from '../components/sections/CallToAction'
 import Projects from '../components/sections/Projects'
+import ScreenGallery from '../components/sections/ScreenGallery'
 import { products } from '../content/products'
 import { projects } from '../content/company'
 import './pages.css'
@@ -37,6 +38,8 @@ export default function ProductsPage() {
       </PageHeader>
 
       <Projects label="Live products" id="live" />
+
+      <ScreenGallery />
 
       <section className="section products-lines" aria-labelledby="lines-title">
         <div className="container">

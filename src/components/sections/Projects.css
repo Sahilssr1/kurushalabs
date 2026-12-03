@@ -134,3 +134,17 @@
   box-shadow: 0 0 0 4px rgba(111, 211, 155, 0.15);
   animation: blink 2s ease-in-out infinite;
 }
+
+/* Mobile screen floating over the desktop recording */
+.project__media--phone {
+  padding-right: clamp(3.5rem, 2rem + 9vw, 9rem);
+}
+.project__phone {
+  position: absolute;
+  right: clamp(0.9rem, 0.4rem + 2vw, 2.5rem);
+  bottom: clamp(-2rem, -1rem - 2vw, -0.5rem);
+  z-index: 2;
+  width: clamp(84px, 60px + 9vw, 178px);
+  will-change: transform;
+  pointer-events: none;
+}

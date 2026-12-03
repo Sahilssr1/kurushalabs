@@ -34,6 +34,21 @@ The logo, favicons and app icons are the existing Kurusha Labs assets from the l
 `#6a2ee8` on light sections), defined in `src/styles/global.css`. Product screenshots are in
 `src/assets/products/` as AVIF + WebP at 800 and 1600 px.
 
+### Product media
+
+`src/content/media.js` lists every clip and image used for the products:
+
+- `src/assets/media/` — screen recordings of Influencer League and MangaDrifter, and the home
+  showreel (H.264 MP4 at 1280×720, plus 640×360 for phones) with their posters. The reel's chapter
+  times in `media.js` must match the edit if the reel is re-cut.
+- `src/assets/gallery/` — desktop screens for the "Screens from production" band (AVIF + WebP).
+- `src/assets/products/*-mobile-*` — mobile screens shown in the phone frames.
+
+Videos load only when they approach the viewport, play only while visible, pause in hidden tabs,
+and always have a pause button. Reduced-motion and Save-Data visitors get the poster and can press play.
+The AiResumeCV site could not be reached when the media was captured, so it appears as a screenshot;
+add a recording to `clips` in `media.js` to give it a video too.
+
 ### Contact form
 
 Set `VITE_CONTACT_ENDPOINT` (see `.env.example`) to any endpoint that accepts a JSON `POST`
@@ -64,10 +79,12 @@ Each element is animated by one system only:
 - **Lenis** — smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync.
 - **GSAP ScrollTrigger** — the scroll-scrubbed intro statement and the pinned horizontal Approach timeline.
 - **Framer Motion** — text reveals, entrances, hover/tilt, scroll parallax, menu and page transitions.
+- **WebGL (raw)** — the living violet gradient behind the closing call to action.
 - **React Three Fiber** — the hero "product stack" scene. It is lazy-loaded, pauses when off-screen,
   renders once for reduced-motion users, uses a lighter scene on mobile and disposes its GPU resources on unmount.
 
-`prefers-reduced-motion` disables Lenis, the pinned timeline, marquees and looping animations.
+`prefers-reduced-motion` disables Lenis, the pinned timeline, the showreel expansion, video autoplay,
+marquees, the drifting gallery and looping animations.
 
 ## Deployment
 

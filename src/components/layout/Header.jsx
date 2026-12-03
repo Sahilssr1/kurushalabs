@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
 import { navigation, contact, socials } from '../../content/site'
@@ -12,7 +12,8 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const { scrollY } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 })
   const lenis = useLenis()
   const location = useLocation()
   const toggleRef = useRef(null)
@@ -65,6 +66,7 @@ export default function Header() {
 
   return (
     <>
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <motion.header
         className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
         animate={{ y: hidden && !open ? '-110%' : '0%' }}
