@@ -1,0 +1,95 @@
+.tech__marquees {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee--reverse {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+.tech__marquees:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee__group {
+  display: flex;
+  flex: none;
+}
+.marquee__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-right: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+.marquee__name {
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+  transition: color 0.4s, -webkit-text-stroke-color 0.4s;
+  white-space: nowrap;
+}
+.marquee__item:hover .marquee__name {
+  color: var(--text);
+  -webkit-text-stroke-color: transparent;
+}
+.marquee__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.tech__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+@media (min-width: 900px) {
+  .tech__groups {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.tech__group dt {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tech__group dd {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+  .tech__marquees {
+    overflow-x: auto;
+  }
+}

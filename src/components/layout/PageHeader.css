@@ -1,0 +1,45 @@
+.page-header {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(4rem, 3rem + 6vw, 9rem));
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+}
+.page-header__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 60% 80% at 85% 0%, #000, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 85% 0%, #000, transparent 70%);
+}
+.page-header__title {
+  margin-top: 1.75rem;
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  max-width: 16ch;
+}
+.page-header__title .serif {
+  color: var(--text-dim);
+}
+.page-header__lead {
+  margin-top: 2rem;
+}
+
+/* Shared layout chrome */
+.page {
+  min-height: 100vh;
+}
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: var(--ink-3);
+  pointer-events: none;
+}

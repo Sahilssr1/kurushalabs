@@ -1,0 +1,109 @@
+.projects__list {
+  display: grid;
+  gap: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.project {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 1000px) {
+  .project {
+    grid-template-columns: 1.45fr 1fr;
+    gap: clamp(3rem, 2rem + 3vw, 6rem);
+  }
+  .project--flip .project__media {
+    order: 2;
+  }
+}
+
+.project__media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(90% 80% at 80% 10%, rgba(159, 179, 255, 0.1), transparent 60%),
+    radial-gradient(70% 70% at 10% 100%, rgba(255, 90, 31, 0.1), transparent 60%),
+    var(--ink-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.project__visual {
+  position: absolute;
+  inset: 10% 8%;
+  will-change: transform;
+}
+.project__status {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.7);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.project__info {
+  display: grid;
+  gap: 1.25rem;
+}
+.project__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.project__idx {
+  color: var(--accent);
+}
+.project__sector {
+  color: var(--text-mute);
+}
+.project__title {
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.project__summary {
+  color: var(--text-dim);
+  max-width: 44ch;
+}
+.project__details {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.project__details > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+}
+.project__details dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.project__details dd {
+  font-size: 0.92rem;
+}
+.project__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}

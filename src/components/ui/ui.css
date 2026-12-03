@@ -1,0 +1,41 @@
+/* Split text reveal */
+.split {
+  display: inline;
+}
+.split__word {
+  display: inline;
+  white-space: nowrap;
+}
+.split__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders and italic overhang */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  padding-right: 0.04em;
+  margin-right: -0.04em;
+}
+.split__inner {
+  display: inline-block;
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+/* Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
+}
+.logo__word {
+  display: inline-flex;
+  gap: 0.28em;
+}
+.logo__labs {
+  font-weight: 400;
+  color: var(--text-dim);
+}

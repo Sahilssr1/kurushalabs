@@ -1,0 +1,126 @@
+.intro {
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  margin-top: -1px;
+}
+
+.intro__top {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 1000px) {
+  .intro__top {
+    grid-template-columns: 1fr 3fr;
+    align-items: start;
+  }
+  .intro__top .label {
+    margin-top: 1.2rem;
+  }
+}
+.intro__title {
+  font-size: var(--fs-display);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.intro__title .serif {
+  color: var(--accent);
+}
+
+.intro__body {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+@media (min-width: 1000px) {
+  .intro__body {
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+.intro__statement {
+  font-size: clamp(1.45rem, 1rem + 1.7vw, 2.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-weight: 450;
+  max-width: 32ch;
+}
+.intro__word {
+  display: inline;
+}
+
+.intro__split {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.intro__split-item {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--ink-text-dim);
+}
+.intro__split-item:hover .intro__split-num {
+  color: var(--accent);
+}
+.intro__split-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--ink-text);
+  transition: color 0.3s;
+}
+.intro__split-plus {
+  font-size: 1.5rem;
+  color: var(--ink-text-dim);
+}
+
+.intro__pillars {
+  display: grid;
+  margin-top: clamp(3.5rem, 2rem + 5vw, 7rem);
+  border-top: 1px solid var(--line-dark);
+}
+@media (min-width: 800px) {
+  .intro__pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.intro__pillar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.25rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+@media (min-width: 800px) {
+  .intro__pillar {
+    grid-template-columns: 1fr;
+    padding: 2rem 2rem 0 0;
+    border-bottom: 0;
+  }
+  .intro__pillar + .intro__pillar {
+    padding-left: 2rem;
+    border-left: 1px solid var(--line-dark);
+  }
+}
+.intro__pillar-idx {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--accent);
+  padding-top: 0.45rem;
+}
+.intro__pillar h3 {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.intro__pillar p {
+  grid-column: 2;
+  color: var(--ink-text-dim);
+  max-width: 34ch;
+}
+@media (min-width: 800px) {
+  .intro__pillar p {
+    grid-column: 1;
+  }
+}

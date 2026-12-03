@@ -1,0 +1,107 @@
+.cta {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--section-y);
+}
+.cta__card {
+  position: relative;
+  padding: clamp(2rem, 1rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem);
+  background: var(--accent);
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+}
+.cta__card::before {
+  /* layered line pattern for depth without gradients */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(115deg, rgba(10, 10, 11, 0.06) 0 1px, transparent 1px 44px);
+  mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 70%);
+  -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 70%);
+}
+.cta__label {
+  color: rgba(10, 10, 11, 0.7) !important;
+}
+.cta__label::before {
+  background: var(--ink);
+}
+.cta__title {
+  margin-top: 1.5rem;
+  font-size: var(--fs-mega);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+.cta__foot {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2rem, 1rem + 3vw, 4rem);
+}
+.cta__foot p {
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+.cta__mail {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1000px) {
+  .cta__foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.cta__badge {
+  position: absolute;
+  top: clamp(1.25rem, 3vw, 3rem);
+  right: clamp(1.25rem, 3vw, 3rem);
+  width: clamp(92px, 9vw, 128px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.cta__badge > svg {
+  position: absolute;
+  inset: 0;
+  animation: rotate 18s linear infinite;
+}
+.cta__badge text {
+  font-family: var(--font-mono);
+  font-size: 9.6px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: var(--ink);
+}
+.cta__badge > span {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--accent);
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 599px) {
+  .cta__badge {
+    display: none;
+  }
+}
+
+/* The accent hover fill would vanish on the accent card — invert it here. */
+.cta .btn--dark::before {
+  background: var(--text);
+}
