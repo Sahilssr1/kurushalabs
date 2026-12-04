@@ -15,13 +15,13 @@ export default function ProductsPage() {
     <>
       <Seo
         title="Products"
-        description="Kurusha Labs builds and operates its own products — Influencer League, MangaDrifter and AiResumeCV — across SaaS, AI, web, mobile, automation and custom software."
+        description="Kurusalab builds and operates its own products — Influencer League, MangaDrifter and AiResumeCV — across SaaS, AI, web, mobile, automation and custom software."
       />
       <PageHeader
         label="Products"
         title="Products we design,"
         accent="build and operate."
-        lead="Kurusha Labs builds products across six product lines. Each is engineered as a long-lived platform — designed for real users, run on scalable infrastructure and improved continuously."
+        lead="Kurusalab builds products across six product lines. Each is engineered as a long-lived platform — designed for real users, run on scalable infrastructure and improved continuously."
       >
         <nav className="jump" aria-label="Products and product lines">
           {projects.map((p) => (

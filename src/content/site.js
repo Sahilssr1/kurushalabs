@@ -1,5 +1,5 @@
 /**
- * Kurusha Labs — global site content.
+ * Kurusalab — global site content.
  *
  * Single source of truth for company details. Contact details below were
  * taken from the live site at kurusalabs.in. Social links are `null`
@@ -7,13 +7,13 @@
  */
 
 export const company = {
-  name: 'Kurusha Labs',
-  shortName: 'Kurusha',
+  name: 'Kurusalab',
+  shortName: 'Kurusalab',
   domain: 'https://www.kurusalabs.in',
   domains: ['kurusalabs.in', 'kurusalabs.com'],
   tagline: "Engineering Digital Products. Building What's Next.",
   description:
-    'Kurusha Labs is a product engineering and technology company that designs, develops and scales digital products, custom software and intelligent technology solutions.',
+    'Kurusalab is a product engineering and technology company that designs, develops and scales digital products, custom software and intelligent technology solutions.',
   founded: 2026,
 }
 

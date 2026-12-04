@@ -1,7 +1,7 @@
 /**
- * Product lines Kurusha Labs builds.
+ * Product lines Kurusalab builds.
  *
- * These are the product *lines* from the company brief. Where Kurusha Labs
+ * These are the product *lines* from the company brief. Where Kurusalab
  * already runs a live product in a line, `live` names it (see `projects` in
  * company.js for the full product details).
  *

@@ -1,29 +1,30 @@
 /* ==========================================================================
-   Kurusha Labs — design system
-   Ink-black canvas, warm paper for editorial sections, one signal accent.
+   Kurusalab — design system
+   Night-indigo canvas, warm paper for editorial sections, one signal accent.
    ========================================================================== */
 
 :root {
-  /* Colour */
-  --ink: #0a0a0b;
-  --ink-2: #111114;
-  --ink-3: #18181c;
-  --paper: #eeebe4;
-  --paper-2: #e4e0d7;
-  --text: #f3f1ec;
-  --text-dim: #a4a3a8;
-  --text-mute: #6e6d74;
-  --ink-text: #121214;
-  --ink-text-dim: #5b5a5f;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --line-dark: rgba(10, 10, 11, 0.14);
-  /* Brand violet, sampled from the Kurusha Labs logo and lifted for 5.3:1 contrast on ink */
-  --accent: #9566ff;
-  --accent-bright: #9566ff;
-  --accent-soft: rgba(149, 102, 255, 0.16);
-  --accent-rgb: 149, 102, 255;
-  --cool: #9fb3ff;
+  /* Colour: the Kurusalab palette, sampled from the logo mark */
+  --ink: #0e0820; /* Night */
+  --ink-2: #1c0c3b; /* Midnight Indigo (logo stem) */
+  --ink-3: #2f1a5b; /* logo stem face */
+  --paper: #f4efe9; /* Warm Ivory (logo tile) */
+  --paper-2: #ebe4da;
+  --text: #f4efe9;
+  --text-dim: #b4acc8; /* Mist */
+  --text-mute: #8a82a3;
+  --ink-text: #1c0c3b;
+  --ink-text-dim: #5b5470; /* Slate Plum */
+  --line: rgba(244, 239, 233, 0.09);
+  --line-strong: rgba(244, 239, 233, 0.16);
+  --line-dark: rgba(28, 12, 59, 0.14);
+  /* Electric Violet (#8d42fe, the logo's bright facet), lifted to #9d5cff so
+     accent text stays above 4.5:1 on Night and Midnight Indigo */
+  --accent: #9d5cff;
+  --accent-bright: #8d42fe;
+  --accent-soft: rgba(141, 66, 254, 0.18);
+  --accent-rgb: 141, 66, 254;
+  --cool: #c2a6ff; /* Lavender */
 
   /* Type */
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -132,7 +133,7 @@ ol {
 
 ::selection {
   background: var(--accent);
-  color: #0a0a0b;
+  color: #0e0820;
 }
 
 :focus-visible {
@@ -161,8 +162,8 @@ ol {
 }
 
 .section--paper {
-  /* Deeper logo violet keeps accent text above 4.5:1 on paper */
-  --accent: #6a2ee8;
+  /* Deep Violet keeps accent text above 4.5:1 on ivory */
+  --accent: #6c2bd9;
   background: var(--paper);
   color: var(--ink-text);
   color-scheme: light;

@@ -16,12 +16,12 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: repeating-linear-gradient(115deg, rgba(10, 10, 11, 0.06) 0 1px, transparent 1px 44px);
+  background-image: repeating-linear-gradient(115deg, rgba(14, 8, 32, 0.06) 0 1px, transparent 1px 44px);
   mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 70%);
   -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 70%);
 }
 .cta__label {
-  color: rgba(10, 10, 11, 0.7) !important;
+  color: rgba(14, 8, 32, 0.7) !important;
 }
 .cta__label::before {
   background: var(--ink);

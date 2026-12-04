@@ -73,7 +73,7 @@
 }
 .reel__chapter.is-active {
   border-color: rgba(var(--accent-rgb), 0.55);
-  background: #181422;
+  background: #1c0c3b;
 }
 .reel__chapter-idx {
   grid-row: span 2;

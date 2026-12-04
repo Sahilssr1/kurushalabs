@@ -91,7 +91,7 @@ export default function Footer() {
 
         <div className="footer__mark" aria-hidden="true">
           <LogoMark size={240} className="footer__logo" />
-          <span>Kurusha</span>
+          <span>{company.shortName}</span>
         </div>
 
         <div className="footer__bottom">

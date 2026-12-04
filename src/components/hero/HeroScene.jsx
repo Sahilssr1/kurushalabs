@@ -10,8 +10,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
  * digital product engineering without resorting to a laptop mockup.
  */
 
-const ACCENT = new THREE.Color('#8841ff') // logo violet
-const COOL = new THREE.Color('#9fb3ff')
+const ACCENT = new THREE.Color('#8d42fe') // logo violet
+const COOL = new THREE.Color('#c2a6ff')
 const LAYERS = 4
 const SLAB = { w: 2.7, h: 0.11, d: 1.9 }
 
@@ -26,7 +26,7 @@ function useStackResources() {
     const pulse = new THREE.SphereGeometry(0.035, 12, 12)
 
     const glass = new THREE.MeshPhysicalMaterial({
-      color: '#1b1b22',
+      color: '#21143f',
       metalness: 0.2,
       roughness: 0.18,
       clearcoat: 1,
@@ -36,7 +36,7 @@ function useStackResources() {
       envMapIntensity: 1.1,
     })
     const glassTop = glass.clone()
-    glassTop.color = new THREE.Color('#24242c')
+    glassTop.color = new THREE.Color('#2a1b4f')
 
     const edge = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.18 })
     const edgeAccent = new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.9 })

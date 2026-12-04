@@ -7,17 +7,17 @@ const START_T = 40 // begin mid-flow rather than at a symmetric frame
 const FRAME_MS = 1000 / 30 - 2
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`
 
-// Domain-warped value noise. Every colour stays at or above #8b5cff in
+// Domain-warped value noise. Every colour stays at or above #9452ff in
 // luminance so ink text on top keeps at least 4.5:1 contrast.
 const FRAG = `
 precision mediump float;
 uniform vec2 u_res;
 uniform float u_time;
-// #9566ff (--accent), #8b5cff, #c2a6ff, #a47cff
-const vec3 C1 = vec3(0.584, 0.4, 1.0);
-const vec3 C2 = vec3(0.545, 0.361, 1.0);
+// #9d5cff (--accent), #9452ff, #c2a6ff (Lavender), #ac84ff
+const vec3 C1 = vec3(0.616, 0.361, 1.0);
+const vec3 C2 = vec3(0.580, 0.322, 1.0);
 const vec3 C3 = vec3(0.761, 0.651, 1.0);
-const vec3 C4 = vec3(0.643, 0.486, 1.0);
+const vec3 C4 = vec3(0.675, 0.518, 1.0);
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
   vec2 i = floor(p), f = fract(p);

@@ -27,7 +27,9 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
 
 - All company-specific copy and data lives in `src/content/` (`site.js`, `products.js`, `services.js`,
   `company.js`, `media.js`). Components render from these; don't hard-code copy in components.
-- The brand name is **Kurusha Labs**; the domains are kurusalabs.in / kurusalabs.com (no "h").
+- The brand name is **Kurusalab** (one word); the domains are kurusalabs.in / kurusalabs.com (no "h").
+- Colours are the logo palette in `styles/global.css`: Night `#0e0820`, Midnight Indigo `#1c0c3b`, Warm
+  Ivory `#f4efe9`, Electric Violet `#8d42fe` (lifted to `#9d5cff` for accent text on dark; `#6c2bd9` on ivory).
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).

@@ -73,7 +73,7 @@ export default function Header() {
         transition={{ duration: 0.5, ease: EASE }}
       >
         <div className="header__inner container">
-          <Link to="/" className="header__brand" aria-label="Kurusha Labs — home">
+          <Link to="/" className="header__brand" aria-label="Kurusalab — home">
             <Logo />
           </Link>
 

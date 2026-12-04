@@ -79,7 +79,7 @@
   inset: 15% 10%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 40% 40%, rgba(159, 179, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 40% 40%, rgba(194, 166, 255, 0.22), transparent 55%),
     radial-gradient(circle at 60% 65%, rgba(var(--accent-rgb), 0.25), transparent 50%);
   filter: blur(30px);
 }

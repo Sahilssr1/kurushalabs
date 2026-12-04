@@ -32,7 +32,7 @@
   height: 34px;
   border-radius: 50%;
   color: var(--text);
-  background: rgba(10, 10, 11, 0.78);
+  background: rgba(14, 8, 32, 0.78);
   border: 1px solid var(--line-strong);
   transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out);
 }

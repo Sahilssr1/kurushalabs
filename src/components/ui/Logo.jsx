@@ -7,7 +7,7 @@ import logo384avif from '../../assets/brand/logo-384.avif'
 import logo384webp from '../../assets/brand/logo-384.webp'
 
 /**
- * The official Kurusha Labs logo (the violet "K" from kurusalabs.in),
+ * The official Kurusalab logo (the violet "K" from kurusalabs.in),
  * shown on its original light tile. `size` is the rendered size in px;
  * the browser picks the best resolution and format (AVIF → WebP).
  */
@@ -34,10 +34,7 @@ export default function Logo() {
   return (
     <span className="logo">
       <LogoMark eager />
-      <span className="logo__word">
-        {company.shortName}
-        <span className="logo__labs">Labs</span>
-      </span>
+      <span className="logo__word">{company.name}</span>
     </span>
   )
 }

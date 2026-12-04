@@ -44,11 +44,3 @@
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
   object-fit: cover;
 }
-.logo__word {
-  display: inline-flex;
-  gap: 0.28em;
-}
-.logo__labs {
-  font-weight: 400;
-  color: var(--text-dim);
-}

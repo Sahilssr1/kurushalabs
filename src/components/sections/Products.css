@@ -66,9 +66,9 @@
   --pv-inset: clamp(0.75rem, 2vw, 1.5rem);
   border-radius: calc(var(--radius-l) - 8px);
   background:
-    radial-gradient(120% 90% at 85% 0%, rgba(159, 179, 255, 0.07), transparent 60%),
+    radial-gradient(120% 90% at 85% 0%, rgba(194, 166, 255, 0.07), transparent 60%),
     radial-gradient(80% 80% at 10% 100%, rgba(var(--accent-rgb), 0.06), transparent 60%),
-    #0e0e11;
+    #120a28;
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -175,7 +175,7 @@
   gap: 0.5rem;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: rgba(10, 10, 11, 0.72);
+  background: rgba(14, 8, 32, 0.72);
   border: 1px solid var(--line-strong);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

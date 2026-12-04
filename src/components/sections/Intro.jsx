@@ -10,7 +10,7 @@ import { projects } from '../../content/company'
 import './Intro.css'
 
 const STATEMENT =
-  'Kurusha Labs is a technology company that builds its own digital products, engineers custom software for ambitious teams, and delivers technology solutions designed to scale — from the first prototype to platforms used every day.'
+  'Kurusalab is a technology company that builds its own digital products, engineers custom software for ambitious teams, and delivers technology solutions designed to scale — from the first prototype to platforms used every day.'
 
 const PILLARS = [
   { k: 'Build', t: 'Our own digital products — Influencer League, MangaDrifter and AiResumeCV, built and run in-house.' },

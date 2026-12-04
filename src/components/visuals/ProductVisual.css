@@ -10,22 +10,22 @@
 
 /* Palette */
 .pv-panel {
-  fill: #1c1c21;
+  fill: #201540;
   stroke: rgba(255, 255, 255, 0.1);
 }
 .pv-panel--dim {
-  fill: #151519;
+  fill: #180f32;
   stroke: rgba(255, 255, 255, 0.06);
 }
 .pv-panel--glass {
-  fill: rgba(40, 40, 48, 0.75);
+  fill: rgba(44, 30, 80, 0.75);
   stroke: rgba(255, 255, 255, 0.18);
 }
 .pv-fill-2 {
-  fill: #25252c;
+  fill: #2a1c4d;
 }
 .pv-line {
-  fill: #3a3a43;
+  fill: #3d2c66;
 }
 .pv-line--strong {
   fill: #d9d5cc;
@@ -37,7 +37,7 @@
   fill: var(--cool);
 }
 .pv-ink {
-  fill: rgba(10, 10, 11, 0.55);
+  fill: rgba(14, 8, 32, 0.55);
 }
 .pv-stroke {
   fill: none;
@@ -55,7 +55,7 @@
 .pv-text--big {
   font-size: 18px;
   font-weight: 600;
-  fill: #f3f1ec;
+  fill: #f4efe9;
 }
 .pv-text--ink {
   fill: var(--ink);
@@ -64,7 +64,7 @@
 .pv-mono {
   font-family: var(--font-mono);
   font-size: 10px;
-  fill: #8a8990;
+  fill: #8a82a3;
 }
 
 /* Depth layers — move apart on hover */
@@ -122,7 +122,7 @@
   transition: transform 0.6s var(--ease-out) calc(var(--i) * 40ms);
 }
 .pv-node--dim {
-  fill: #4a4a54;
+  fill: #4d3c78;
 }
 .pv-node.pv-cool {
   fill: var(--cool);
