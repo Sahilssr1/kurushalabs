@@ -21,10 +21,7 @@
   }
 }
 .lines__grid > li {
-  background: var(--on-violet);
-}
-:root[data-theme='dark'] .lines__grid > li {
-  background: var(--bg-2);
+  background: var(--lavender);
 }
 /* Notched corner (top-right) with a border that lights up on hover */
 .lines__card {

@@ -6,7 +6,7 @@ import { useSyncExternalStore } from 'react'
  * public/theme-init.js applies the same rule before first paint.
  */
 const KEY = 'kl-theme'
-const COLORS = { light: '#f4ece8', dark: '#0c0820' }
+const COLORS = { light: '#f4ece8', dark: '#251c3e' }
 const listeners = new Set()
 const systemQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 

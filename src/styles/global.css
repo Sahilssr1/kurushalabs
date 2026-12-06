@@ -13,7 +13,9 @@
   --violet: #ac7cfc; /* Violet: fills, panels, buttons */
   --violet-rgb: 172, 124, 252;
   --on-violet: #0c0820; /* text on violet, in both themes (6.6:1) */
-  --ivory: #f4ece8; /* the ivory itself, in both themes (text on ink sections) */
+  /* Lavender: Violet mixed into Ivory, the ground of the feature bands in both themes */
+  --lavender: #dccbf8;
+  --lavender-rgb: 220, 203, 248;
   --text: #0c0820;
   --text-rgb: 12, 8, 32;
   --text-dim: #4a4458;
@@ -61,17 +63,17 @@
    canvas, ivory type, violet unchanged. data-theme is set before first paint
    by public/theme-init.js (system setting, or the visitor's toggle choice). */
 :root[data-theme='dark'] {
-  --bg: #0c0820;
-  --bg-rgb: 12, 8, 32;
-  --bg-2: #191132; /* near-black with 8% Violet */
-  --bg-3: #241941; /* near-black with 15% Violet */
+  --bg: #251c3e; /* deep lavender-purple */
+  --bg-rgb: 37, 28, 62;
+  --bg-2: #30254f; /* lifted 8% toward Violet */
+  --bg-3: #3c2f60; /* lifted 15% toward Violet */
   --text: #f4ece8;
   --text-rgb: 244, 236, 232;
   --text-dim: #b3aabd;
-  --text-mute: #9890a9;
+  --text-mute: #aaa2bb;
   --line: rgba(var(--text-rgb), 0.1);
   --line-strong: rgba(var(--text-rgb), 0.18);
-  /* Violet itself reads on near-black (6.6:1) */
+  /* Violet itself reads on the deep lavender (5.4:1) */
   --accent: #ac7cfc;
   --accent-rgb: 172, 124, 252;
   --cool: #c4a3ff;
@@ -286,22 +288,19 @@ ol {
   pointer-events: none;
 }
 
-/* Ink sections: the canvas and text swap roles (dark ground in light theme,
-   a lifted near-black in dark theme). */
+/* Feature bands (`.section--ink`): a lavender ground with the light-theme
+   text tokens, in both themes, so they stand out from either canvas. */
 .section--ink {
-  --text: var(--ivory);
-  --text-rgb: 244, 236, 232;
-  --text-dim: rgba(244, 236, 232, 0.72);
-  --text-mute: rgba(244, 236, 232, 0.5);
-  --line: rgba(244, 236, 232, 0.14);
-  --line-strong: rgba(244, 236, 232, 0.3);
-  --accent: var(--violet);
-  --accent-rgb: var(--violet-rgb);
-  background: var(--on-violet);
+  --text: var(--on-violet);
+  --text-rgb: 12, 8, 32;
+  --text-dim: rgba(12, 8, 32, 0.78);
+  --text-mute: rgba(12, 8, 32, 0.66);
+  --line: rgba(12, 8, 32, 0.14);
+  --line-strong: rgba(12, 8, 32, 0.28);
+  --accent: #6c2bd9; /* the deepened violet, as in the light theme */
+  --accent-rgb: 108, 43, 217;
+  background: var(--lavender);
   color: var(--text);
-}
-:root[data-theme='dark'] .section--ink {
-  background: var(--bg-2);
 }
 
 /* Large text link with a long arrow: "View all work (3) →" */

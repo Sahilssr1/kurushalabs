@@ -35,22 +35,23 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
 - Themes: `<html data-theme="light|dark">` is set before first paint by `public/theme-init.js` (the system
   setting, or the visitor's choice from `ui/ThemeToggle.jsx`, stored as `kl-theme`); `lib/theme.js` owns
   changes (`useTheme`, `setTheme`). The `:root[data-theme='dark']` block in `global.css`
-  swaps the roles (near-black canvas, ivory text, `--accent` becomes the violet itself). Text on violet fills
-  uses `--on-violet` (dark in both themes); the violet footer re-scopes the light tokens. Use tokens, never
+  swaps the roles (deep lavender-purple canvas `#251c3e`, ivory text, `--accent` becomes the violet
+  itself); the dark canvas colour is repeated in `lib/theme.js` and `public/theme-init.js` for the
+  `theme-color` meta. Text on violet fills uses `--on-violet` (dark in both themes). Use tokens, never
   fixed colours, so both themes work.
 - Design language (modelled on a motorsport-driver portfolio): big headings are Geist at weight 700,
   uppercase and tightly tracked, with `.serif` accent words in Instrument Serif (upright, `--accent`),
   set by one `:root :is(...)` rule in `global.css` (add `.display` to use it elsewhere). Headline copy with
   serif words is an array of strings and `{ serif }` objects rendered by `ui/Mixed.jsx`. `.contours` adds
-  the faint topographic background (`public/contours.svg` as a mask); `.section--ink` is the near-black
-  section that re-scopes the text tokens to `--ivory`. `.marquee` / `.marquee__group` (global) is the
+  the faint topographic background (`public/contours.svg` as a mask); `.section--ink` is the feature band:
+  a `--lavender` ground (Violet mixed into Ivory) with the light-theme text tokens, in both themes. `.marquee` / `.marquee__group` (global) is the
   infinite band. Buttons are small-caps pills (`primary`, `ghost`, `violet`).
 - Home is: hero (contours, faded K mark, bold + serif headline from `hero`, a violet cursor lens on fine
   pointers that duplicates the scene inside a clip-path circle, "Latest launch" card), Ticker (giant
   marquee of `ticker` behind a product clip), Statement (ink, word-by-word scroll reveal), Collage
   (scattered product captures with `collageNotes` quotes), Split (`split`: serif word over bold word),
-  Lines (ink grid of notched product-line cards). The footer is the closing call to action on every page:
-  an ink card with a notch tab on a ground fading to violet (copy in `cta` in `content/site.js`).
+  Lines (lavender grid of notched product-line cards). The footer is the closing call to action on every page:
+  a lavender card with a notch tab on a ground fading to violet (copy in `cta` in `content/site.js`).
 - Inner pages use the same language: `PageHeader` is a centred hero (contours, faded K, bold title + serif
   `accent`; pass `tall` for landing-style pages, not where a form follows). /products: live products in
   notched ink frames, the screen gallery on ink, product-line details, then `Split` with only the services
