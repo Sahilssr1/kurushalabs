@@ -7,10 +7,11 @@ const SIZES = '(min-width: 1000px) 58vw, 100vw'
 
 /**
  * A live product framed as a minimal browser window: its looping screen
- * recording when one exists, otherwise its screenshot.
+ * recording when one exists, otherwise its screenshot. `still` always uses
+ * the screenshot (for places where several shots share the screen).
  */
-export default function ProductShot({ slug, title, domain }) {
-  const clip = clips[slug]
+export default function ProductShot({ slug, title, domain, still = false, sizes = SIZES }) {
+  const clip = still ? null : clips[slug]
   const shot = shots[slug]
   if (!shot && !clip) return null
   return (
@@ -23,9 +24,9 @@ export default function ProductShot({ slug, title, domain }) {
         </span>
       </div>
       {clip ? (
-        <AutoVideo clip={clip} label={`${title} — screen recording of the live product`} sizes={SIZES} />
+        <AutoVideo clip={clip} label={`${title} — screen recording of the live product`} sizes={sizes} />
       ) : (
-        <Picture image={shot} sizes={SIZES} alt={`${title} — live product screenshot`} className="shot__img" />
+        <Picture image={shot} sizes={sizes} alt={`${title} — live product screenshot`} className="shot__img" />
       )}
     </figure>
   )
