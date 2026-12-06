@@ -1,0 +1,81 @@
+.lines__title {
+  font-size: var(--fs-display);
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
+}
+.lines__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .lines__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .lines__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.lines__grid > li {
+  background: var(--on-violet);
+}
+:root[data-theme='dark'] .lines__grid > li {
+  background: var(--bg-2);
+}
+/* Notched corner (top-right) with a border that lights up on hover */
+.lines__card {
+  --notch: 1.75rem;
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.5rem;
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  transition: background 0.4s;
+}
+.lines__card::after {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid transparent;
+  clip-path: inherit;
+  transition: border-color 0.4s;
+  pointer-events: none;
+}
+.lines__card:hover,
+.lines__card:focus-visible {
+  background: rgba(var(--violet-rgb), 0.08);
+}
+.lines__card:hover::after,
+.lines__card:focus-visible::after {
+  border-color: var(--violet);
+}
+.lines__num {
+  font-size: var(--fs-label);
+  color: var(--text-mute);
+}
+.lines__visual {
+  aspect-ratio: 400 / 260;
+  margin-block: 0.5rem 1rem;
+}
+.lines__visual svg {
+  width: 100%;
+  height: 100%;
+}
+.lines__name {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.lines__meta {
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}

@@ -94,7 +94,7 @@ export default function Header() {
 
           <div className="header__actions">
             <ThemeToggle />
-            <Button to="/contact" variant="ghost" className="btn--small header__cta">
+            <Button to="/contact" variant="violet" className="btn--small header__cta">
               Start a Project
             </Button>
             <button

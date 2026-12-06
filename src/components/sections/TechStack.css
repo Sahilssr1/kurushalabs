@@ -8,26 +8,8 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 48s linear infinite;
-}
-.marquee--reverse {
-  animation-direction: reverse;
-  animation-duration: 56s;
-}
 .tech__marquees:hover .marquee {
   animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee__group {
-  display: flex;
-  flex: none;
 }
 .marquee__item {
   display: flex;
@@ -85,9 +67,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
-  }
   .tech__marquees {
     overflow-x: auto;
   }

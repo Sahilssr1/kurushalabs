@@ -44,16 +44,39 @@ export const navigation = [
 ]
 
 /**
- * Home hero. `headline` is read in order: strings are words, `{ icon }` entries
- * are small inline marks ('mark' = the Kurusa K in a pill, 'spark' = a star).
+ * Home page copy. In headline arrays, `{ serif: '...' }` marks words set in the
+ * serif accent face; plain strings are set in the bold sans.
  */
 export const hero = {
-  headline: ['We engineer', { icon: 'mark' }, 'digital products', '& build', { icon: 'spark' }, 'what’s next'],
-  lead: 'A product engineering studio for SaaS, web, mobile and AI.',
+  eyebrow: 'Product engineering company',
+  title: ['Engineering', { serif: 'digital' }, 'products'],
+  lead: 'We design, develop and scale intelligent digital products and technology solutions.',
+  // The small card in the hero's corner, pointing at the newest live product.
+  latest: { label: 'Latest launch', project: 'airesumecv' },
 }
 
-/** The closing call to action, shown in the footer of every page. */
+/** Words that scroll behind the card in the band under the hero. */
+export const ticker = ['SaaS platforms', 'Web apps', 'Mobile', 'AI products', 'Automation', 'Cloud']
+
+export const statement = [
+  { serif: 'Designing' }, 'products,', 'engineering them to', { serif: 'last,' },
+  'shipping it all in-house. Building', { serif: 'what’s next' }, 'for the businesses we work with.',
+]
+
+/** A short line set in the serif beside the collage, signed with the K mark. */
+export const collageNotes = [
+  'It doesn’t matter how big the idea is, it’s how well it’s built.',
+  'Every product we ship is one we would run ourselves — and we do.',
+]
+
+/** The two doors under the collage, like "on track / off track". */
+export const split = [
+  { top: 'Our', bottom: 'Products', text: 'Platforms we design, build and operate ourselves.', to: '/products' },
+  { top: 'Our', bottom: 'Services', text: 'Engineering for the businesses we partner with.', to: '/services' },
+]
+
+/** The closing call to action, in the footer card of every page. */
 export const cta = {
-  title: ['Have an idea?', 'Let’s engineer it.'],
-  action: 'Let’s talk',
+  title: ['Have an idea?', { serif: 'Let’s engineer it.' }],
+  action: 'Start a project',
 }

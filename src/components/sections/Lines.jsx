@@ -1,0 +1,31 @@
+import { Link } from 'react-router-dom'
+import ProductVisual from '../visuals/ProductVisual'
+import { products } from '../../content/products'
+import './Lines.css'
+
+/* Ink grid of notched cards, one per product line, live product noted where there is one. */
+export default function Lines() {
+  return (
+    <section className="section section--ink lines" aria-labelledby="lines-title">
+      <div className="container">
+        <h2 id="lines-title" className="display lines__title">
+          <span className="serif">Product</span> lines
+        </h2>
+        <ul className="lines__grid">
+          {products.map((p, i) => (
+            <li key={p.slug}>
+              <Link to={`/products#${p.slug}`} className="lines__card pv-host">
+                <span className="lines__num">{String(i + 1).padStart(2, '0')}</span>
+                <div className="lines__visual">
+                  <ProductVisual type={p.visual} />
+                </div>
+                <h3 className="lines__name">{p.name}</h3>
+                <p className="lines__meta">{p.live ? `Live · ${p.live}` : p.category}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

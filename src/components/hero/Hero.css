@@ -1,112 +1,178 @@
 .hero {
+  --r: 0px;
   position: relative;
+  min-height: 100svh;
+  overflow: hidden;
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: 100svh;
-  padding: calc(var(--header-h) + 1rem) var(--gutter) clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  max-width: var(--max);
-  margin-inline: auto;
 }
 
-/* The K mark, at display size */
+/* Both layers stack in the same cell; the lens copy sits on top. */
+.hero__layer {
+  grid-area: 1 / 1 / 2 / 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-top: var(--header-h);
+  min-height: 0;
+}
+
 .hero__mark {
-  align-self: start;
-  width: clamp(8.5rem, 4rem + 13vw, 17rem);
-  color: var(--text);
-  transform-origin: 0 0;
+  position: absolute;
+  inset: calc(var(--header-h) + 4vh) 0 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
 }
 .hero__mark svg {
+  width: min(70vw, 62vh, 640px);
+  height: auto;
+  color: rgba(var(--text-rgb), 0.07);
+}
+.hero__mark svg path[fill^='var'] {
+  fill: rgba(var(--violet-rgb), 0.35);
+}
+
+.hero__copy {
+  position: relative;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+.hero__eyebrow {
+  color: var(--text-dim);
+}
+.hero__title {
+  font-size: var(--fs-mega);
+  max-width: 11ch;
+}
+.hero__title .serif {
+  display: block;
+  font-size: 1.12em;
+  line-height: 0.85;
+}
+
+/* Lens: same scene, violet ground, clipped to a circle at the pointer */
+.hero__layer--lens {
+  --text: var(--on-violet);
+  --text-rgb: 12, 8, 32;
+  --text-dim: rgba(12, 8, 32, 0.75);
+  --accent: var(--bg);
+  background: var(--violet);
+  color: var(--text);
+  clip-path: circle(var(--r) at var(--mx, 50%) var(--my, 50%));
+  transition: clip-path 0.5s var(--ease-out);
+  pointer-events: none;
+}
+.hero__layer--lens .hero__mark svg {
+  color: rgba(12, 8, 32, 0.14);
+}
+.hero__layer--lens .hero__mark svg path[fill^='var'] {
+  fill: rgba(244, 236, 232, 0.5);
+}
+.hero--lens:hover {
+  --r: clamp(90px, 9vw, 150px);
+}
+.hero--lens:hover .hero__layer--lens {
+  transition: clip-path 0.5s var(--ease-out);
+}
+
+/* Bottom row: latest launch card left, lead right */
+.hero__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  width: 100%;
+}
+.hero__latest {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'label label'
+    'img name'
+    'img kind';
+  column-gap: 0.85rem;
+  row-gap: 0.2rem;
+  align-items: end;
+  padding: 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(var(--bg-rgb), 0.7);
+  backdrop-filter: blur(8px);
+  max-width: 22rem;
+  transition: border-color 0.3s, transform 0.4s var(--ease-out);
+}
+.hero__latest:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.hero__latest-label {
+  grid-area: label;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  margin-bottom: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.hero__latest-label::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+.hero__latest-img {
+  grid-area: img;
+  display: block;
+  width: 96px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.hero__latest-img img {
   display: block;
   width: 100%;
   height: auto;
 }
-
-.hero__base {
-  display: grid;
-  gap: 2rem;
-  align-items: end;
-  margin-top: 3rem;
-}
-
-.hero__title {
-  font-size: clamp(2.3rem, 0.8rem + 3.9vw, 5rem);
-  text-indent: 1.6em;
-}
-.hero__clip {
-  display: inline-block;
-  text-indent: 0; /* inline-blocks inherit the title's indent; only the first line takes it */
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.04em; /* room for the descender-free caps' overshoot */
-}
-.hero__word {
-  display: inline-block;
-}
-/* Inline marks sit on the cap height */
-.hero__pill {
-  display: inline-grid;
-  place-items: center;
-  width: 1.45em;
-  height: 0.62em;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  vertical-align: 0.1em;
-  text-indent: 0;
-}
-.hero__pill svg {
-  width: auto;
-  height: 0.42em;
-  color: inherit; /* .logo-mark defaults to the text colour */
-}
-.hero__spark {
-  width: 0.72em;
-  height: 0.72em;
-  color: var(--accent);
-  vertical-align: 0.02em;
-}
-
-.hero__lead,
-.hero__scroll {
-  font-size: var(--fs-small);
-  line-height: 1.35;
+.hero__latest-name {
+  grid-area: name;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.hero__latest-kind {
+  grid-area: kind;
+  font-size: var(--fs-label);
+  color: var(--text-dim);
+  text-transform: uppercase;
 }
 .hero__lead {
-  max-width: 24ch;
-}
-.hero__scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  justify-self: end;
+  max-width: 30ch;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: right;
 }
 
-@media (min-width: 900px) {
-  .hero__base {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
-    column-gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-  }
-  .hero__title {
-    grid-column: 2;
-    grid-row: 1;
+@media (max-width: 699px) {
+  .hero__foot {
+    flex-direction: column;
+    align-items: stretch;
   }
   .hero__lead {
-    grid-column: 1;
-    grid-row: 1;
+    text-align: left;
+    order: -1;
   }
-  .hero__scroll {
-    grid-column: 3;
-    grid-row: 1;
-  }
-}
-
-@media (max-width: 899px) {
-  .hero__base {
-    grid-template-columns: 1fr auto;
-  }
-  .hero__title {
-    grid-column: 1 / -1;
+  .hero__latest {
+    max-width: none;
   }
 }

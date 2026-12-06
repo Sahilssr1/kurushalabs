@@ -13,6 +13,7 @@
   --violet: #ac7cfc; /* Violet: fills, panels, buttons */
   --violet-rgb: 172, 124, 252;
   --on-violet: #0c0820; /* text on violet, in both themes (6.6:1) */
+  --ivory: #f4ece8; /* the ivory itself, in both themes (text on ink sections) */
   --text: #0c0820;
   --text-rgb: 12, 8, 32;
   --text-dim: #4a4458;
@@ -192,8 +193,9 @@ ol {
   padding-block: var(--section-y);
 }
 /* Consecutive sections on the same background share one gap, not two */
-.section:not(.section--paper) + .section:not(.section--paper),
-.section--paper + .section--paper {
+.section:not(.section--paper, .section--ink) + .section:not(.section--paper, .section--ink),
+.section--paper + .section--paper,
+.section--ink + .section--ink {
   padding-top: 0;
 }
 
@@ -250,19 +252,56 @@ ol {
   line-height: 1;
 }
 
-/* Display headings: regular-weight caps, set tight. A `.serif` span inside
-   them is no longer styled differently: it reads as part of the line. */
-:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title) {
+/* Display headings: heavy caps, set tight, with `.serif` accent words in
+   Instrument Serif (upright, accent colour) — bold sans + serif pairing. */
+:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) {
   font-family: var(--font-sans);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
 }
-:root :is(.h2, .hero__title, .page-header__title, .intro__title, .why__title) .serif {
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
+:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) .serif {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+/* Faint topographic contours behind a section. The colour comes from the
+   text token, so it works in both themes. */
+.contours {
+  position: relative;
+  isolation: isolate;
+}
+.contours::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(var(--text-rgb), 0.09);
+  -webkit-mask: url('/contours.svg') center / cover no-repeat;
+  mask: url('/contours.svg') center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* Ink sections: the canvas and text swap roles (dark ground in light theme,
+   a lifted near-black in dark theme). */
+.section--ink {
+  --text: var(--ivory);
+  --text-rgb: 244, 236, 232;
+  --text-dim: rgba(244, 236, 232, 0.72);
+  --text-mute: rgba(244, 236, 232, 0.5);
+  --line: rgba(244, 236, 232, 0.14);
+  --line-strong: rgba(244, 236, 232, 0.3);
+  --accent: var(--violet);
+  --accent-rgb: var(--violet-rgb);
+  background: var(--on-violet);
+  color: var(--text);
+}
+:root[data-theme='dark'] .section--ink {
+  background: var(--bg-2);
 }
 
 /* Large text link with a long arrow: "View all work (3) →" */
@@ -366,5 +405,30 @@ ol {
 @media print {
   body::after {
     display: none;
+  }
+}
+
+/* Infinite marquee: render the content twice inside .marquee as two .marquee__group */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee--reverse {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee__group {
+  display: flex;
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
   }
 }

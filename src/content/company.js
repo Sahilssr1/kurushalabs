@@ -53,7 +53,7 @@ export const technologies = [
 export const projects = [
   {
     slug: 'influencer-league',
-    kind: 'SaaS platform', // short caption on the home work grid
+    kind: 'SaaS platform', // short caption on the home page
     title: 'Influencer League',
     url: 'https://www.influencerleague.in/',
     domain: 'influencerleague.in',
@@ -70,7 +70,7 @@ export const projects = [
   },
   {
     slug: 'mangadrifter',
-    kind: 'Webtoon platform', // short caption on the home work grid
+    kind: 'Webtoon platform', // short caption on the home page
     title: 'MangaDrifter',
     url: 'https://mangadrifter.com/',
     domain: 'mangadrifter.com',
@@ -87,7 +87,7 @@ export const projects = [
   },
   {
     slug: 'airesumecv',
-    kind: 'AI resume builder', // short caption on the home work grid
+    kind: 'AI resume builder', // short caption on the home page
     title: 'AiResumeCV',
     url: 'https://airesumcv.online/',
     domain: 'airesumcv.online',

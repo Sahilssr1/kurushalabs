@@ -38,14 +38,19 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   swaps the roles (near-black canvas, ivory text, `--accent` becomes the violet itself). Text on violet fills
   uses `--on-violet` (dark in both themes); the violet footer re-scopes the light tokens. Use tokens, never
   fixed colours, so both themes work.
-- Design language (modelled on a minimal Swiss-style studio site): big headings are Geist at weight 400,
-  uppercase and tightly tracked, set by one `:root :is(...)` rule in `global.css` (a `.serif` span inside
-  them is no longer styled differently). Labels are small plain caps; buttons are small-caps pills (filled
-  ink or thin outline); `.big-link` is the large "VIEW ALL WORK →" link with `ui/ArrowRight.jsx`.
-- Home is: typographic hero (the K mark at full size; headline words and inline marks from `hero` in
-  `content/site.js`), Work grid (live products, captions from each project's `kind`), What we do
-  (`servicesStatement` in `content/services.js`), Process grid (`process`), Built-with strip. The footer is
-  the closing call to action on every page (copy in `cta` in `content/site.js`).
+- Design language (modelled on a motorsport-driver portfolio): big headings are Geist at weight 700,
+  uppercase and tightly tracked, with `.serif` accent words in Instrument Serif (upright, `--accent`),
+  set by one `:root :is(...)` rule in `global.css` (add `.display` to use it elsewhere). Headline copy with
+  serif words is an array of strings and `{ serif }` objects rendered by `ui/Mixed.jsx`. `.contours` adds
+  the faint topographic background (`public/contours.svg` as a mask); `.section--ink` is the near-black
+  section that re-scopes the text tokens to `--ivory`. `.marquee` / `.marquee__group` (global) is the
+  infinite band. Buttons are small-caps pills (`primary`, `ghost`, `violet`).
+- Home is: hero (contours, faded K mark, bold + serif headline from `hero`, a violet cursor lens on fine
+  pointers that duplicates the scene inside a clip-path circle, "Latest launch" card), Ticker (giant
+  marquee of `ticker` behind a product clip), Statement (ink, word-by-word scroll reveal), Collage
+  (scattered product captures with `collageNotes` quotes), Split (`split`: serif word over bold word),
+  Lines (ink grid of notched product-line cards). The footer is the closing call to action on every page:
+  an ink card with a notch tab on a ground fading to violet (copy in `cta` in `content/site.js`).
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).

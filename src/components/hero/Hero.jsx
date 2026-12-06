@@ -1,86 +1,98 @@
-import { Fragment } from 'react'
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { LogoMark } from '../ui/Logo'
+import Mixed from '../ui/Mixed'
+import Picture from '../media/Picture'
 import { EASE } from '../../lib/motion'
+import { useFinePointer, usePrefersReducedMotion } from '../../hooks/useMedia'
 import { hero } from '../../content/site'
+import { project, shots } from '../../content/media'
 import './Hero.css'
 
-/* Small marks set inline in the headline. */
-function InlineIcon({ icon }) {
-  if (icon === 'mark') {
-    return (
-      <span className="hero__pill" aria-hidden="true">
-        <LogoMark mono />
-      </span>
-    )
-  }
-  return (
-    <svg className="hero__spark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path d="M16 0c1.2 8.6 7.4 14.8 16 16-8.6 1.2-14.8 7.4-16 16-1.2-8.6-7.4-14.8-16-16C8.6 14.8 14.8 8.6 16 0z" fill="currentColor" />
-    </svg>
-  )
-}
-
-// One entry per word or mark, so the headline can wrap between any two.
-const WORDS = hero.headline.flatMap((part) => (typeof part === 'string' ? part.split(' ') : [part]))
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 1.1, ease: EASE, delay },
+})
 
 /*
- * Typographic hero: the K mark at full size top-left, the headline set large
- * at the bottom right with small marks inline, and a one-line description and
- * scroll cue along the bottom edge.
+ * The K mark at full height in the middle with the headline across it. On a
+ * fine pointer a violet lens follows the cursor and shows the same scene
+ * inverted underneath (a duplicate layer clipped to a circle).
  */
 export default function Hero() {
-  return (
-    <section className="hero" aria-labelledby="hero-title">
-      <motion.div
-        className="hero__mark"
-        initial={{ opacity: 0, scale: 0.86, rotate: -8 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ duration: 1.3, ease: EASE, delay: 0.1 }}
-        aria-hidden="true"
-      >
-        <LogoMark />
-      </motion.div>
+  const ref = useRef(null)
+  const fine = useFinePointer()
+  const reduced = usePrefersReducedMotion()
+  const lens = fine && !reduced
+  const latest = project(hero.latest.project)
+  const shot = shots[hero.latest.project]
 
-      <div className="hero__base">
-        <motion.p
-          className="hero__lead"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: EASE, delay: 0.9 }}
-        >
+  const move = (e) => {
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
+
+  const scene = (
+    <>
+      <div className="hero__mark">
+        <LogoMark />
+      </div>
+      <div className="hero__copy container">
+        <p className="label hero__eyebrow">{hero.eyebrow}</p>
+        <p className="hero__title" aria-hidden="true">
+          <Mixed parts={hero.title} />
+        </p>
+      </div>
+    </>
+  )
+
+  return (
+    <section
+      ref={ref}
+      className={`hero contours${lens ? ' hero--lens' : ''}`}
+      aria-labelledby="hero-title"
+      onPointerMove={lens ? move : undefined}
+    >
+      <motion.div className="hero__layer" {...rise(0.15)}>
+        {scene}
+      </motion.div>
+      {lens && (
+        <div className="hero__layer hero__layer--lens" aria-hidden="true">
+          {scene}
+        </div>
+      )}
+
+      <h1 id="hero-title" className="visually-hidden">
+        {hero.title.map((p) => (typeof p === 'string' ? p : p.serif)).join(' ')}
+      </h1>
+
+      <div className="hero__foot container">
+        {latest && (
+          <motion.a
+            className="hero__latest"
+            href={latest.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...rise(0.8)}
+          >
+            <span className="hero__latest-label">{hero.latest.label}</span>
+            {shot && (
+              <span className="hero__latest-img">
+                <Picture image={shot} sizes="192px" alt="" />
+              </span>
+            )}
+            <span className="hero__latest-name">{latest.title}</span>
+            <span className="hero__latest-kind">
+              {latest.kind} · {latest.domain}
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </span>
+          </motion.a>
+        )}
+        <motion.p className="hero__lead" {...rise(0.95)}>
           {hero.lead}
         </motion.p>
-
-        <h1 id="hero-title" className="hero__title">
-          {WORDS.map((part, i) => (
-            <Fragment key={i}>
-              <span className="hero__clip">
-                <motion.span
-                  className="hero__word"
-                  initial={{ y: '105%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 1, ease: EASE, delay: 0.35 + i * 0.05 }}
-                >
-                  {typeof part === 'string' ? part : <InlineIcon icon={part.icon} />}
-                </motion.span>
-              </span>{' '}
-            </Fragment>
-          ))}
-        </h1>
-
-        <motion.a
-          href="#work"
-          className="hero__scroll"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-        >
-          Scroll down
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-            <path d="M3 3l10 10M13 5v8H5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-        </motion.a>
       </div>
     </section>
   )

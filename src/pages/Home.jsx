@@ -1,19 +1,21 @@
 import Seo from '../components/ui/Seo'
 import Hero from '../components/hero/Hero'
-import Work from '../components/sections/Work'
-import WhatWeDo from '../components/sections/WhatWeDo'
-import Process from '../components/sections/Process'
-import StackStrip from '../components/sections/StackStrip'
+import Ticker from '../components/sections/Ticker'
+import Statement from '../components/sections/Statement'
+import Collage from '../components/sections/Collage'
+import Split from '../components/sections/Split'
+import Lines from '../components/sections/Lines'
 
 export default function Home() {
   return (
     <>
       <Seo />
       <Hero />
-      <Work />
-      <WhatWeDo />
-      <Process />
-      <StackStrip />
+      <Ticker />
+      <Statement />
+      <Collage />
+      <Split />
+      <Lines />
     </>
   )
 }
