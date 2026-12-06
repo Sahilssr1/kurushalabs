@@ -20,13 +20,7 @@
 .page-header__title {
   margin-top: 1.75rem;
   font-size: var(--fs-display);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
   max-width: 16ch;
-}
-.page-header__title .serif {
-  color: var(--text-dim);
 }
 .page-header__lead {
   margin-top: 2rem;

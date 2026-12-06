@@ -11,7 +11,7 @@ function Row({ items, reverse }) {
           {items.map((t) => (
             <li key={t.name} className="marquee__item">
               <span className="marquee__name">{t.name}</span>
-              <span className="marquee__dot" aria-hidden="true" />
+              <span className="marquee__star" aria-hidden="true">☆</span>
             </li>
           ))}
         </ul>

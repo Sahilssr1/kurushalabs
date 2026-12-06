@@ -38,6 +38,11 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   swaps the roles (near-black canvas, ivory text, `--accent` becomes the violet itself). Text on violet fills
   uses `--on-violet` (dark in both themes); the CTA card re-scopes the light tokens. Use tokens, never fixed
   colours, so both themes work. The hero scene takes a `dark` prop (from `useTheme`) and has its own `THEMES` palette.
+- Typography: big headings (`.h2`, hero, page header, CTA, Intro, WhyUs titles) use `--font-display`
+  (Barlow Semi Condensed, bold, uppercase) via one `:root :is(...)` rule in `global.css`; inside them a
+  `.serif` span is a violet accent word, not an italic. Body copy is Geist.
+- Home Services is a scrolling list beside a sticky card stage (desktop); the service crossing the middle
+  of the viewport is active. Small screens get each card inline.
 - The hero stack's per-layer technology labels come from `heroStack` in `content/company.js`.
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
@@ -89,7 +94,7 @@ main bundle.
 ### Sections and pages
 
 Home composes the sections in `components/sections/` in order and the inner pages reuse them. Section
-labels are plain text (no "01 —" numbering); only `Intro` and `Projects` take a `label` prop, for
+labels are plain text (no "01 —" numbering; CSS wraps `.label` in `[ ]` brackets); only `Intro` and `Projects` take a `label` prop, for
 page-specific wording. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
 crawler defaults and JSON-LD) instead of rendering new ones.
 

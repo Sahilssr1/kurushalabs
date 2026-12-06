@@ -31,15 +31,13 @@
 .cta__label {
   color: rgba(var(--text-rgb), 0.72) !important;
 }
-.cta__label::before {
-  background: var(--text);
+.cta__label::before,
+.cta__label::after {
+  color: var(--text);
 }
 .cta__title {
   margin-top: 1.5rem;
   font-size: var(--fs-mega);
-  font-weight: 500;
-  letter-spacing: -0.055em;
-  line-height: 0.92;
 }
 .cta__foot {
   display: grid;

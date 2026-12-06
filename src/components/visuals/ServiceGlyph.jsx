@@ -10,14 +10,14 @@ const PATHS = {
   'business-automation': 'M16 4a12 12 0 1 1-11.3 8M4 4v8h8M16 10v6l4 3',
 }
 
-export default function ServiceGlyph({ slug }) {
+export default function ServiceGlyph({ slug, strokeWidth = 1.5 }) {
   return (
     <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
       <path
         d={PATHS[slug] ?? PATHS['software-engineering']}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
       />

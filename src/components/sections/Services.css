@@ -1,164 +1,204 @@
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.services__aside {
+/* Services: a scrolling list beside a sticky card stage (see Services.jsx) */
+.services__head {
   display: grid;
-  gap: 1.5rem;
-  justify-items: start;
+  justify-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  text-align: center;
 }
-@media (min-width: 900px) {
-  .services__aside {
-    justify-items: end;
-    text-align: right;
-  }
+.services__head .h2 {
+  font-size: clamp(2.6rem, 1.2rem + 5vw, 6.5rem);
 }
-
-.services__grid {
-  display: grid;
-  gap: 0.75rem;
-}
-@media (min-width: 640px) {
-  .services__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1100px) {
-  .services__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.services__grid > li {
-  display: flex;
+.services__head .lead {
+  max-width: 52ch;
 }
 
-.service {
+/* ---------- Card (shared by the stage and the small-screen list) ---------- */
+.svc-card {
+  --card-fg: var(--on-violet);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  width: 100%;
-  min-height: 0;
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(360px circle at var(--px, 50%) var(--py, 120%), rgba(var(--violet-rgb), 0.16), transparent 60%),
-    linear-gradient(180deg, rgba(var(--violet-rgb), 0.07), rgba(var(--violet-rgb), 0.02));
-  box-shadow: inset 0 0 0 1px var(--line);
-  transform-style: preserve-3d;
-  will-change: transform;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  height: 100%;
+  padding: clamp(1.1rem, 0.8rem + 1.2vw, 2rem);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  color: var(--card-fg);
+  background: var(--card-bg);
 }
-@media (min-width: 640px) {
-  .service {
-    min-height: 260px;
-  }
-}
-@media (min-width: 1100px) {
-  .service {
-    min-height: 290px;
-  }
-}
-
-/* Rotating conic border, revealed on hover/focus */
-.service__border {
+/* Faint concentric rings behind the glyph */
+.svc-card::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 0 62%, var(--accent) 80%, #ded2ff 86%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.5s;
-  animation: spin-border 3.6s linear infinite;
-  animation-play-state: paused;
+  inset: -20%;
+  background: repeating-radial-gradient(
+    circle at 70% 45%,
+    transparent 0 46px,
+    color-mix(in srgb, var(--card-fg) 9%, transparent) 46px 47px
+  );
   pointer-events: none;
 }
-.service:hover .service__border,
-.service:focus-visible .service__border {
-  opacity: 1;
-  animation-play-state: running;
+.svc-card--violet {
+  --card-bg: var(--violet);
 }
-@keyframes spin-border {
-  to {
-    --angle: 360deg;
-  }
+.svc-card--ink {
+  --card-bg: var(--text);
+  --card-fg: var(--bg);
+  --glyph: var(--violet);
 }
-
-.service__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+.svc-card--paper {
+  --card-bg: var(--bg-3);
+  --card-fg: var(--text);
+  --glyph: var(--accent);
 }
-.service__glyph {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: rgba(var(--text-rgb), 0.04);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--text);
-  transform: translateZ(30px);
-  transition: color 0.4s, background 0.4s;
+.svc-card > * {
+  position: relative;
 }
-.service:hover .service__glyph {
-  color: var(--on-violet);
-  background: var(--violet);
-}
-.service__idx {
+.svc-card__count {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  color: var(--text-mute);
+  letter-spacing: 0.12em;
+}
+.svc-card__glyph {
+  display: grid;
+  place-items: center;
+  color: var(--glyph, var(--card-fg));
+}
+.svc-card__glyph svg {
+  width: clamp(5rem, 30%, 12rem);
+  height: auto;
+}
+.svc-card__summary {
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
-.service__body {
+/* ---------- List ---------- */
+.svc__list {
   display: grid;
-  gap: 0.75rem;
-  transform: translateZ(20px);
+  gap: clamp(2.75rem, 2rem + 3vw, 4rem);
 }
-.service__title {
-  font-size: 1.3rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-.service__swap {
+.svc__item {
   display: grid;
+  gap: 1.5rem;
 }
-.service__swap > * {
-  grid-area: 1 / 1;
+.svc__mini {
+  aspect-ratio: 4 / 3;
 }
-.service__summary,
-.service__detail {
-  font-size: 0.9rem;
+.svc__text {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.svc__num {
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: var(--violet);
+  color: var(--on-violet);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.svc__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.svc__desc {
+  max-width: 50ch;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
   color: var(--text-dim);
-  transition: opacity 0.45s, transform 0.6s var(--ease-out);
 }
-.service__detail {
-  opacity: 0;
-  transform: translateY(12px);
-  color: var(--text);
+.svc__deliv {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
 }
-@media (hover: hover) and (pointer: fine) {
-  .service:hover .service__summary,
-  .service:focus-visible .service__summary {
-    opacity: 0;
-    transform: translateY(-12px);
+.svc__deliv li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.svc__deliv li::before {
+  content: '☆';
+  color: var(--accent);
+}
+
+.svc__stage {
+  display: none;
+}
+
+.services__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/* ---------- Desktop: list on the left, sticky stage on the right ---------- */
+@media (min-width: 1000px) {
+  .svc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 1rem + 5vw, 7rem);
   }
-  .service:hover .service__detail,
-  .service:focus-visible .service__detail {
+  .svc__list {
+    gap: 0;
+  }
+  .svc__item {
+    min-height: 62svh;
+    align-content: center;
+    padding-block: 3rem;
+  }
+  .svc__mini {
+    display: none;
+  }
+  /* The list dims everything except the active service */
+  .svc__text {
+    opacity: 0.24;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .svc__item.is-active .svc__text,
+  .svc__item:focus-within .svc__text {
+    opacity: 1;
+  }
+
+  .svc__stage {
+    --stage-h: min(36vw, 64svh);
+    position: sticky;
+    /* Centred in the viewport below the header, and level with the first item */
+    top: calc((100svh + var(--header-h) - var(--stage-h)) / 2);
+    align-self: start;
+    display: grid;
+    height: var(--stage-h);
+    margin-top: calc(31svh - var(--stage-h) / 2);
+  }
+  .svc__layer {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    transition:
+      opacity 0.45s var(--ease-out),
+      transform 0.7s var(--ease-out);
+  }
+  .svc__layer.is-active {
     opacity: 1;
     transform: none;
   }
-}
-@media not ((hover: hover) and (pointer: fine)) {
-  .service__detail {
-    display: none;
+  .svc__layer .svc-card__glyph svg {
+    transition: transform 0.9s var(--ease-out);
+    transform: rotate(-8deg) scale(0.9);
+  }
+  .svc__layer.is-active .svc-card__glyph svg {
+    transform: none;
   }
 }

@@ -170,6 +170,20 @@ export default function Hero() {
         </motion.p>
 
         <h1 id="hero-title" className="hero__title">
+          {/* A violet stroke that draws itself behind the headline */}
+          <svg className="hero__squiggle" viewBox="0 0 600 200" aria-hidden="true" focusable="false">
+            <motion.path
+              d="M12 158C92 70 168 34 214 78s-6 104 46 98 64-120 128-128 70 92 128 84 58-74 72-96"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="24"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ pathLength: reduced ? 1 : 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 1.6, ease: EASE, delay: 0.9 }}
+            />
+          </svg>
           <span className="hero__line">
             <SplitText text="Engineering" animateOnMount delay={0.3} />
           </span>

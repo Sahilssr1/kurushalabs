@@ -259,21 +259,31 @@
   margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 .hero__title {
-  font-size: clamp(3rem, 0.6rem + 6.6vw, 8.25rem);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.8rem, 0.6rem + 5vw, 6.75rem);
 }
 .hero__line {
+  position: relative;
   display: block;
+}
+.hero__title {
+  position: relative;
+  isolation: isolate;
+  width: fit-content; /* the squiggle is sized against the text, not the container */
+}
+.hero__squiggle {
+  position: absolute;
+  z-index: -1;
+  /* Kept behind the first two lines: the accent words share its colour */
+  top: 2%;
+  left: 26%;
+  width: 62%;
+  height: auto;
+  color: var(--violet);
+  opacity: 0.9;
+  pointer-events: none;
 }
 .hero__line--second {
   color: var(--text-dim);
-}
-.hero__accent {
-  color: var(--text);
-  letter-spacing: -0.02em;
-  font-size: 1.08em;
 }
 .hero__accent .split__inner {
   transform-origin: 50% 100%;
