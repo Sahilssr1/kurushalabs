@@ -73,8 +73,8 @@ export default function Header() {
         transition={{ duration: 0.5, ease: EASE }}
       >
         <div className="header__inner container">
-          <Link to="/" className="header__brand" aria-label="Kurusalab — home">
-            <Logo />
+          <Link to="/" className="header__brand" aria-label="Kurusa Labs — home">
+            <Logo decorative />
           </Link>
 
           <nav className="header__nav" aria-label="Primary">

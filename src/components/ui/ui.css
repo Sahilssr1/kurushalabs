@@ -22,25 +22,19 @@
   will-change: transform;
 }
 
-/* Logo */
+/* Logo (inline SVG; height sets the size) */
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 600;
-  font-size: 1.12rem;
-  letter-spacing: -0.03em;
+  display: block;
+  height: 30px;
+  width: auto;
+  aspect-ratio: 1370 / 232;
+  color: var(--text);
 }
 .logo-mark {
   display: block;
   flex: none;
-  width: var(--logo-size);
-  height: var(--logo-size);
-}
-.logo-mark img {
-  width: 100%;
-  height: 100%;
-  border-radius: 22%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-  object-fit: cover;
+  height: 1em;
+  width: auto;
+  aspect-ratio: 267 / 232;
+  color: var(--text);
 }

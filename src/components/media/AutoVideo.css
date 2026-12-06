@@ -2,7 +2,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--ink-2);
+  background: var(--bg-2);
   cursor: pointer;
 }
 .av__poster,
@@ -32,13 +32,13 @@
   height: 34px;
   border-radius: 50%;
   color: var(--text);
-  background: rgba(14, 8, 32, 0.78);
+  background: rgba(244, 236, 232, 0.86);
   border: 1px solid var(--line-strong);
   transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out);
 }
 .av__toggle:hover {
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
   transform: scale(1.06);
 }
 .av__toggle:focus-visible {

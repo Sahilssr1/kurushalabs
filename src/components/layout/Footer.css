@@ -2,7 +2,7 @@
   position: relative;
   padding-top: clamp(4rem, 3rem + 5vw, 7rem);
   padding-bottom: 1.5rem;
-  background: var(--ink);
+  background: var(--bg);
   border-top: 1px solid var(--line);
   overflow: hidden;
 }
@@ -88,29 +88,16 @@
 }
 
 .footer__mark {
-  display: flex;
-  align-items: center;
-  gap: 0.12em;
   margin-top: clamp(3rem, 2rem + 5vw, 6rem);
-  font-size: clamp(3.2rem, 0.6rem + 14.5vw, 15rem);
-  font-weight: 600;
-  letter-spacing: -0.065em;
-  line-height: 0.8;
-  color: var(--ink-3);
   user-select: none;
 }
-.footer__logo {
-  width: 0.62em !important;
-  height: 0.62em !important;
-}
-.footer__logo img {
-  border-radius: 18%;
-}
-.footer__mark span {
-  background: linear-gradient(180deg, #3b2470 0%, var(--ink-2) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.footer__mark .footer__wordmark {
+  width: 100%;
+  height: auto;
+  color: var(--violet);
+  /* Fades toward the bottom, like a watermark */
+  mask-image: linear-gradient(180deg, #000 20%, rgba(0, 0, 0, 0.35));
+  -webkit-mask-image: linear-gradient(180deg, #000 20%, rgba(0, 0, 0, 0.35));
 }
 
 .footer__bottom {

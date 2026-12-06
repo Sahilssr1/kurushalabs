@@ -43,7 +43,8 @@ export default function TechStack() {
         </div>
       </div>
 
-      <div className="tech__marquees">
+      {/* Decorative: the same names are listed, readable, in the groups below */}
+      <div className="tech__marquees" aria-hidden="true">
         <Row items={technologies.slice(0, half)} />
         <Row items={technologies.slice(half)} reverse />
       </div>

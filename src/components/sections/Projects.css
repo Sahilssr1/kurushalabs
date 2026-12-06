@@ -25,9 +25,9 @@
   padding: clamp(1.25rem, 1rem + 3vw, 3.5rem) clamp(1rem, 0.5rem + 2.5vw, 3rem);
   border-radius: var(--radius-l);
   background:
-    radial-gradient(90% 80% at 85% 0%, rgba(var(--accent-rgb), 0.16), transparent 60%),
-    radial-gradient(70% 70% at 0% 100%, rgba(194, 166, 255, 0.08), transparent 60%),
-    var(--ink-2);
+    radial-gradient(90% 80% at 85% 0%, rgba(var(--violet-rgb), 0.3), transparent 60%),
+    radial-gradient(70% 70% at 0% 100%, rgba(var(--violet-rgb), 0.08), transparent 60%),
+    var(--bg-2);
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -35,7 +35,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(var(--text-rgb), 0.06) 1px, transparent 1px);
   background-size: 20px 20px;
   mask-image: linear-gradient(180deg, #000, transparent 80%);
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 80%);
@@ -130,8 +130,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6fd39b;
-  box-shadow: 0 0 0 4px rgba(111, 211, 155, 0.15);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--violet-rgb), 0.3);
   animation: blink 2s ease-in-out infinite;
 }
 

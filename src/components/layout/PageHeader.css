@@ -40,6 +40,6 @@
   position: fixed;
   inset: 0;
   z-index: 150;
-  background: var(--ink-3);
+  background: var(--bg-3);
   pointer-events: none;
 }

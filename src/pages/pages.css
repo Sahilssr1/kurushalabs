@@ -13,7 +13,7 @@
   color: var(--text);
 }
 .jump__link:hover {
-  color: var(--ink);
+  color: var(--bg);
   background: var(--text);
   border-color: var(--text);
 }
@@ -45,9 +45,9 @@
   border-radius: var(--radius-l);
   border: 1px solid var(--line);
   background:
-    radial-gradient(90% 80% at 80% 10%, rgba(194, 166, 255, 0.08), transparent 60%),
+    radial-gradient(90% 80% at 80% 10%, rgba(var(--violet-rgb), 0.08), transparent 60%),
     radial-gradient(70% 70% at 10% 100%, rgba(var(--accent-rgb), 0.08), transparent 60%),
-    var(--ink-2);
+    var(--bg-2);
 }
 .detail__info {
   display: grid;
@@ -226,7 +226,7 @@
   padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
   border-radius: var(--radius-l);
   border: 1px solid var(--line);
-  background: var(--ink-2);
+  background: var(--bg-2);
 }
 
 .form {
@@ -261,7 +261,7 @@
   padding: 0.95rem 1rem;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
-  background: var(--ink);
+  background: var(--bg);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
@@ -269,7 +269,7 @@
 }
 .field select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23a4a3a8' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a4458' stroke-width='1.4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   padding-right: 2.5rem;
@@ -287,12 +287,12 @@
 }
 .field.has-error input,
 .field.has-error textarea {
-  border-color: #ff6b6b;
+  border-color: #c0262d;
 }
 .field__error,
 .form__error {
   font-size: 0.82rem;
-  color: #ff8a8a;
+  color: #b3202a;
 }
 .form__hp {
   position: absolute;
@@ -328,8 +328,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
 }
 .contact__done h2 {
   font-size: var(--fs-h3);

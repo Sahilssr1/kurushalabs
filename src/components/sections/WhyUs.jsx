@@ -9,7 +9,7 @@ export default function WhyUs() {
     <section id="why" className="section section--paper why" aria-labelledby="why-title">
       <div className="container">
         <div className="why__head">
-          <p className="label">Why Kurusalab</p>
+          <p className="label">Why Kurusa Labs</p>
           <h2 id="why-title" className="why__title">
             <SplitText text="Built like a product company." />
             <br />

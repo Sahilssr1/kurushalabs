@@ -1,6 +1,6 @@
 .approach {
   position: relative;
-  background: var(--ink-2);
+  background: var(--bg-2);
   border-block: 1px solid var(--line);
 }
 .approach__pin {
@@ -69,7 +69,7 @@
   margin-top: 0.3rem;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  background: var(--ink-2);
+  background: var(--bg-2);
   transition: background 0.5s, border-color 0.5s, box-shadow 0.5s;
 }
 .step.is-active .step__node {

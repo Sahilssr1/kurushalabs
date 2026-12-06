@@ -4,8 +4,8 @@
 .cta__card {
   position: relative;
   padding: clamp(2rem, 1rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem);
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
   overflow: hidden;
   isolation: isolate;
   will-change: transform;
@@ -16,15 +16,15 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: repeating-linear-gradient(115deg, rgba(14, 8, 32, 0.06) 0 1px, transparent 1px 44px);
+  background-image: repeating-linear-gradient(115deg, rgba(var(--text-rgb), 0.06) 0 1px, transparent 1px 44px);
   mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 70%);
   -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000, transparent 70%);
 }
 .cta__label {
-  color: rgba(14, 8, 32, 0.7) !important;
+  color: rgba(var(--text-rgb), 0.72) !important;
 }
 .cta__label::before {
-  background: var(--ink);
+  background: var(--text);
 }
 .cta__title {
   margin-top: 1.5rem;
@@ -79,7 +79,7 @@
   font-size: 9.6px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  fill: var(--ink);
+  fill: var(--text);
 }
 .cta__badge > span {
   display: grid;
@@ -87,8 +87,8 @@
   width: 46%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--accent);
+  background: var(--text);
+  color: var(--violet);
 }
 @keyframes rotate {
   to {
@@ -101,9 +101,10 @@
   }
 }
 
-/* The accent hover fill would vanish on the accent card — invert it here. */
-.cta .btn--dark::before {
-  background: var(--text);
+/* The violet hover fill would vanish on the violet card — use ivory here. */
+.cta .btn--dark {
+  --btn-hover-bg: var(--bg);
+  --btn-hover-fg: var(--text);
 }
 
 /* Living violet gradient behind the card content */

@@ -119,7 +119,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact" description="Start a project with Kurusalab. Tell us about your product, platform or idea." />
+      <Seo title="Contact" description="Start a project with Kurusa Labs. Tell us about your product, platform or idea." />
       <PageHeader
         label="Contact"
         title="Have an idea?"

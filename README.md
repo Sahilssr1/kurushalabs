@@ -1,6 +1,6 @@
-# Kurusalab — website
+# Kurusa Labs — website
 
-Marketing website for **Kurusalab**, a product engineering and technology company.
+Marketing website for **Kurusa Labs**, a product engineering and technology company.
 Built with React 19 and Vite, with Lenis smooth scrolling, Framer Motion, GSAP ScrollTrigger
 and a React Three Fiber hero scene.
 
@@ -29,7 +29,7 @@ The site contains no testimonials, client logos, statistics or awards. Add them 
 
 ### Brand
 
-The logo, favicons and app icons are the existing Kurusalab assets from the live site
+The logo, favicons and app icons are the existing Kurusa Labs assets from the live site
 (`src/assets/brand/`, `public/`). The accent colour is the logo violet (`--accent: #9566ff`,
 `#6a2ee8` on light sections), defined in `src/styles/global.css`. Product screenshots are in
 `src/assets/products/` as AVIF + WebP at 800 and 1600 px.

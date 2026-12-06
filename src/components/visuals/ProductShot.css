@@ -3,9 +3,9 @@
   margin: 0;
   border-radius: 14px;
   border: 1px solid var(--line-strong);
-  background: #170e30;
+  background: var(--bg-2);
   overflow: hidden;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 40px 80px -40px rgba(var(--text-rgb), 0.26), 0 0 0 1px rgba(var(--text-rgb), 0.08);
 }
 .shot__bar {
   display: flex;
@@ -14,7 +14,7 @@
   height: 34px;
   padding-inline: 0.85rem;
   border-bottom: 1px solid var(--line);
-  background: #1c1238;
+  background: var(--bg-3);
 }
 .shot__dots {
   display: flex;
@@ -24,7 +24,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--text-rgb), 0.14);
 }
 .shot__url {
   display: inline-flex;
@@ -33,7 +33,7 @@
   margin-inline: auto;
   padding: 0.2rem 0.9rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--text-rgb), 0.05);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   color: var(--text-dim);

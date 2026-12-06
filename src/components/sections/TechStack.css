@@ -40,8 +40,8 @@
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1.1;
-  color: rgba(255, 255, 255, 0.05);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+  color: rgba(var(--text-rgb), 0.03);
+  -webkit-text-stroke: 1px rgba(var(--text-rgb), 0.38);
   transition: color 0.4s, -webkit-text-stroke-color 0.4s;
   white-space: nowrap;
 }

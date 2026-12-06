@@ -1,30 +1,27 @@
 /* ==========================================================================
-   Kurusalab — design system
-   Night-indigo canvas, warm paper for editorial sections, one signal accent.
+   Kurusa Labs — design system
+   Ivory canvas, violet accent, near-black type.
    ========================================================================== */
 
 :root {
-  /* Colour: the Kurusalab palette, sampled from the logo mark */
-  --ink: #0e0820; /* Night */
-  --ink-2: #1c0c3b; /* Midnight Indigo (logo stem) */
-  --ink-3: #2f1a5b; /* logo stem face */
-  --paper: #f4efe9; /* Warm Ivory (logo tile) */
-  --paper-2: #ebe4da;
-  --text: #f4efe9;
-  --text-dim: #b4acc8; /* Mist */
-  --text-mute: #8a82a3;
-  --ink-text: #1c0c3b;
-  --ink-text-dim: #5b5470; /* Slate Plum */
-  --line: rgba(244, 239, 233, 0.09);
-  --line-strong: rgba(244, 239, 233, 0.16);
-  --line-dark: rgba(28, 12, 59, 0.14);
-  /* Electric Violet (#8d42fe, the logo's bright facet), lifted to #9d5cff so
-     accent text stays above 4.5:1 on Night and Midnight Indigo */
-  --accent: #9d5cff;
-  --accent-bright: #8d42fe;
-  --accent-soft: rgba(141, 66, 254, 0.18);
-  --accent-rgb: 141, 66, 254;
-  --cool: #c2a6ff; /* Lavender */
+  /* Colour: two brand colours, Ivory and Violet, plus near-black text.
+     Every other value is a tint of one of them. */
+  --bg: #f4ece8; /* Ivory */
+  --bg-2: #eee3ea; /* Ivory with 8% Violet: cards, alternate sections */
+  --bg-3: #e9dbeb; /* Ivory with 15% Violet */
+  --violet: #ac7cfc; /* Violet: fills, panels, buttons (dark text on top, 6.6:1) */
+  --violet-rgb: 172, 124, 252;
+  --text: #0c0820;
+  --text-rgb: 12, 8, 32;
+  --text-dim: #4a4458;
+  --text-mute: #625c72;
+  --line: rgba(12, 8, 32, 0.1);
+  --line-strong: rgba(12, 8, 32, 0.18);
+  /* Violet deepened for text, icons and thin lines on ivory (6:1) */
+  --accent: #6c2bd9;
+  --accent-soft: rgba(172, 124, 252, 0.3);
+  --accent-rgb: 108, 43, 217;
+  --cool: #ac7cfc;
 
   /* Type */
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -52,7 +49,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --header-h: 72px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -82,7 +79,7 @@ html.lenis body {
 
 body {
   margin: 0;
-  background: var(--ink);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
@@ -132,8 +129,8 @@ ol {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #0e0820;
+  background: var(--violet);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -162,11 +159,7 @@ ol {
 }
 
 .section--paper {
-  /* Deep Violet keeps accent text above 4.5:1 on ivory */
-  --accent: #6c2bd9;
-  background: var(--paper);
-  color: var(--ink-text);
-  color-scheme: light;
+  background: var(--bg-2);
 }
 
 .visually-hidden {
@@ -185,8 +178,8 @@ ol {
   z-index: 200;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform 0.3s var(--ease-out);
@@ -204,9 +197,6 @@ ol {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-dim);
-}
-.section--paper .label {
-  color: var(--ink-text-dim);
 }
 .label::before {
   content: '';
@@ -235,9 +225,6 @@ ol {
   line-height: 1.5;
   color: var(--text-dim);
   max-width: 46ch;
-}
-.section--paper .lead {
-  color: var(--ink-text-dim);
 }
 
 .section-head {
@@ -299,7 +286,7 @@ ol {
     inset: 0;
     z-index: 120;
     pointer-events: none;
-    opacity: 0.05;
+    opacity: 0.035;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

@@ -1,10 +1,10 @@
 {
-  "name": "Kurusalab",
-  "short_name": "Kurusalab",
+  "name": "Kurusa Labs",
+  "short_name": "Kurusa",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0e0820",
-  "theme_color": "#0e0820",
+  "background_color": "#f4ece8",
+  "theme_color": "#f4ece8",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }

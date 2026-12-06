@@ -11,7 +11,7 @@
   padding-bottom: 1.5rem;
   overflow: hidden;
   isolation: isolate;
-  background: var(--ink);
+  background: var(--bg);
 }
 
 /* ---------- Background ---------- */
@@ -42,8 +42,14 @@
 .hero__spot {
   position: absolute;
   inset: 0;
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.08), transparent 60%);
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(var(--violet-rgb), 0.18), transparent 60%);
   transition: background 0.2s;
+}
+/* The spot follows the pointer; touch screens have none to follow */
+@media not ((hover: hover) and (pointer: fine)) {
+  .hero__spot {
+    display: none;
+  }
 }
 .hero__horizon {
   position: absolute;
@@ -51,7 +57,7 @@
   right: 0;
   bottom: 0;
   height: 40%;
-  background: linear-gradient(180deg, transparent, var(--ink) 85%);
+  background: linear-gradient(180deg, transparent, var(--bg) 85%);
 }
 
 /* ---------- 3D scene ---------- */
@@ -79,7 +85,7 @@
   inset: 15% 10%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 40% 40%, rgba(194, 166, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 40% 40%, rgba(var(--violet-rgb), 0.22), transparent 55%),
     radial-gradient(circle at 60% 65%, rgba(var(--accent-rgb), 0.25), transparent 50%);
   filter: blur(30px);
 }
@@ -116,10 +122,10 @@
   position: relative;
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px -30px rgba(var(--text-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   font-size: 0.75rem;
   color: var(--text-dim);
 }
@@ -168,7 +174,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6fd39b;
+  background: var(--accent);
 }
 .deploy__run {
   background: var(--accent);
@@ -234,8 +240,8 @@
   border-radius: 999px;
 }
 .glass--flow span.is-on {
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
 }
 .glass--flow i {
   width: 14px;

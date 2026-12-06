@@ -14,11 +14,11 @@
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  box-shadow: 0 12px 30px -10px rgba(var(--accent-rgb), 0.6);
+  box-shadow: 0 12px 30px -10px rgba(var(--violet-rgb), 0.6);
 }

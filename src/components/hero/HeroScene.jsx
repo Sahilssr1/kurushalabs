@@ -10,8 +10,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
  * digital product engineering without resorting to a laptop mockup.
  */
 
-const ACCENT = new THREE.Color('#8d42fe') // logo violet
-const COOL = new THREE.Color('#c2a6ff')
+const ACCENT = new THREE.Color('#9a62fb') // brand violet, a shade deeper so it reads on ivory
+const COOL = new THREE.Color('#ac7cfc')
 const LAYERS = 4
 const SLAB = { w: 2.7, h: 0.11, d: 1.9 }
 
@@ -26,7 +26,7 @@ function useStackResources() {
     const pulse = new THREE.SphereGeometry(0.035, 12, 12)
 
     const glass = new THREE.MeshPhysicalMaterial({
-      color: '#21143f',
+      color: '#fbf6f4',
       metalness: 0.2,
       roughness: 0.18,
       clearcoat: 1,
@@ -36,11 +36,11 @@ function useStackResources() {
       envMapIntensity: 1.1,
     })
     const glassTop = glass.clone()
-    glassTop.color = new THREE.Color('#2a1b4f')
+    glassTop.color = new THREE.Color('#f1e6f3')
 
-    const edge = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.18 })
+    const edge = new THREE.LineBasicMaterial({ color: '#0c0820', transparent: true, opacity: 0.16 })
     const edgeAccent = new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.9 })
-    const blockMat = new THREE.MeshStandardMaterial({ color: '#e9e6df', roughness: 0.4, metalness: 0.1 })
+    const blockMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4, metalness: 0.1 })
     const blockAccent = new THREE.MeshStandardMaterial({
       color: ACCENT,
       emissive: ACCENT,
@@ -171,7 +171,7 @@ function Orbit({ count }) {
     return g
   }, [count])
   const material = useMemo(
-    () => new THREE.PointsMaterial({ color: '#cfcbc2', size: 0.018, transparent: true, opacity: 0.7, sizeAttenuation: true }),
+    () => new THREE.PointsMaterial({ color: '#6c2bd9', size: 0.018, transparent: true, opacity: 0.4, sizeAttenuation: true }),
     [],
   )
   useEffect(() => () => {

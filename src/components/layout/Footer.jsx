@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { LogoMark } from '../ui/Logo'
+import Logo from '../ui/Logo'
 import { company, contact, socials } from '../../content/site'
 import { projects } from '../../content/company'
 import { services } from '../../content/services'
@@ -90,8 +90,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__mark" aria-hidden="true">
-          <LogoMark size={240} className="footer__logo" />
-          <span>{company.shortName}</span>
+          <Logo mono decorative className="footer__wordmark" />
         </div>
 
         <div className="footer__bottom">

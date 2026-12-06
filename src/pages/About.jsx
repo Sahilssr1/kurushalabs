@@ -11,7 +11,7 @@ export default function About() {
     <>
       <Seo
         title="Company"
-        description="Kurusalab is a product engineering company that builds its own digital products and delivers custom software and technology solutions."
+        description="Kurusa Labs is a product engineering company that builds its own digital products and delivers custom software and technology solutions."
       />
       <PageHeader
         label="Company"

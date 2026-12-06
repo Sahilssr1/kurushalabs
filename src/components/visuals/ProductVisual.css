@@ -10,25 +10,25 @@
 
 /* Palette */
 .pv-panel {
-  fill: #201540;
-  stroke: rgba(255, 255, 255, 0.1);
+  fill: var(--bg);
+  stroke: rgba(var(--text-rgb), 0.1);
 }
 .pv-panel--dim {
-  fill: #180f32;
-  stroke: rgba(255, 255, 255, 0.06);
+  fill: var(--bg-2);
+  stroke: rgba(var(--text-rgb), 0.06);
 }
 .pv-panel--glass {
-  fill: rgba(44, 30, 80, 0.75);
-  stroke: rgba(255, 255, 255, 0.18);
+  fill: rgba(var(--violet-rgb), 0.16);
+  stroke: rgba(var(--text-rgb), 0.18);
 }
 .pv-fill-2 {
-  fill: #2a1c4d;
+  fill: var(--bg-3);
 }
 .pv-line {
-  fill: #3d2c66;
+  fill: rgba(var(--text-rgb), 0.12);
 }
 .pv-line--strong {
-  fill: #d9d5cc;
+  fill: rgba(var(--text-rgb), 0.55);
 }
 .pv-accent {
   fill: var(--accent);
@@ -37,7 +37,7 @@
   fill: var(--cool);
 }
 .pv-ink {
-  fill: rgba(14, 8, 32, 0.55);
+  fill: rgba(var(--text-rgb), 0.55);
 }
 .pv-stroke {
   fill: none;
@@ -50,21 +50,21 @@
 .pv-text {
   font-family: var(--font-sans);
   font-size: 12px;
-  fill: #cfcbc2;
+  fill: var(--text-dim);
 }
 .pv-text--big {
   font-size: 18px;
   font-weight: 600;
-  fill: #f4efe9;
+  fill: var(--text);
 }
 .pv-text--ink {
-  fill: var(--ink);
+  fill: var(--text);
   font-weight: 600;
 }
 .pv-mono {
   font-family: var(--font-mono);
   font-size: 10px;
-  fill: #8a82a3;
+  fill: var(--text-mute);
 }
 
 /* Depth layers — move apart on hover */
@@ -98,7 +98,7 @@
 
 /* AI */
 .pv-edge {
-  stroke: rgba(255, 255, 255, 0.12);
+  stroke: rgba(var(--text-rgb), 0.12);
   stroke-width: 1;
   transition: stroke 0.5s calc(var(--i) * 30ms);
 }
@@ -113,16 +113,16 @@
   }
 }
 .pv-host:hover .pv-edge {
-  stroke: rgba(255, 255, 255, 0.28);
+  stroke: rgba(var(--text-rgb), 0.28);
 }
 .pv-node {
-  fill: #e9e6df;
+  fill: var(--text-dim);
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 0.6s var(--ease-out) calc(var(--i) * 40ms);
 }
 .pv-node--dim {
-  fill: #4d3c78;
+  fill: rgba(var(--text-rgb), 0.2);
 }
 .pv-node.pv-cool {
   fill: var(--cool);
@@ -161,7 +161,7 @@
 
 /* Automation */
 .pv-flow {
-  stroke: rgba(255, 255, 255, 0.18);
+  stroke: rgba(var(--text-rgb), 0.18);
   stroke-dasharray: 3 5;
 }
 .pv-step {

@@ -1,6 +1,9 @@
 .btn {
-  --btn-bg: var(--text);
-  --btn-fg: var(--ink);
+  /* Primary: violet pill, dark text; the hover fill wipes up in near-black */
+  --btn-bg: var(--violet);
+  --btn-fg: var(--text);
+  --btn-hover-bg: var(--text);
+  --btn-hover-fg: var(--bg);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -17,6 +20,7 @@
   overflow: hidden;
   white-space: nowrap;
   will-change: transform;
+  transition: color 0.3s;
 }
 
 .btn::before {
@@ -24,7 +28,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--accent);
+  background: var(--btn-hover-bg);
   transform: translateY(101%);
   border-radius: inherit;
   transition: transform 0.55s var(--ease-out);
@@ -33,6 +37,10 @@
 .btn:hover::before,
 .btn:focus-visible::before {
   transform: none;
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--btn-hover-fg);
 }
 
 .btn__icon {
@@ -48,44 +56,31 @@
 
 .btn:hover .btn__icon {
   transform: rotate(45deg);
-  background: var(--ink);
-  color: var(--text);
-}
-
-.btn--primary:hover {
-  color: var(--ink);
+  background: var(--btn-hover-fg);
+  color: var(--btn-hover-bg);
 }
 
 .btn--ghost {
   --btn-bg: transparent;
-  --btn-fg: var(--text);
   border: 1px solid var(--line-strong);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 .btn--ghost .btn__icon {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--text-rgb), 0.08);
   color: var(--text);
 }
 .btn--ghost:hover {
-  color: var(--ink);
   border-color: transparent;
-}
-.btn--ghost:hover .btn__icon {
-  background: var(--ink);
-  color: var(--text);
 }
 
 .btn--dark {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--text);
+  --btn-bg: var(--text);
+  --btn-fg: var(--bg);
+  --btn-hover-bg: var(--violet);
+  --btn-hover-fg: var(--text);
 }
 .btn--dark .btn__icon {
-  background: var(--accent);
-  color: var(--ink);
-}
-.btn--dark:hover {
-  color: var(--ink);
+  background: var(--violet);
+  color: var(--text);
 }
 
 .btn--small {

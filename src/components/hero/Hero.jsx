@@ -112,7 +112,7 @@ export default function Hero() {
           >
             <div className="glass__bar">
               <span className="glass__dots"><i /><i /><i /></span>
-              <span>kurusha / production</span>
+              <span>kurusa-labs / production</span>
             </div>
             <ul className="deploy">
               <li><span className="deploy__ok" />influencerleague.in<em>live</em></li>

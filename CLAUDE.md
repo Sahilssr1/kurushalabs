@@ -27,9 +27,11 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
 
 - All company-specific copy and data lives in `src/content/` (`site.js`, `products.js`, `services.js`,
   `company.js`, `media.js`). Components render from these; don't hard-code copy in components.
-- The brand name is **Kurusalab** (one word); the domains are kurusalabs.in / kurusalabs.com (no "h").
-- Colours are the logo palette in `styles/global.css`: Night `#0e0820`, Midnight Indigo `#1c0c3b`, Warm
-  Ivory `#f4efe9`, Electric Violet `#8d42fe` (lifted to `#9d5cff` for accent text on dark; `#6c2bd9` on ivory).
+- The brand name is **Kurusa Labs**; the domains are kurusalabs.in / kurusalabs.com (no "h"). The logo is
+  the vector in `ui/Logo.jsx` (also `public/logo.svg`): its navy is `currentColor`, its slash is violet.
+- The theme uses two colours only: Ivory `#f4ece8` (`--bg`, tints `--bg-2`/`--bg-3`) and Violet `#ac7cfc`
+  (`--violet`, fills with dark text on top), plus near-black text `#0c0820`. `--accent` (`#6c2bd9`) is the
+  violet deepened for text, icons and thin lines on ivory. Don't introduce other hues.
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).
@@ -88,7 +90,7 @@ crawler defaults and JSON-LD) instead of rendering new ones.
 
 Plain CSS, one file per component, imported by the component. Design tokens (colours, type scale,
 spacing, easing) are CSS custom properties in `styles/global.css`. `.section--paper` switches to the
-light editorial palette and redefines `--accent` to a darker violet for contrast; use
-`rgba(var(--accent-rgb), a)` rather than hard-coded violet values. When two `.section`s on the same
+violet-tinted ivory (`--bg-2`); use `rgba(var(--violet-rgb), a)` / `rgba(var(--text-rgb), a)` rather
+than hard-coded colour values. When two `.section`s on the same
 background are adjacent, a rule in `global.css` drops the second one's top padding, so don't add
 per-pair spacing overrides.

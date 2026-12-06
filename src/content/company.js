@@ -46,7 +46,7 @@ export const technologies = [
 ]
 
 /**
- * Live products — Kurusalab's own platforms, as described on kurusalabs.in.
+ * Live products — Kurusa Labs' own platforms, as described on kurusalabs.in.
  * Their recordings and screenshots are keyed by `slug` in content/media.js.
  * Marketing statistics from the old site are deliberately left out.
  */
