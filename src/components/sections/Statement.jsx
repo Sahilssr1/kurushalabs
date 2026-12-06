@@ -14,15 +14,15 @@ function Word({ part, range, progress }) {
 }
 
 /* One big centred statement on the ink ground; words light up as you scroll. */
-export default function Statement() {
+export default function Statement({ parts = statement, label = 'About Kurusa Labs' }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] })
   // Split the string parts into single words so the reveal moves word by word.
-  const words = statement.flatMap((p) => (typeof p === 'string' ? p.split(' ') : [p]))
-  const text = statement.map((p) => (typeof p === 'string' ? p : p.serif)).join(' ')
+  const words = parts.flatMap((p) => (typeof p === 'string' ? p.split(' ') : [p]))
+  const text = parts.map((p) => (typeof p === 'string' ? p : p.serif)).join(' ')
 
   return (
-    <section className="section section--ink statement contours" aria-label="About Kurusa Labs">
+    <section className="section section--ink statement contours" aria-label={label}>
       <div className="container">
         <p ref={ref} className="display statement__text">
           <span className="visually-hidden">{text}</span>

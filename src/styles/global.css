@@ -358,6 +358,28 @@ ol {
   display: grid;
   gap: 1.25rem;
 }
+/* Centred head: label, display heading and lead stacked in the middle */
+.section-head--center {
+  grid-template-columns: none !important;
+  justify-items: center;
+  text-align: center;
+}
+.section-head--center .section-head__title {
+  justify-items: center;
+}
+.section-head--center .h2 {
+  font-size: var(--fs-display);
+}
+.section-head--center .lead {
+  justify-self: center !important;
+  max-width: 46ch;
+}
+
+/* Notched corner (top-right), the shape of the product-line cards */
+.notched {
+  --notch: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem);
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+}
 
 .tag {
   display: inline-flex;

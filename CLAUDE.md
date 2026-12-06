@@ -51,6 +51,13 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   (scattered product captures with `collageNotes` quotes), Split (`split`: serif word over bold word),
   Lines (ink grid of notched product-line cards). The footer is the closing call to action on every page:
   an ink card with a notch tab on a ground fading to violet (copy in `cta` in `content/site.js`).
+- Inner pages use the same language: `PageHeader` is a centred hero (contours, faded K, bold title + serif
+  `accent`; pass `tall` for landing-style pages, not where a form follows). /products: live products in
+  notched ink frames, the screen gallery on ink, product-line details, then `Split` with only the services
+  half. /services: big service rows (serif index, bold title, violet hover wash), a `Statement` with
+  `servicesPage.statement`, Approach, then `Split` with the products half. Page copy is `productsPage` /
+  `servicesPage` in `content/`. `.section-head--center` and `.notched` are global helpers. Don't name a
+  class `.split` — that belongs to `SplitText` (the Split section uses `.duo`).
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).

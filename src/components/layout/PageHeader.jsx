@@ -1,16 +1,24 @@
 import { motion } from 'framer-motion'
 import { SplitText } from '../ui/Reveal'
+import { LogoMark } from '../ui/Logo'
 import { EASE } from '../../lib/motion'
 import './PageHeader.css'
 
-/** Hero for inner pages: label, two-part title (second part in serif), lead. */
-export default function PageHeader({ label, title, accent, lead, children }) {
+/**
+ * Hero for inner pages, in the home hero's style: contours, the faded K mark,
+ * a centred bold title with its second part in serif, the lead and any extra
+ * content (a jump nav) underneath. `tall` fills most of the first screen on
+ * wider viewports (landing-style pages); leave it off where a form follows.
+ */
+export default function PageHeader({ label, title, accent, lead, tall = false, children }) {
   return (
-    <header className="page-header">
-      <div className="page-header__grid" aria-hidden="true" />
-      <div className="container">
+    <header className={`page-header contours${tall ? ' page-header--tall' : ''}`}>
+      <div className="page-header__mark" aria-hidden="true">
+        <LogoMark />
+      </div>
+      <div className="container page-header__inner">
         <motion.p
-          className="label"
+          className="label page-header__label"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
@@ -19,12 +27,7 @@ export default function PageHeader({ label, title, accent, lead, children }) {
         </motion.p>
         <h1 className="page-header__title">
           <SplitText text={title} animateOnMount delay={0.35} />
-          {accent && (
-            <>
-              <br />
-              <SplitText text={accent} className="serif" animateOnMount delay={0.5} />
-            </>
-          )}
+          {accent && <SplitText text={accent} className="serif" animateOnMount delay={0.5} />}
         </h1>
         {lead && (
           <motion.p

@@ -2,10 +2,12 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import ProductShot from '../visuals/ProductShot'
 import PhoneFrame from '../media/PhoneFrame'
-import { SplitText, Reveal } from '../ui/Reveal'
+import { Reveal } from '../ui/Reveal'
+import Mixed from '../ui/Mixed'
 import { EASE } from '../../lib/motion'
 import { projects } from '../../content/company'
 import { phones } from '../../content/media'
+import { productsPage } from '../../content/products'
 import './Projects.css'
 
 function Project({ project, index }) {
@@ -23,9 +25,9 @@ function Project({ project, index }) {
       aria-labelledby={`project-${project.slug}`}
     >
       <motion.div
-        className={`project__media ${phone ? 'project__media--phone' : ''}`}
-        initial={{ clipPath: 'inset(10% 6% 10% 6% round 28px)' }}
-        whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
+        className={`project__media notched section--ink ${phone ? 'project__media--phone' : ''}`}
+        initial={{ opacity: 0, scale: 0.94 }}
+        whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, margin: '0px 0px -15% 0px' }}
         transition={{ duration: 1.4, ease: EASE }}
       >
@@ -91,16 +93,15 @@ export default function Projects({ label = 'Featured work', id = 'work' }) {
   return (
     <section id={id} className="section projects" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <div className="section-head">
+        <div className="section-head section-head--center">
           <div className="section-head__title">
             <p className="label">{label}</p>
-            <h2 id={`${id}-title`} className="h2">
-              <SplitText text="Live products," /> <SplitText text="built in-house." className="serif" delay={0.1} />
-            </h2>
+            <Reveal as="h2" id={`${id}-title`} className="h2">
+              <Mixed parts={productsPage.liveTitle} />
+            </Reveal>
           </div>
           <Reveal as="p" className="lead" delay={0.2}>
-            Platforms we designed, engineered and operate ourselves — the same product discipline we bring
-            to every client engagement.
+            {productsPage.liveLead}
           </Reveal>
         </div>
 

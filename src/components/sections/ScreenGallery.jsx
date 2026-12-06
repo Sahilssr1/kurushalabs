@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform, useVelocity, wrap } from 'framer-motion'
 import Picture from '../media/Picture'
-import { SplitText, Reveal } from '../ui/Reveal'
+import { Reveal } from '../ui/Reveal'
+import Mixed from '../ui/Mixed'
 import { usePrefersReducedMotion } from '../../hooks/useMedia'
 import { screens } from '../../content/gallery'
+import { productsPage } from '../../content/products'
 import './ScreenGallery.css'
 
 // Two copies loop seamlessly because one copy (5 cards) is always wider than the viewport.
@@ -83,18 +85,17 @@ function Rows() {
 export default function ScreenGallery() {
   const reduced = usePrefersReducedMotion()
   return (
-    <section className="section gal" aria-labelledby="gallery-title">
+    <section className="section section--ink gal contours" aria-labelledby="gallery-title">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head section-head--center">
           <div className="section-head__title">
-            <p className="label">Inside the products</p>
-            <h2 id="gallery-title" className="h2">
-              <SplitText text="Screens from" /> <SplitText text="production." className="serif" delay={0.1} />
-            </h2>
+            <p className="label">{productsPage.galleryLabel}</p>
+            <Reveal as="h2" id="gallery-title" className="h2">
+              <Mixed parts={productsPage.galleryTitle} />
+            </Reveal>
           </div>
           <Reveal as="p" className="lead" delay={0.2}>
-            Real interfaces from Influencer League, MangaDrifter and AiResumeCV — captured from the live
-            products, not mock-ups.
+            {productsPage.galleryLead}
           </Reveal>
         </div>
       </div>

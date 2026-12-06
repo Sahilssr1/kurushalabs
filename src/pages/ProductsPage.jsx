@@ -3,10 +3,14 @@ import Seo from '../components/ui/Seo'
 import PageHeader from '../components/layout/PageHeader'
 import ProductVisual from '../components/visuals/ProductVisual'
 import { Reveal } from '../components/ui/Reveal'
+import Mixed from '../components/ui/Mixed'
+import Button from '../components/ui/Button'
 import Projects from '../components/sections/Projects'
 import ScreenGallery from '../components/sections/ScreenGallery'
-import { products } from '../content/products'
+import Split from '../components/sections/Split'
+import { products, productsPage as copy } from '../content/products'
 import { projects } from '../content/company'
+import { split } from '../content/site'
 import './pages.css'
 
 export default function ProductsPage() {
@@ -16,20 +20,15 @@ export default function ProductsPage() {
         title="Products"
         description="Kurusa Labs builds and operates its own products — Influencer League, MangaDrifter and AiResumeCV — across SaaS, AI, web, mobile, automation and custom software."
       />
-      <PageHeader
-        label="Products"
-        title="Products we design,"
-        accent="build and operate."
-        lead="Kurusa Labs builds products across six product lines. Each is engineered as a long-lived platform — designed for real users, run on scalable infrastructure and improved continuously."
-      >
+      <PageHeader tall label={copy.label} title={copy.title} accent={copy.accent} lead={copy.lead}>
         <nav className="jump" aria-label="Products and product lines">
           {projects.map((p) => (
-            <Link key={p.slug} to={`/products#${p.slug}`} className="tag jump__link jump__link--live">
+            <Link key={p.slug} to={`/products#${p.slug}`} className="jump__link jump__link--live">
               {p.title}
             </Link>
           ))}
           {products.map((p) => (
-            <Link key={p.slug} to={`/products#${p.slug}`} className="tag jump__link">
+            <Link key={p.slug} to={`/products#${p.slug}`} className="jump__link">
               {p.name}
             </Link>
           ))}
@@ -40,37 +39,40 @@ export default function ProductsPage() {
 
       <ScreenGallery />
 
-      <section className="section products-lines" aria-labelledby="lines-title">
+      <section className="section contours" aria-labelledby="lines-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head section-head--center">
             <div className="section-head__title">
-              <p className="label">Product lines</p>
-              <h2 id="lines-title" className="h2">
-                What we build <span className="serif">next.</span>
-              </h2>
+              <p className="label">What we build next</p>
+              <Reveal as="h2" id="lines-title" className="h2">
+                <Mixed parts={copy.linesTitle} />
+              </Reveal>
             </div>
-            <p className="lead">The six product lines we design and engineer — for our own portfolio and for clients.</p>
+            <Reveal as="p" className="lead" delay={0.1}>
+              {copy.linesLead}
+            </Reveal>
           </div>
         </div>
         <div className="container detail-list">
           {products.map((p, i) => (
             <article id={p.slug} key={p.slug} className="detail pv-host" aria-labelledby={`${p.slug}-title`}>
-              <Reveal className="detail__visual">
+              <Reveal className="detail__visual notched section--ink">
                 <ProductVisual type={p.visual} />
+                {p.live && <span className="detail__live">Live · {p.live}</span>}
               </Reveal>
               <div className="detail__info">
                 <Reveal className="detail__meta">
-                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  <span className="detail__idx">{String(i + 1).padStart(2, '0')}</span>
                   <span>{p.category}</span>
                 </Reveal>
-                <Reveal as="h2" id={`${p.slug}-title`} className="detail__title" delay={0.05}>
+                <Reveal as="h3" id={`${p.slug}-title`} className="detail__title" delay={0.05}>
                   {p.name}
                 </Reveal>
                 <Reveal as="p" className="detail__text" delay={0.1}>
                   {p.description}
                 </Reveal>
                 <Reveal delay={0.15}>
-                  <h3 className="detail__sub">Key capabilities</h3>
+                  <h4 className="detail__sub">Key capabilities</h4>
                   <ul className="detail__caps">
                     {p.capabilities.map((c) => (
                       <li key={c}>{c}</li>
@@ -78,12 +80,9 @@ export default function ProductsPage() {
                   </ul>
                 </Reveal>
                 <Reveal delay={0.2}>
-                  <Link to={`/contact?topic=${encodeURIComponent(p.name)}`} className="link-arrow">
+                  <Button to={`/contact?topic=${encodeURIComponent(p.name)}`} variant="violet" className="btn--small">
                     Discuss this product line
-                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                      <path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                    </svg>
-                  </Link>
+                  </Button>
                 </Reveal>
               </div>
             </article>
@@ -91,6 +90,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      <Split items={split.filter((s) => s.to !== '/products')} />
     </>
   )
 }

@@ -1,7 +1,6 @@
 .approach {
   position: relative;
   background: var(--bg-2);
-  border-block: 1px solid var(--line);
 }
 .approach__pin {
   padding-block: var(--section-y);
@@ -79,21 +78,21 @@
 }
 .step__num {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 3.5rem;
+  font-size: 4rem;
   line-height: 0.9;
   color: transparent;
   -webkit-text-stroke: 1px var(--text-mute);
   transition: color 0.6s, -webkit-text-stroke-color 0.6s;
 }
 .step.is-active .step__num {
-  color: var(--text);
+  color: var(--accent);
   -webkit-text-stroke-color: transparent;
 }
 .step__title {
   font-size: var(--fs-h3);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
   margin-top: 0.75rem;
 }
 .step__text {

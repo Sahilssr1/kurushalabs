@@ -67,3 +67,15 @@ export const services = [
   },
 ]
 
+
+/** Copy for the /services page. */
+export const servicesPage = {
+  label: 'Services',
+  title: 'Engineering services',
+  accent: 'for ambitious teams.',
+  lead: 'Strategy, design, engineering and operations under one roof. Engage us for a single discipline or the complete product lifecycle.',
+  statement: [
+    'One team for', { serif: 'strategy,' }, 'design,', 'engineering and', { serif: 'operations' },
+    '— from the first workshop to the thousandth release.',
+  ],
+}

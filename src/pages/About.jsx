@@ -13,6 +13,7 @@ export default function About() {
         description="Kurusa Labs is a product engineering company that builds its own digital products and delivers custom software and technology solutions."
       />
       <PageHeader
+        tall
         label="Company"
         title="A product engineering"
         accent="company at heart."

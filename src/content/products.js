@@ -74,3 +74,18 @@ export const products = [
     visual: 'custom',
   },
 ]
+
+/** Copy for the /products page. */
+export const productsPage = {
+  label: 'Products',
+  title: 'Products we design,',
+  accent: 'build and operate.',
+  lead: 'Kurusa Labs builds products across six product lines. Each is engineered as a long-lived platform — designed for real users, run on scalable infrastructure and improved continuously.',
+  liveTitle: ['Live products,', { serif: 'built in-house.' }],
+  liveLead: 'Platforms we designed, engineered and operate ourselves — the same product discipline we bring to every client engagement.',
+  galleryLabel: 'Inside the products',
+  galleryTitle: ['Screens from', { serif: 'production.' }],
+  galleryLead: 'Real interfaces from Influencer League, MangaDrifter and AiResumeCV — captured from the live products, not mock-ups.',
+  linesTitle: ['Product', { serif: 'lines' }],
+  linesLead: 'The six product lines we design and engineer — for our own portfolio and for clients.',
+}

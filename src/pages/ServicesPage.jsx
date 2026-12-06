@@ -3,8 +3,12 @@ import Seo from '../components/ui/Seo'
 import PageHeader from '../components/layout/PageHeader'
 import ServiceGlyph from '../components/visuals/ServiceGlyph'
 import { Reveal } from '../components/ui/Reveal'
+import Button from '../components/ui/Button'
+import Statement from '../components/sections/Statement'
 import Approach from '../components/sections/Approach'
-import { services } from '../content/services'
+import Split from '../components/sections/Split'
+import { services, servicesPage as copy } from '../content/services'
+import { split } from '../content/site'
 import './pages.css'
 
 export default function ServicesPage() {
@@ -14,12 +18,15 @@ export default function ServicesPage() {
         title="Services"
         description="Software engineering, web and mobile development, AI & machine learning, UI/UX design, cloud & DevOps, API integration and business automation."
       />
-      <PageHeader
-        label="Services"
-        title="Engineering services"
-        accent="for ambitious teams."
-        lead="Strategy, design, engineering and operations under one roof. Engage us for a single discipline or the complete product lifecycle."
-      />
+      <PageHeader tall label={copy.label} title={copy.title} accent={copy.accent} lead={copy.lead}>
+        <nav className="jump" aria-label="Services">
+          {services.map((s) => (
+            <Link key={s.slug} to={`/services#${s.slug}`} className="jump__link">
+              {s.title}
+            </Link>
+          ))}
+        </nav>
+      </PageHeader>
 
       <section className="section" aria-label="Services">
         <div className="container">
@@ -28,23 +35,22 @@ export default function ServicesPage() {
               <Reveal as="li" id={s.slug} key={s.slug} className="svc-row">
                 <span className="svc-row__idx">{String(i + 1).padStart(2, '0')}</span>
                 <div className="svc-row__head">
-                  <span className="svc-row__glyph"><ServiceGlyph slug={s.slug} /></span>
                   <h2 className="svc-row__title">{s.title}</h2>
+                  <span className="svc-row__glyph" aria-hidden="true">
+                    <ServiceGlyph slug={s.slug} />
+                  </span>
                 </div>
                 <div className="svc-row__body">
                   <p className="svc-row__summary">{s.summary}</p>
                   <p>{s.detail}</p>
                   <ul className="svc-row__deliverables" aria-label="Deliverables">
                     {s.deliverables.map((d) => (
-                      <li key={d} className="tag">{d}</li>
+                      <li key={d}>{d}</li>
                     ))}
                   </ul>
-                  <Link to={`/contact?topic=${encodeURIComponent(s.title)}`} className="link-arrow">
+                  <Button to={`/contact?topic=${encodeURIComponent(s.title)}`} variant="ghost" className="btn--small">
                     Enquire about this service
-                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                      <path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                    </svg>
-                  </Link>
+                  </Button>
                 </div>
               </Reveal>
             ))}
@@ -52,7 +58,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <Statement parts={copy.statement} label="How we work" />
+
       <Approach />
+
+      <Split items={split.filter((s) => s.to !== '/services')} />
     </>
   )
 }
