@@ -46,6 +46,17 @@ export const technologies = [
 ]
 
 /**
+ * Labels on the hero's 3D stack, one row per layer from the top: interface,
+ * logic, data, infrastructure. Each name must also be in `technologies`.
+ */
+export const heroStack = [
+  ['React', 'Next.js', 'Flutter'],
+  ['Node.js', 'Python', 'Vertex AI'],
+  ['PostgreSQL', 'Redis'],
+  ['Google Cloud', 'AWS', 'Docker'],
+]
+
+/**
  * Live products — Kurusa Labs' own platforms, as described on kurusalabs.in.
  * Their recordings and screenshots are keyed by `slug` in content/media.js.
  * Marketing statistics from the old site are deliberately left out.

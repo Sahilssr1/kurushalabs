@@ -3,7 +3,7 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'fram
 import Button from '../ui/Button'
 import { SplitText } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
-import { useFinePointer, useIsMobile, usePrefersReducedMotion } from '../../hooks/useMedia'
+import { useFinePointer, useIsMobile, usePrefersDark, usePrefersReducedMotion } from '../../hooks/useMedia'
 import './Hero.css'
 
 const HeroScene = lazy(() => import('./HeroScene'))
@@ -25,6 +25,7 @@ export default function Hero() {
   const fine = useFinePointer()
   const mobile = useIsMobile()
   const reduced = usePrefersReducedMotion()
+  const dark = usePrefersDark()
   const [webgl] = useState(supportsWebGL)
   const [inView, setInView] = useState(true)
   const [sceneReady, setSceneReady] = useState(false)
@@ -93,6 +94,7 @@ export default function Hero() {
               pointer={pointer}
               frameloop={frameloop}
               compact={mobile}
+              dark={dark}
               onReady={() => setSceneReady(true)}
             />
           </Suspense>

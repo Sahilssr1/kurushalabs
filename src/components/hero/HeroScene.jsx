@@ -1,23 +1,57 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { heroStack } from '../../content/company'
 
 /*
  * The "product stack": four glass layers — interface, logic, data and
  * infrastructure — with data pulses travelling between them. It reads as
- * digital product engineering without resorting to a laptop mockup.
+ * digital product engineering without resorting to a laptop mockup. Each
+ * layer carries labels for the technologies used at that level.
  */
 
-const ACCENT = new THREE.Color('#9a62fb') // brand violet, a shade deeper so it reads on ivory
-const COOL = new THREE.Color('#ac7cfc')
+/* Scene colours per theme: the two brand colours with their roles swapped. */
+const THEMES = {
+  light: {
+    accent: '#9a62fb', // brand violet, a shade deeper so it reads on ivory
+    cool: '#ac7cfc',
+    glass: '#fbf6f4',
+    glassTop: '#f1e6f3',
+    edge: '#0c0820',
+    edgeOpacity: 0.16,
+    block: '#ffffff',
+    points: '#6c2bd9',
+    pointsOpacity: 0.4,
+    chipBg: 'rgba(255, 255, 255, 0.94)',
+    chipEdge: 'rgba(108, 43, 217, 0.35)',
+    chipText: '#0c0820',
+    chipDot: '#6c2bd9',
+  },
+  dark: {
+    accent: '#ac7cfc',
+    cool: '#c4a3ff',
+    glass: '#1d1438',
+    glassTop: '#271b4c',
+    edge: '#f4ece8',
+    edgeOpacity: 0.18,
+    block: '#e9e2f0',
+    points: '#ac7cfc',
+    pointsOpacity: 0.5,
+    chipBg: 'rgba(25, 17, 50, 0.94)',
+    chipEdge: 'rgba(172, 124, 252, 0.5)',
+    chipText: '#f4ece8',
+    chipDot: '#ac7cfc',
+  },
+}
 const LAYERS = 4
 const SLAB = { w: 2.7, h: 0.11, d: 1.9 }
 
 /** Shared geometries/materials, created once per canvas and disposed on unmount. */
-function useStackResources() {
+function useStackResources(theme) {
   const res = useMemo(() => {
+    const ACCENT = new THREE.Color(theme.accent)
     const slab = new RoundedBoxGeometry(SLAB.w, SLAB.h, SLAB.d, 4, 0.08)
     const box = new THREE.BoxGeometry(SLAB.w, SLAB.h, SLAB.d)
     const edges = new THREE.EdgesGeometry(box)
@@ -26,7 +60,7 @@ function useStackResources() {
     const pulse = new THREE.SphereGeometry(0.035, 12, 12)
 
     const glass = new THREE.MeshPhysicalMaterial({
-      color: '#fbf6f4',
+      color: theme.glass,
       metalness: 0.2,
       roughness: 0.18,
       clearcoat: 1,
@@ -36,22 +70,22 @@ function useStackResources() {
       envMapIntensity: 1.1,
     })
     const glassTop = glass.clone()
-    glassTop.color = new THREE.Color('#f1e6f3')
+    glassTop.color = new THREE.Color(theme.glassTop)
 
-    const edge = new THREE.LineBasicMaterial({ color: '#0c0820', transparent: true, opacity: 0.16 })
+    const edge = new THREE.LineBasicMaterial({ color: theme.edge, transparent: true, opacity: theme.edgeOpacity })
     const edgeAccent = new THREE.LineBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.9 })
-    const blockMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4, metalness: 0.1 })
+    const blockMat = new THREE.MeshStandardMaterial({ color: theme.block, roughness: 0.4, metalness: 0.1 })
     const blockAccent = new THREE.MeshStandardMaterial({
       color: ACCENT,
       emissive: ACCENT,
       emissiveIntensity: 0.28,
       roughness: 0.35,
     })
-    const blockCool = new THREE.MeshStandardMaterial({ color: COOL, roughness: 0.35, metalness: 0.2 })
+    const blockCool = new THREE.MeshStandardMaterial({ color: theme.cool, roughness: 0.35, metalness: 0.2 })
     const pulseMat = new THREE.MeshBasicMaterial({ color: ACCENT })
 
     return { slab, edges, block, pulse, glass, glassTop, edge, edgeAccent, blockMat, blockAccent, blockCool, pulseMat }
-  }, [])
+  }, [theme])
 
   useEffect(
     () => () => {
@@ -93,8 +127,12 @@ const LAYER_BLOCKS = [
   ],
 ]
 
-function Layer({ index, res, spreadRef }) {
+const _world = new THREE.Vector3()
+const _ndc = new THREE.Vector3()
+
+function Layer({ index, res, spreadRef, tags, tagHeight, avoidText }) {
   const ref = useRef(null)
+  const tagRefs = useRef([])
   const base = (LAYERS - 1) / 2 - index
 
   useFrame((state) => {
@@ -103,6 +141,19 @@ function Layer({ index, res, spreadRef }) {
     const spread = spreadRef.current
     ref.current.position.y = base * spread + Math.sin(t * 0.8 + index * 0.9) * 0.035
     ref.current.rotation.y = Math.sin(t * 0.3 + index) * 0.03
+    // Labels on the far side of the stack fade back. On desktop the canvas
+    // sits behind the headline (left) and the buttons (bottom), so labels
+    // drifting into those zones fade out instead of cluttering the text.
+    tagRefs.current.forEach((sprite) => {
+      if (!sprite) return
+      sprite.getWorldPosition(_world)
+      let opacity = THREE.MathUtils.clamp(0.6 + _world.z * 0.45, 0.25, 1)
+      if (avoidText) {
+        _ndc.copy(_world).project(state.camera)
+        opacity *= THREE.MathUtils.smoothstep(_ndc.x, -0.5, -0.25) * THREE.MathUtils.smoothstep(_ndc.y, -0.62, -0.46)
+      }
+      sprite.material.opacity = opacity
+    })
   })
 
   return (
@@ -117,6 +168,22 @@ function Layer({ index, res, spreadRef }) {
           position={[b.p[0], SLAB.h / 2 + b.s[1] / 2, b.p[2]]}
           scale={b.s}
         />
+      ))}
+      {tags.map((tag, i) => (
+        <sprite
+          key={tag.name}
+          ref={(el) => (tagRefs.current[i] = el)}
+          position={[
+            // Across the right two-thirds of the front edge, clear of the headline
+            -SLAB.w * 0.22 + (tags.length > 1 ? (i * SLAB.w * 0.62) / (tags.length - 1) : SLAB.w * 0.1),
+            SLAB.h / 2 + tagHeight * 0.75,
+            SLAB.d / 2 + 0.04,
+          ]}
+          scale={[tagHeight * tag.aspect, tagHeight, 1]}
+          renderOrder={2}
+        >
+          <spriteMaterial map={tag.texture} transparent depthWrite={false} toneMapped={false} />
+        </sprite>
       ))}
     </group>
   )
@@ -155,7 +222,7 @@ function Pulses({ res, spreadRef, count }) {
 }
 
 /** A thin ring of points orbiting the stack. */
-function Orbit({ count }) {
+function Orbit({ count, theme }) {
   const ref = useRef(null)
   const geometry = useMemo(() => {
     const g = new THREE.BufferGeometry()
@@ -171,8 +238,15 @@ function Orbit({ count }) {
     return g
   }, [count])
   const material = useMemo(
-    () => new THREE.PointsMaterial({ color: '#6c2bd9', size: 0.018, transparent: true, opacity: 0.4, sizeAttenuation: true }),
-    [],
+    () =>
+      new THREE.PointsMaterial({
+        color: theme.points,
+        size: 0.018,
+        transparent: true,
+        opacity: theme.pointsOpacity,
+        sizeAttenuation: true,
+      }),
+    [theme],
   )
   useEffect(() => () => {
     geometry.dispose()
@@ -188,6 +262,60 @@ function Orbit({ count }) {
       <points ref={ref} geometry={geometry} material={material} />
     </group>
   )
+}
+
+const LABEL_FONT = '500 44px Geist, ui-sans-serif, system-ui, sans-serif'
+
+/** Draws one pill-shaped label to a canvas texture (2x for sharpness). */
+function drawLabel(name, theme) {
+  const h = 88
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  ctx.font = LABEL_FONT
+  const w = Math.ceil(ctx.measureText(name).width) + 104
+  canvas.width = w
+  canvas.height = h
+  ctx.font = LABEL_FONT
+  ctx.beginPath()
+  ctx.roundRect(2, 2, w - 4, h - 4, (h - 4) / 2)
+  ctx.fillStyle = theme.chipBg
+  ctx.fill()
+  ctx.lineWidth = 3
+  ctx.strokeStyle = theme.chipEdge
+  ctx.stroke()
+  ctx.beginPath()
+  ctx.arc(40, h / 2, 8, 0, Math.PI * 2)
+  ctx.fillStyle = theme.chipDot
+  ctx.fill()
+  ctx.fillStyle = theme.chipText
+  ctx.textBaseline = 'middle'
+  ctx.fillText(name, 64, h / 2 + 2)
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 4
+  return { name, texture, aspect: w / h }
+}
+
+/** Builds the label textures once the web font is ready, and disposes them. */
+function useLabelTextures(names, theme) {
+  const [labels, setLabels] = useState(null)
+  useEffect(() => {
+    let alive = true
+    let made = []
+    document.fonts
+      .load(LABEL_FONT)
+      .catch(() => {})
+      .then(() => {
+        if (!alive) return
+        made = names.map((name) => drawLabel(name, theme))
+        setLabels(made)
+      })
+    return () => {
+      alive = false
+      made.forEach((l) => l.texture.dispose())
+    }
+  }, [names, theme])
+  return labels
 }
 
 function Environment() {
@@ -211,11 +339,18 @@ function Environment() {
   return null
 }
 
-function Stack({ pointer, compact }) {
+function Stack({ pointer, compact, theme }) {
   const group = useRef(null)
   const spreadRef = useRef(0.55)
-  const res = useStackResources()
+  const res = useStackResources(theme)
   const { size } = useThree()
+  const names = useMemo(() => heroStack.flat(), [])
+  const labels = useLabelTextures(names, theme)
+  // Phones get two labels per layer, drawn larger
+  const perLayer = compact ? 2 : 3
+  const tagHeight = compact ? 0.24 : 0.17
+  const tagsFor = (i) =>
+    labels ? heroStack[i].slice(0, perLayer).map((name) => labels.find((l) => l.name === name)) : []
 
   useFrame((state, dt) => {
     const g = group.current
@@ -237,15 +372,16 @@ function Stack({ pointer, compact }) {
   return (
     <group ref={group} scale={compact ? 0.82 : 1}>
       {Array.from({ length: LAYERS }, (_, i) => (
-        <Layer key={i} index={i} res={res} spreadRef={spreadRef} />
+        <Layer key={i} index={i} res={res} spreadRef={spreadRef} tags={tagsFor(i)} tagHeight={tagHeight} avoidText={!compact} />
       ))}
       <Pulses res={res} spreadRef={spreadRef} count={compact ? 6 : 12} />
-      <Orbit count={compact ? 260 : 520} />
+      <Orbit count={compact ? 260 : 520} theme={theme} />
     </group>
   )
 }
 
-export default function HeroScene({ pointer, frameloop = 'always', compact = false, onReady }) {
+export default function HeroScene({ pointer, frameloop = 'always', compact = false, dark = false, onReady }) {
+  const theme = dark ? THEMES.dark : THEMES.light
   return (
     <Canvas
       className="hero-scene__canvas"
@@ -263,9 +399,9 @@ export default function HeroScene({ pointer, frameloop = 'always', compact = fal
       <Environment />
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 5, 4]} intensity={1.4} />
-      <pointLight position={[-2.5, -2, 2]} intensity={14} color={ACCENT} distance={9} />
-      <pointLight position={[3, 1.5, -2]} intensity={10} color={COOL} distance={9} />
-      <Stack pointer={pointer} compact={compact} />
+      <pointLight position={[-2.5, -2, 2]} intensity={14} color={theme.accent} distance={9} />
+      <pointLight position={[3, 1.5, -2]} intensity={10} color={theme.cool} distance={9} />
+      <Stack pointer={pointer} compact={compact} theme={theme} />
     </Canvas>
   )
 }

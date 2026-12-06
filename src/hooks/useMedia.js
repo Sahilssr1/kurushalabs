@@ -18,6 +18,7 @@ export function useMediaQuery(query, serverFallback = false) {
 }
 
 export const usePrefersReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)')
+export const usePrefersDark = () => useMediaQuery('(prefers-color-scheme: dark)')
 export const useIsMobile = () => useMediaQuery('(max-width: 767px)')
 export const useFinePointer = () => useMediaQuery('(hover: hover) and (pointer: fine)')
 /** Pointer-following effects: mouse users who have not asked for reduced motion. */

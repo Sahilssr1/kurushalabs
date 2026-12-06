@@ -1,7 +1,7 @@
 .btn {
   /* Primary: violet pill, dark text; the hover fill wipes up in near-black */
   --btn-bg: var(--violet);
-  --btn-fg: var(--text);
+  --btn-fg: var(--on-violet);
   --btn-hover-bg: var(--text);
   --btn-hover-fg: var(--bg);
   position: relative;
@@ -62,6 +62,7 @@
 
 .btn--ghost {
   --btn-bg: transparent;
+  --btn-fg: var(--text);
   border: 1px solid var(--line-strong);
 }
 .btn--ghost .btn__icon {
@@ -76,11 +77,11 @@
   --btn-bg: var(--text);
   --btn-fg: var(--bg);
   --btn-hover-bg: var(--violet);
-  --btn-hover-fg: var(--text);
+  --btn-hover-fg: var(--on-violet);
 }
 .btn--dark .btn__icon {
   background: var(--violet);
-  color: var(--text);
+  color: var(--on-violet);
 }
 
 .btn--small {

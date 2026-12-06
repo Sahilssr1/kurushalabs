@@ -80,15 +80,15 @@
   }
   .why__item:hover .why__name span,
   .why__item:focus-visible .why__name span {
-    color: var(--text);
+    color: var(--on-violet);
     transform: translateX(0.35em);
   }
   .why__item:hover .why__text,
   .why__item:focus-visible .why__text {
-    color: var(--text);
+    color: var(--on-violet);
   }
   .why__item:hover .why__idx,
   .why__item:focus-visible .why__idx {
-    color: var(--text);
+    color: var(--on-violet);
   }
 }

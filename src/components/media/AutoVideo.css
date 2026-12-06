@@ -32,13 +32,13 @@
   height: 34px;
   border-radius: 50%;
   color: var(--text);
-  background: rgba(244, 236, 232, 0.86);
+  background: rgba(var(--bg-rgb), 0.86);
   border: 1px solid var(--line-strong);
   transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out);
 }
 .av__toggle:hover {
   background: var(--violet);
-  color: var(--text);
+  color: var(--on-violet);
   transform: scale(1.06);
 }
 .av__toggle:focus-visible {

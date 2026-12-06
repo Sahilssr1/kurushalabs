@@ -15,7 +15,7 @@
   height: 76px;
   border-radius: 50%;
   background: var(--violet);
-  color: var(--text);
+  color: var(--on-violet);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;

@@ -7,21 +7,28 @@
   /* Colour: two brand colours, Ivory and Violet, plus near-black text.
      Every other value is a tint of one of them. */
   --bg: #f4ece8; /* Ivory */
+  --bg-rgb: 244, 236, 232;
   --bg-2: #eee3ea; /* Ivory with 8% Violet: cards, alternate sections */
   --bg-3: #e9dbeb; /* Ivory with 15% Violet */
-  --violet: #ac7cfc; /* Violet: fills, panels, buttons (dark text on top, 6.6:1) */
+  --violet: #ac7cfc; /* Violet: fills, panels, buttons */
   --violet-rgb: 172, 124, 252;
+  --on-violet: #0c0820; /* text on violet, in both themes (6.6:1) */
   --text: #0c0820;
   --text-rgb: 12, 8, 32;
   --text-dim: #4a4458;
   --text-mute: #625c72;
-  --line: rgba(12, 8, 32, 0.1);
-  --line-strong: rgba(12, 8, 32, 0.18);
+  --line: rgba(var(--text-rgb), 0.1);
+  --line-strong: rgba(var(--text-rgb), 0.18);
   /* Violet deepened for text, icons and thin lines on ivory (6:1) */
   --accent: #6c2bd9;
   --accent-soft: rgba(172, 124, 252, 0.3);
   --accent-rgb: 108, 43, 217;
   --cool: #ac7cfc;
+  --glass-hi: rgba(255, 255, 255, 0.72);
+  --glass-lo: rgba(255, 255, 255, 0.38);
+  --glass-edge: rgba(255, 255, 255, 0.8);
+  --error: #c0262d;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a4458' stroke-width='1.4'/%3E%3C/svg%3E");
 
   /* Type */
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -50,6 +57,33 @@
 
   --header-h: 72px;
   color-scheme: light;
+}
+
+/* Dark theme, following the system setting: the same two colours with the
+   roles swapped — near-black canvas, ivory type, violet unchanged. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0820;
+    --bg-rgb: 12, 8, 32;
+    --bg-2: #191132; /* near-black with 8% Violet */
+    --bg-3: #241941; /* near-black with 15% Violet */
+    --text: #f4ece8;
+    --text-rgb: 244, 236, 232;
+    --text-dim: #b3aabd;
+    --text-mute: #9890a9;
+    --line: rgba(var(--text-rgb), 0.1);
+    --line-strong: rgba(var(--text-rgb), 0.18);
+    /* Violet itself reads on near-black (6.6:1) */
+    --accent: #ac7cfc;
+    --accent-rgb: 172, 124, 252;
+    --cool: #c4a3ff;
+    --glass-hi: rgba(36, 25, 65, 0.72);
+    --glass-lo: rgba(25, 17, 50, 0.45);
+    --glass-edge: rgba(244, 236, 232, 0.08);
+    --error: #ff8a8a;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23b3aabd' stroke-width='1.4'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -130,7 +164,7 @@ ol {
 
 ::selection {
   background: var(--violet);
-  color: var(--text);
+  color: var(--on-violet);
 }
 
 :focus-visible {
@@ -179,7 +213,7 @@ ol {
   padding: 10px 16px;
   border-radius: 999px;
   background: var(--violet);
-  color: var(--text);
+  color: var(--on-violet);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform 0.3s var(--ease-out);

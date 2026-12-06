@@ -5,6 +5,14 @@
   position: relative;
   padding: clamp(2rem, 1rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem);
   background: var(--violet);
+  /* The card is violet in both themes, so it keeps light-theme ink */
+  --text: var(--on-violet);
+  --text-rgb: 12, 8, 32;
+  --text-dim: rgba(12, 8, 32, 0.78);
+  --bg: #f4ece8;
+  --bg-rgb: 244, 236, 232;
+  --line: rgba(12, 8, 32, 0.1);
+  --line-strong: rgba(12, 8, 32, 0.18);
   color: var(--text);
   overflow: hidden;
   isolation: isolate;

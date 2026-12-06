@@ -32,6 +32,11 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
 - The theme uses two colours only: Ivory `#f4ece8` (`--bg`, tints `--bg-2`/`--bg-3`) and Violet `#ac7cfc`
   (`--violet`, fills with dark text on top), plus near-black text `#0c0820`. `--accent` (`#6c2bd9`) is the
   violet deepened for text, icons and thin lines on ivory. Don't introduce other hues.
+- A dark theme follows `prefers-color-scheme`: the `@media (prefers-color-scheme: dark)` block in `global.css`
+  swaps the roles (near-black canvas, ivory text, `--accent` becomes the violet itself). Text on violet fills
+  uses `--on-violet` (dark in both themes); the CTA card re-scopes the light tokens. Use tokens, never fixed
+  colours, so both themes work. The hero scene takes a `dark` prop and has its own `THEMES` palette.
+- The hero stack's per-layer technology labels come from `heroStack` in `content/company.js`.
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).

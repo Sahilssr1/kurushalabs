@@ -108,7 +108,7 @@
   transition: color 0.4s, background 0.4s;
 }
 .service:hover .service__glyph {
-  color: var(--text);
+  color: var(--on-violet);
   background: var(--violet);
 }
 .service__idx {
