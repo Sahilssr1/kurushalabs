@@ -1,0 +1,36 @@
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  overflow: hidden;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.theme-toggle:hover {
+  background: rgba(var(--violet-rgb), 0.18);
+  border-color: rgba(var(--violet-rgb), 0.6);
+}
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.3s;
+}
+/* Shows the theme you would switch to: the moon in light, the sun in dark */
+.theme-toggle__sun {
+  transform: translateY(130%) rotate(-90deg);
+  opacity: 0;
+}
+.theme-toggle[data-theme-current='dark'] .theme-toggle__sun {
+  transform: none;
+  opacity: 1;
+}
+.theme-toggle[data-theme-current='dark'] .theme-toggle__moon {
+  transform: translateY(-130%) rotate(60deg);
+  opacity: 0;
+}

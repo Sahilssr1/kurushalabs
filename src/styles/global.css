@@ -59,31 +59,42 @@
   color-scheme: light;
 }
 
-/* Dark theme, following the system setting: the same two colours with the
-   roles swapped — near-black canvas, ivory type, violet unchanged. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c0820;
-    --bg-rgb: 12, 8, 32;
-    --bg-2: #191132; /* near-black with 8% Violet */
-    --bg-3: #241941; /* near-black with 15% Violet */
-    --text: #f4ece8;
-    --text-rgb: 244, 236, 232;
-    --text-dim: #b3aabd;
-    --text-mute: #9890a9;
-    --line: rgba(var(--text-rgb), 0.1);
-    --line-strong: rgba(var(--text-rgb), 0.18);
-    /* Violet itself reads on near-black (6.6:1) */
-    --accent: #ac7cfc;
-    --accent-rgb: 172, 124, 252;
-    --cool: #c4a3ff;
-    --glass-hi: rgba(36, 25, 65, 0.72);
-    --glass-lo: rgba(25, 17, 50, 0.45);
-    --glass-edge: rgba(244, 236, 232, 0.08);
-    --error: #ff8a8a;
-    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23b3aabd' stroke-width='1.4'/%3E%3C/svg%3E");
-    color-scheme: dark;
-  }
+/* Dark theme: the same two colours with the roles swapped — near-black
+   canvas, ivory type, violet unchanged. data-theme is set before first paint
+   by public/theme-init.js (system setting, or the visitor's toggle choice). */
+:root[data-theme='dark'] {
+  --bg: #0c0820;
+  --bg-rgb: 12, 8, 32;
+  --bg-2: #191132; /* near-black with 8% Violet */
+  --bg-3: #241941; /* near-black with 15% Violet */
+  --text: #f4ece8;
+  --text-rgb: 244, 236, 232;
+  --text-dim: #b3aabd;
+  --text-mute: #9890a9;
+  --line: rgba(var(--text-rgb), 0.1);
+  --line-strong: rgba(var(--text-rgb), 0.18);
+  /* Violet itself reads on near-black (6.6:1) */
+  --accent: #ac7cfc;
+  --accent-rgb: 172, 124, 252;
+  --cool: #c4a3ff;
+  --glass-hi: rgba(36, 25, 65, 0.72);
+  --glass-lo: rgba(25, 17, 50, 0.45);
+  --glass-edge: rgba(244, 236, 232, 0.08);
+  --error: #ff8a8a;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23b3aabd' stroke-width='1.4'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* Brief cross-fade while the theme toggle switches colours */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease !important;
 }
 
 *,

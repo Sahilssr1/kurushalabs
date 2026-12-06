@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
+import ThemeToggle from '../ui/ThemeToggle'
 import { navigation, contact, socials } from '../../content/site'
 import { useLenis } from './lenisContext'
 import { EASE } from '../../lib/motion'
@@ -90,6 +91,7 @@ export default function Header() {
           </nav>
 
           <div className="header__actions">
+            <ThemeToggle />
             <Button to="/contact" variant="primary" className="btn--small header__cta">
               Start a Project
             </Button>
