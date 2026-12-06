@@ -3,7 +3,6 @@ import Seo from '../components/ui/Seo'
 import PageHeader from '../components/layout/PageHeader'
 import ProductVisual from '../components/visuals/ProductVisual'
 import { Reveal } from '../components/ui/Reveal'
-import CallToAction from '../components/sections/CallToAction'
 import Projects from '../components/sections/Projects'
 import ScreenGallery from '../components/sections/ScreenGallery'
 import { products } from '../content/products'
@@ -92,7 +91,6 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <CallToAction />
     </>
   )
 }

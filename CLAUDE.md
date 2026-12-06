@@ -36,26 +36,26 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   setting, or the visitor's choice from `ui/ThemeToggle.jsx`, stored as `kl-theme`); `lib/theme.js` owns
   changes (`useTheme`, `setTheme`). The `:root[data-theme='dark']` block in `global.css`
   swaps the roles (near-black canvas, ivory text, `--accent` becomes the violet itself). Text on violet fills
-  uses `--on-violet` (dark in both themes); the CTA card re-scopes the light tokens. Use tokens, never fixed
-  colours, so both themes work. The hero scene takes a `dark` prop (from `useTheme`) and has its own `THEMES` palette.
-- Typography: big headings (`.h2`, hero, page header, CTA, Intro, WhyUs titles) use `--font-display`
-  (Barlow Semi Condensed, bold, uppercase) via one `:root :is(...)` rule in `global.css`; inside them a
-  `.serif` span is a violet accent word, not an italic. Body copy is Geist.
-- Home Services is a scrolling list beside a sticky card stage (desktop); the service crossing the middle
-  of the viewport is active. Small screens get each card inline.
-- The hero stack's per-layer technology labels come from `heroStack` in `content/company.js`.
+  uses `--on-violet` (dark in both themes); the violet footer re-scopes the light tokens. Use tokens, never
+  fixed colours, so both themes work.
+- Design language (modelled on a minimal Swiss-style studio site): big headings are Geist at weight 400,
+  uppercase and tightly tracked, set by one `:root :is(...)` rule in `global.css` (a `.serif` span inside
+  them is no longer styled differently). Labels are small plain caps; buttons are small-caps pills (filled
+  ink or thin outline); `.big-link` is the large "VIEW ALL WORK →" link with `ui/ArrowRight.jsx`.
+- Home is: typographic hero (the K mark at full size; headline words and inline marks from `hero` in
+  `content/site.js`), Work grid (live products, captions from each project's `kind`), What we do
+  (`servicesStatement` in `content/services.js`), Process grid (`process`), Built-with strip. The footer is
+  the closing call to action on every page (copy in `cta` in `content/site.js`).
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).
 - Product media (`src/assets/media`, `gallery`, `products/*-mobile-*`) is captured from the live sites.
-  If the showreel is re-cut, update the chapter `start` times and `XFADE` in `media.js` to match the edit.
 
 ## Architecture
 
 React 19 + Vite 8 (rolldown) SPA with react-router. `App.jsx` wraps every route in `PageTransition`
 inside `AnimatePresence`; Home is in the main bundle, all other pages are `React.lazy` chunks.
-`vite.config.js` splits long-lived vendor chunks (`react`, `motion`, `scroll`); three.js/R3F must stay
-out of those groups so it only loads with the lazy hero scene (`HeroScene.jsx`).
+`vite.config.js` splits long-lived vendor chunks (`react`, `motion`, `scroll`).
 
 ### Animation — one system per element
 
@@ -65,11 +65,10 @@ out of those groups so it only loads with the lazy hero scene (`HeroScene.jsx`).
 - **GSAP ScrollTrigger** (`lib/gsap.js` registers the plugin) is used only for scrubbed/pinned work:
   the Intro word scrub and the pinned horizontal Approach timeline (desktop, `gsap.matchMedia`).
 - **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText`, `Reveal`), parallax via `useScroll`,
-  page/menu transitions, the Showreel expansion and the velocity gallery. `MotionConfig
-  reducedMotion="user"` is set globally, but hand-rolled loops (rAF, `useAnimationFrame`, WebGL, video
-  autoplay) must check `usePrefersReducedMotion()` themselves.
-- **Raw WebGL** (`visuals/ShaderGradient.jsx`) for the CTA gradient; **R3F** for the hero scene. Both
-  pause off-screen and dispose GPU resources on unmount.
+  page/menu transitions and the velocity gallery. `MotionConfig
+  reducedMotion="user"` is set globally, but hand-rolled loops (rAF, `useAnimationFrame`, video
+  autoplay) must check `usePrefersReducedMotion()` themselves, and CSS marquees stop under a
+  `prefers-reduced-motion` media query.
 - Shared easing is `EASE` in `lib/motion.js`. Media-query, page-visibility (`usePageVisible`) and
   hover-motion (`useHoverMotion`) hooks are in `hooks/useMedia.js`; use framer-motion's `useInView`
   rather than hand-written IntersectionObservers.
@@ -94,7 +93,7 @@ main bundle.
 ### Sections and pages
 
 Home composes the sections in `components/sections/` in order and the inner pages reuse them. Section
-labels are plain text (no "01 —" numbering; CSS wraps `.label` in `[ ]` brackets); only `Intro` and `Projects` take a `label` prop, for
+labels are plain text (no "01 —" numbering); only `Intro` and `Projects` take a `label` prop, for
 page-specific wording. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
 crawler defaults and JSON-LD) instead of rendering new ones.
 

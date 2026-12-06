@@ -4,7 +4,6 @@ import PageHeader from '../components/layout/PageHeader'
 import ServiceGlyph from '../components/visuals/ServiceGlyph'
 import { Reveal } from '../components/ui/Reveal'
 import Approach from '../components/sections/Approach'
-import CallToAction from '../components/sections/CallToAction'
 import { services } from '../content/services'
 import './pages.css'
 
@@ -54,7 +53,6 @@ export default function ServicesPage() {
       </section>
 
       <Approach />
-      <CallToAction />
     </>
   )
 }

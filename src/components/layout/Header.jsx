@@ -64,12 +64,14 @@ export default function Header() {
   }, [open, lenis])
 
   const liveSocials = socials.filter((s) => s.href)
+  // At the top of the home page the hero's large mark stands in for the logo.
+  const atHomeTop = location.pathname === '/' && !scrolled && !open
 
   return (
     <>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <motion.header
-        className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
+        className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''} ${atHomeTop ? 'is-home-top' : ''}`}
         animate={{ y: hidden && !open ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease: EASE }}
       >
@@ -92,7 +94,7 @@ export default function Header() {
 
           <div className="header__actions">
             <ThemeToggle />
-            <Button to="/contact" variant="primary" className="btn--small header__cta">
+            <Button to="/contact" variant="ghost" className="btn--small header__cta">
               Start a Project
             </Button>
             <button
@@ -104,8 +106,8 @@ export default function Header() {
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((v) => !v)}
             >
-              <span />
-              <span />
+              <span className="header__toggle-text">{open ? 'Close' : 'Menu'}</span>
+              <span className="header__toggle-icon" aria-hidden="true" />
             </button>
           </div>
         </div>

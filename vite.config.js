@@ -6,8 +6,6 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'es2022',
-    // three.js + R3F stay in the lazily-loaded hero scene chunk (~245 kB gzip).
-    chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       output: {
         // Long-lived vendor chunks so app updates don't invalidate library caches.

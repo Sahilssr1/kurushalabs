@@ -46,17 +46,6 @@ export const technologies = [
 ]
 
 /**
- * Labels on the hero's 3D stack, one row per layer from the top: interface,
- * logic, data, infrastructure. Each name must also be in `technologies`.
- */
-export const heroStack = [
-  ['React', 'Next.js', 'Flutter'],
-  ['Node.js', 'Python', 'Vertex AI'],
-  ['PostgreSQL', 'Redis'],
-  ['Google Cloud', 'AWS', 'Docker'],
-]
-
-/**
  * Live products — Kurusa Labs' own platforms, as described on kurusalabs.in.
  * Their recordings and screenshots are keyed by `slug` in content/media.js.
  * Marketing statistics from the old site are deliberately left out.
@@ -64,6 +53,7 @@ export const heroStack = [
 export const projects = [
   {
     slug: 'influencer-league',
+    kind: 'SaaS platform', // short caption on the home work grid
     title: 'Influencer League',
     url: 'https://www.influencerleague.in/',
     domain: 'influencerleague.in',
@@ -80,6 +70,7 @@ export const projects = [
   },
   {
     slug: 'mangadrifter',
+    kind: 'Webtoon platform', // short caption on the home work grid
     title: 'MangaDrifter',
     url: 'https://mangadrifter.com/',
     domain: 'mangadrifter.com',
@@ -96,6 +87,7 @@ export const projects = [
   },
   {
     slug: 'airesumecv',
+    kind: 'AI resume builder', // short caption on the home work grid
     title: 'AiResumeCV',
     url: 'https://airesumcv.online/',
     domain: 'airesumcv.online',

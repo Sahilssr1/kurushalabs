@@ -1,13 +1,17 @@
 import { Link } from 'react-router-dom'
-import Logo from '../ui/Logo'
-import { company, contact, socials } from '../../content/site'
-import { projects } from '../../content/company'
-import { services } from '../../content/services'
+import { LogoMark } from '../ui/Logo'
+import ArrowRight from '../ui/ArrowRight'
+import { company, contact, cta, navigation, socials } from '../../content/site'
 import { useLenis } from './lenisContext'
 import './Footer.css'
 
 const YEAR = new Date().getFullYear()
 
+/*
+ * The closing call to action and the footer in one violet block: the
+ * headline top-left, "Let's talk" bottom-left, the K mark at full size
+ * bottom-right and a thin bar of links underneath.
+ */
 export default function Footer() {
   const lenis = useLenis()
   const liveSocials = socials.filter((s) => s.href)
@@ -19,91 +23,59 @@ export default function Footer() {
 
   return (
     <footer className="footer" aria-labelledby="footer-title">
-      <div className="container">
-        <div className="footer__top">
-          <div className="footer__intro">
-            <h2 id="footer-title" className="footer__title">
-              Products and platforms,
-              <br />
-              <span className="serif">engineered to last.</span>
-            </h2>
-            <p className="footer__desc">{company.description}</p>
-          </div>
+      <div className="footer__stage container">
+        <h2 id="footer-title" className="footer__title">
+          {cta.title.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </h2>
 
-          <div className="footer__cols">
-            <nav aria-label="Products">
-              <h3 className="footer__heading">Products</h3>
-              <ul>
-                {projects.map((p) => (
-                  <li key={p.slug}>
-                    <a href={p.url} target="_blank" rel="noopener noreferrer">
-                      {p.title}
-                      <span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <Link to="/products">All product lines</Link>
-                </li>
-              </ul>
-            </nav>
-            <nav aria-label="Services">
-              <h3 className="footer__heading">Services</h3>
-              <ul>
-                {services.slice(0, 6).map((s) => (
-                  <li key={s.slug}>
-                    <Link to={`/services#${s.slug}`}>{s.title}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <nav aria-label="Company">
-              <h3 className="footer__heading">Company</h3>
-              <ul>
-                <li><Link to="/about">About</Link></li>
-                <li><Link to="/about#approach">Approach</Link></li>
-                <li><Link to="/#work">Work</Link></li>
-                <li><Link to="/contact">Contact</Link></li>
-              </ul>
-            </nav>
-            <div>
-              <h3 className="footer__heading">Contact</h3>
-              <address className="footer__contact">
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                {contact.emailAlt && <a href={`mailto:${contact.emailAlt}`}>{contact.emailAlt}</a>}
-                {contact.phone && <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>}
-                {contact.location && <span>{contact.location}</span>}
-              </address>
-              {liveSocials.length > 0 && (
-                <ul className="footer__socials" aria-label="Social media">
-                  {liveSocials.map((s) => (
-                    <li key={s.label}>
-                      <a href={s.href} target="_blank" rel="noreferrer">
-                        {s.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
+        <nav className="footer__nav" aria-label="Footer">
+          <ul>
+            {navigation.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to}>{item.label}</Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/contact">Contact</Link>
+            </li>
+          </ul>
+          <address>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            {contact.location && <span>{contact.location}</span>}
+          </address>
+        </nav>
+
+        <Link to="/contact" className="big-link footer__talk">
+          {cta.action}
+          <ArrowRight />
+        </Link>
 
         <div className="footer__mark" aria-hidden="true">
-          <Logo mono decorative className="footer__wordmark" />
+          <LogoMark mono />
         </div>
+      </div>
 
-        <div className="footer__bottom">
-          <p>
-            © {YEAR} {company.name}. All rights reserved · {company.domains.join(' · ')}
-          </p>
-          <button type="button" className="footer__top-btn" onClick={toTop}>
-            Back to top
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-              <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
-          </button>
-        </div>
+      <div className="footer__bar container">
+        <p>
+          {company.name} © {YEAR}
+        </p>
+        <p className="footer__domains">{company.domains.join(' · ')}</p>
+        {liveSocials.length > 0 && (
+          <ul className="footer__socials" aria-label="Social media">
+            {liveSocials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <button type="button" className="footer__top" onClick={toTop}>
+          Back to top
+        </button>
       </div>
     </footer>
   )

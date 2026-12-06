@@ -66,3 +66,20 @@ export const services = [
     deliverables: ['Process mapping', 'Workflow automation', 'Digital transformation'],
   },
 ]
+
+/**
+ * The "What we do" statement on the home page. Strings are words; `{ glyph }`
+ * entries render that service's line icon inline (see visuals/ServiceGlyph).
+ */
+export const servicesStatement = [
+  'From',
+  { glyph: 'web-development' },
+  'web platforms to',
+  { glyph: 'mobile-development' },
+  'mobile apps,',
+  'from',
+  { glyph: 'ai-ml' },
+  'AI features to',
+  { glyph: 'cloud-devops' },
+  'cloud that scales itself',
+]

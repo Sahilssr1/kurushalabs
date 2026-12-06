@@ -42,3 +42,18 @@ export const navigation = [
   { label: 'Approach', to: '/about#approach' },
   { label: 'Company', to: '/about' },
 ]
+
+/**
+ * Home hero. `headline` is read in order: strings are words, `{ icon }` entries
+ * are small inline marks ('mark' = the Kurusa K in a pill, 'spark' = a star).
+ */
+export const hero = {
+  headline: ['We engineer', { icon: 'mark' }, 'digital products', '& build', { icon: 'spark' }, 'what’s next'],
+  lead: 'A product engineering studio for SaaS, web, mobile and AI.',
+}
+
+/** The closing call to action, shown in the footer of every page. */
+export const cta = {
+  title: ['Have an idea?', 'Let’s engineer it.'],
+  action: 'Let’s talk',
+}

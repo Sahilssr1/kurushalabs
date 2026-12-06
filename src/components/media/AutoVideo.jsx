@@ -72,7 +72,7 @@ export default function AutoVideo({ clip, label, sizes = '100vw', videoRef: oute
           aria-label={label}
           onPlaying={() => report(true)}
           onPause={() => report(false)}
-          // Playback started elsewhere (e.g. a showreel chapter) counts as a play request.
+          // Playback started elsewhere counts as a play request.
           onPlay={() => setIntent(true)}
         />
       )}

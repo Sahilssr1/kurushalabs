@@ -1,123 +1,111 @@
 .footer {
+  /* Violet in both themes, so it keeps light-theme ink */
+  --text: var(--on-violet);
+  --text-rgb: 12, 8, 32;
+  --text-dim: rgba(12, 8, 32, 0.78);
+  --line: rgba(12, 8, 32, 0.22);
+  --accent: var(--on-violet);
   position: relative;
-  padding-top: clamp(4rem, 3rem + 5vw, 7rem);
-  padding-bottom: 1.5rem;
-  background: var(--bg);
-  border-top: 1px solid var(--line);
+  background: var(--violet);
+  color: var(--text);
   overflow: hidden;
 }
 
-.footer__top {
+.footer__stage {
   display: grid;
-  gap: 3.5rem;
-}
-@media (min-width: 1100px) {
-  .footer__top {
-    grid-template-columns: 0.9fr 1.6fr;
-    gap: 4rem;
-  }
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem var(--gutter);
+  min-height: min(92svh, 60rem);
+  padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
 }
 
 .footer__title {
-  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-.footer__title .serif {
-  color: var(--text-dim);
-}
-.footer__desc {
-  margin-top: 1.25rem;
-  max-width: 40ch;
-  color: var(--text-mute);
-  font-size: 0.92rem;
+  grid-column: 1 / -1;
+  display: grid;
+  font-size: clamp(2.3rem, 0.8rem + 3.9vw, 5rem);
 }
 
-.footer__cols {
+.footer__nav {
+  grid-column: 1 / -1;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
-  gap: 2.5rem 1.5rem;
-}
-/* Columns wrap from their content: a column never shrinks below its longest
-   word, so the email addresses drop to their own row only when they must. */
-.footer__cols > * {
-  flex: 1 1 8rem;
-}
-.footer__heading {
-  margin-bottom: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  gap: 1.25rem 3rem;
+  font-size: var(--fs-small);
   text-transform: uppercase;
-  color: var(--text-mute);
+  letter-spacing: 0.01em;
 }
-.footer__cols ul {
+.footer__nav ul,
+.footer__nav address {
   display: grid;
-  gap: 0.6rem;
-}
-.footer__cols a {
-  font-size: 0.9rem;
-  color: var(--text-dim);
-  transition: color 0.25s;
-}
-.footer__cols a:hover {
-  color: var(--text);
-}
-.footer__contact {
-  display: grid;
-  gap: 0.6rem;
+  align-content: start;
+  gap: 0.35rem;
   font-style: normal;
-  font-size: 0.9rem;
-  color: var(--text-dim);
-  overflow-wrap: break-word;
 }
-.footer__socials {
-  margin-top: 1.4rem;
-  display: flex !important;
-  flex-wrap: wrap;
-  gap: 0.5rem !important;
+.footer__nav a,
+.footer__bar a,
+.footer__top {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out);
 }
-.footer__socials a {
-  display: inline-block;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 0.8rem;
+.footer__nav a:hover,
+.footer__nav a:focus-visible,
+.footer__bar a:hover,
+.footer__top:hover {
+  background-size: 100% 1px;
+}
+
+.footer__talk {
+  grid-column: 1;
+  align-self: end;
 }
 
 .footer__mark {
-  margin-top: clamp(3rem, 2rem + 5vw, 6rem);
-  user-select: none;
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  width: clamp(8rem, 3rem + 20vw, 22rem);
+  line-height: 0;
 }
-.footer__mark .footer__wordmark {
+.footer__mark svg {
   width: 100%;
   height: auto;
-  color: var(--violet);
-  /* Fades toward the bottom, like a watermark */
-  mask-image: linear-gradient(180deg, #000 20%, rgba(0, 0, 0, 0.35));
-  -webkit-mask-image: linear-gradient(180deg, #000 20%, rgba(0, 0, 0, 0.35));
 }
 
-.footer__bottom {
+@media (min-width: 900px) {
+  .footer__title {
+    grid-column: 1;
+  }
+  .footer__nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .footer__mark {
+    grid-row: 2 / 4;
+  }
+}
+
+.footer__bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
+  gap: 0.5rem 1.75rem;
+  padding-block: 1rem;
   border-top: 1px solid var(--line);
-  font-size: 0.8rem;
-  color: var(--text-mute);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
-.footer__top-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-dim);
+.footer__domains {
+  margin-right: auto;
 }
-.footer__top-btn:hover {
-  color: var(--text);
+.footer__socials {
+  display: flex;
+  gap: 1rem;
+}
+.footer__top {
+  text-transform: uppercase;
 }

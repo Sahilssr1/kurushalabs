@@ -24,16 +24,12 @@
   --accent-soft: rgba(172, 124, 252, 0.3);
   --accent-rgb: 108, 43, 217;
   --cool: #ac7cfc;
-  --glass-hi: rgba(255, 255, 255, 0.72);
-  --glass-lo: rgba(255, 255, 255, 0.38);
-  --glass-edge: rgba(255, 255, 255, 0.8);
   --error: #c0262d;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a4458' stroke-width='1.4'/%3E%3C/svg%3E");
 
   /* Type */
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', 'Geist', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --fs-mega: clamp(3.1rem, 1.2rem + 7.6vw, 9.5rem);
@@ -78,9 +74,6 @@
   --accent: #ac7cfc;
   --accent-rgb: 172, 124, 252;
   --cool: #c4a3ff;
-  --glass-hi: rgba(36, 25, 65, 0.72);
-  --glass-lo: rgba(25, 17, 50, 0.45);
-  --glass-edge: rgba(244, 236, 232, 0.08);
   --error: #ff8a8a;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23b3aabd' stroke-width='1.4'/%3E%3C/svg%3E");
   color-scheme: dark;
@@ -234,27 +227,15 @@ ol {
   transform: none;
 }
 
-/* Section labels in square brackets: [ Our services ] */
+/* Section labels: small plain caps */
 .label {
   display: inline-flex;
   align-items: center;
-  gap: 1.4em;
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-.label::before,
-.label::after {
+  font-size: 0.8rem;
   font-weight: 400;
-  color: var(--accent);
-}
-.label::before {
-  content: '[';
-}
-.label::after {
-  content: ']';
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
 }
 
 .serif {
@@ -269,26 +250,47 @@ ol {
   line-height: 1;
 }
 
-/* Display headings: bold, condensed, uppercase. The `.serif` accent inside
-   them becomes a violet word in the same face rather than an italic. */
-:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title) {
-  font-family: var(--font-display);
-  font-weight: 700;
+/* Display headings: regular-weight caps, set tight. A `.serif` span inside
+   them is no longer styled differently: it reads as part of the line. */
+:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title) {
+  font-family: var(--font-sans);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: -0.012em;
-  line-height: 0.9;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
-:root :is(.h2, .hero__title, .page-header__title, .intro__title, .why__title, .cta__title) .serif {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: inherit;
+:root :is(.h2, .hero__title, .page-header__title, .intro__title, .why__title) .serif {
+  font: inherit;
   letter-spacing: inherit;
-  font-size: 1em;
-  color: var(--accent);
-}
-/* On the violet CTA card the accent word keeps the card's text colour */
-:root .cta__title .serif {
   color: inherit;
+}
+
+/* Large text link with a long arrow: "View all work (3) →" */
+.big-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35em;
+  font-size: clamp(1.9rem, 1rem + 2.4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+.big-link sup {
+  font-size: 0.24em;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.big-link svg {
+  align-self: center;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.15em;
+  transition: transform 0.5s var(--ease-out);
+}
+.big-link:hover svg,
+.big-link:focus-visible svg {
+  transform: translateX(0.2em);
 }
 
 .lead {
