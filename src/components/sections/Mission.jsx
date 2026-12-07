@@ -1,7 +1,7 @@
 import Picture from '../media/Picture'
 import Checker from '../ui/Checker'
 import Scribble from '../ui/Scribble'
-import { Reveal } from '../ui/Reveal'
+import { PopText, Reveal } from '../ui/Reveal'
 import { company, mission } from '../../content/site'
 import { shots } from '../../content/media'
 import './Mission.css'
@@ -15,9 +15,7 @@ export default function Mission() {
   return (
     <section className="mission" aria-labelledby="mission-title">
       <div className="mission__word section--orange grain">
-        <h2 id="mission-title" className="display grunge">
-          {mission.word}
-        </h2>
+        <PopText as="h2" id="mission-title" text={mission.word} className="display grunge" />
       </div>
       <div className="mission__copy section--ink">
         {mission.paragraphs.map((p, i) => (

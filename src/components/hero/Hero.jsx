@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { LogoMark } from '../ui/Logo'
 import Checker from '../ui/Checker'
 import Picture from '../media/Picture'
+import { PopText } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
 import { company, hero } from '../../content/site'
 import { project, shots } from '../../content/media'
@@ -31,9 +32,7 @@ export default function Hero() {
       </div>
 
       <h1 id="hero-title" className="hero__title">
-        <motion.span className="hero__giant grunge" {...rise(0.1, 60)}>
-          {hero.giant}
-        </motion.span>
+        <PopText text={hero.giant} className="hero__giant grunge" animateOnMount delay={0.15} />
         <motion.span
           className="script hero__script"
           initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}

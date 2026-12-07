@@ -81,7 +81,9 @@ inside `AnimatePresence`; Home is in the main bundle, all other pages are `React
   (`useLenis()`); it is `null` for reduced-motion users, so always handle the no-Lenis path.
 - **GSAP ScrollTrigger** (`lib/gsap.js` registers the plugin) is used only for scrubbed/pinned work:
   the Intro word scrub and the pinned horizontal Approach timeline (desktop, `gsap.matchMedia`).
-- **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText`, `Reveal`), parallax via `useScroll`,
+- **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText` pops display text up letter by letter with a
+  spring and writes `.script` text on like a pen stroke; `PopText` is the same for single giant words;
+  `Mixed` uses both; `Reveal` fades blocks up), parallax via `useScroll`,
   page/menu transitions and the velocity gallery. `MotionConfig
   reducedMotion="user"` is set globally, but hand-rolled loops (rAF, `useAnimationFrame`, video
   autoplay) must check `usePrefersReducedMotion()` themselves, and CSS marquees stop under a
@@ -101,8 +103,8 @@ that affect height, `ScrollTrigger.refresh()` is needed for pinned sections to s
 
 `media/AutoVideo.jsx` is the only way video is rendered: it attaches the source near the viewport, plays
 only while ≥20% visible and the tab is visible, uses the 360p encode on phones, shows the poster to
-reduced-motion/Save-Data users, and always renders a pause/play button (WCAG 2.2.2). Elements with
-`data-cursor="Label"` get the desktop cursor bubble from `ui/CursorLabel.jsx`. Images render through
+reduced-motion/Save-Data users, and always renders a pause/play button (WCAG 2.2.2). The site uses the normal system
+cursor (no custom cursor or cursor bubble). Images render through
 `media/Picture.jsx` (AVIF + WebP `srcset`s) from the sets that `responsive()` in `content/media.js` builds
 via `import.meta.glob`. The /products gallery data lives in `content/gallery.js` so it stays out of the
 main bundle.

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Picture from '../media/Picture'
+import { PopText, SplitText } from '../ui/Reveal'
 import { split } from '../../content/site'
 import { shots } from '../../content/media'
 import './Split.css'
@@ -18,8 +19,8 @@ export default function Split({ items = split }) {
               {s.image && shots[s.image] && <Picture image={shots[s.image]} sizes="(min-width: 900px) 50vw, 100vw" alt="" />}
             </span>
             <h2 className="display duo__title">
-              <span className="duo__giant">{s.bottom}</span>
-              <span className="script duo__script">{s.top}</span>
+              <PopText text={s.bottom} className="duo__giant" />
+              <SplitText text={s.top} className="script duo__script" delay={0.3} />
             </h2>
             <p className="duo__text">
               {s.text} <span aria-hidden="true">→</span>

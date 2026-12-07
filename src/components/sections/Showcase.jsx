@@ -3,8 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import Picture from '../media/Picture'
 import Scribble from '../ui/Scribble'
 import Checker from '../ui/Checker'
-import { Reveal } from '../ui/Reveal'
-import { EASE } from '../../lib/motion'
+import { PopText, Reveal } from '../ui/Reveal'
 import { projects } from '../../content/company'
 import { shots } from '../../content/media'
 import './Showcase.css'
@@ -31,7 +30,7 @@ function Feature({ project, index }) {
       className={`section section--ink feature feature--${layout}`}
       aria-labelledby={`feature-${project.slug}`}
     >
-      <a className="feature__media mono" href={project.url} target="_blank" rel="noopener noreferrer" data-cursor="Visit" tabIndex={-1} aria-hidden="true">
+      <a className="feature__media mono" href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
         <motion.span className="feature__img" style={{ y }}>
           <Picture image={shots[project.slug]} sizes="(min-width: 900px) 70vw, 100vw" alt="" />
         </motion.span>
@@ -46,27 +45,15 @@ function Feature({ project, index }) {
       </div>
 
       <h3 id={`feature-${project.slug}`} className="display feature__name">
-        <motion.span
-          className="feature__first"
-          initial={{ y: '60%', opacity: 0 }}
-          whileInView={{ y: '0%', opacity: 1 }}
-          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-          transition={{ duration: 1, ease: EASE }}
-        >
-          {first}
+        <span className="feature__first">
+          <PopText text={first} />
           {layout === 'band' && <Scribble variant="circle" />}
-        </motion.span>
+        </span>
         {rest.length > 0 && (
-          <motion.span
-            className="feature__rest"
-            initial={{ y: '60%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-            transition={{ duration: 1, ease: EASE, delay: 0.08 }}
-          >
+          <span className="feature__rest">
             {' '}
-            {rest.join(' ')}
-          </motion.span>
+            <PopText text={rest.join(' ')} delay={0.12} />
+          </span>
         )}
         {layout === 'top' && <Scribble variant="swoosh" className="feature__swoosh" />}
       </h3>

@@ -5,7 +5,6 @@ import SmoothScroll from './components/layout/SmoothScroll'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import PageTransition from './components/layout/PageTransition'
-import CursorLabel from './components/ui/CursorLabel'
 import Home from './pages/Home'
 
 // Home ships in the main bundle; every other route is split into its own chunk.
@@ -52,7 +51,6 @@ export default function App() {
           </AnimatePresence>
         </main>
         <Footer />
-        <CursorLabel />
       </SmoothScroll>
     </MotionConfig>
   )

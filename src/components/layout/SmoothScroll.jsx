@@ -17,8 +17,9 @@ export default function SmoothScroll({ children }) {
     if (reduced) return undefined
 
     const instance = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Each frame closes 8% of the gap to the target: a long, soft glide.
+      lerp: 0.08,
+      wheelMultiplier: 0.95,
       smoothWheel: true,
       touchMultiplier: 1.4,
       anchors: { offset: -80 },

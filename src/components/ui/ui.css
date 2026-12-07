@@ -1,25 +1,18 @@
-/* Split text reveal */
-.split {
+/* Pop-up text (SplitText): letters spring up from their baseline */
+:where(.split) {
   display: inline;
 }
 .split__word {
-  display: inline;
+  display: inline-block;
   white-space: nowrap;
 }
-.split__mask {
+.split__char {
   display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  /* room for descenders and italic overhang */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-  padding-right: 0.04em;
-  margin-right: -0.04em;
+  transform-origin: 50% 90%;
+  will-change: transform, opacity;
 }
-.split__inner {
+:where(.split--write) {
   display: inline-block;
-  transform-origin: 0 100%;
-  will-change: transform;
 }
 
 /* Logo (inline SVG; height sets the size) */

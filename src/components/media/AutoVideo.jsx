@@ -55,7 +55,6 @@ export default function AutoVideo({ clip, label, sizes = '100vw', videoRef: oute
     <div
       ref={wrap}
       className={`av ${playing ? 'av--playing' : ''}`}
-      data-cursor={playing ? 'Pause' : 'Play'}
       onClick={() => setIntent(!playing)}
     >
       <Picture image={clip.poster} sizes={sizes} className="av__poster" />
