@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import ProductVisual from '../visuals/ProductVisual'
 import Scribble from '../ui/Scribble'
-import { PopText } from '../ui/Reveal'
+import { SplitText } from '../ui/Reveal'
 import { products } from '../../content/products'
 import './Lines.css'
 
@@ -12,10 +12,10 @@ export default function Lines() {
       <div className="container">
         <h2 id="lines-title" className="display lines__title">
           <span className="lines__circled">
-            <PopText text="Product" />
+            <SplitText text="Product" />
             <Scribble variant="circle" />
           </span>{' '}
-          <PopText text="lines" delay={0.2} />
+          <SplitText text="lines" delay={0.2} />
         </h2>
         <ul className="lines__grid">
           {products.map((p, i) => (

@@ -27,8 +27,10 @@
   transition: opacity 0.4s, visibility 0.4s;
 }
 /* At the top of every page the header sits on an orange slab (the home cover
-   or a PageHeader): use the black-on-orange tokens in both themes. */
-.header.is-top {
+   or a PageHeader), and over the orange menu while it is open: use the
+   black-on-orange tokens in both themes. */
+.header.is-top,
+.header.is-open {
   --text: var(--on-brand);
   --text-rgb: 0, 0, 0;
   --text-dim: rgba(0, 0, 0, 0.8);
@@ -37,9 +39,11 @@
   --bg: var(--brand);
   --bg-rgb: var(--brand-rgb);
   --accent: var(--ink);
+  --logo-slash: var(--cream);
   color: var(--text);
 }
-.header.is-top .btn--brand {
+.header.is-top .btn--brand,
+.header.is-open .btn--brand {
   --btn-bg: var(--ink);
   --btn-fg: var(--cream);
   --btn-hover-bg: var(--cream);
@@ -75,40 +79,60 @@
   z-index: 2;
 }
 
-/* "Menu +" pill; the plus turns into a cross while open */
+/* Three-line menu button; the lines fold into a cross while open */
 .header__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 36px;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: var(--text);
   color: var(--bg);
-  font-size: 0.75rem;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  transition: transform 0.3s var(--ease-out);
 }
-.header__toggle-icon {
+.header__toggle:hover {
+  transform: scale(1.06);
+}
+.header__burger {
   position: relative;
-  width: 10px;
-  height: 10px;
-  transition: transform 0.5s var(--ease-out);
+  display: block;
+  width: 18px;
+  height: 12px;
 }
-.header__toggle-icon::before,
-.header__toggle-icon::after {
-  content: '';
+.header__burger span {
   position: absolute;
-  inset: 50% 0 auto;
-  height: 1.5px;
-  margin-top: -0.75px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
   background: currentColor;
+  transition:
+    transform 0.45s var(--ease-out),
+    opacity 0.25s,
+    width 0.3s var(--ease-out);
 }
-.header__toggle-icon::after {
-  transform: rotate(90deg);
+.header__burger span:nth-child(1) {
+  top: 0;
 }
-.header.is-open .header__toggle-icon {
-  transform: rotate(45deg);
+.header__burger span:nth-child(2) {
+  top: 5px;
+  width: 70%;
+}
+.header__burger span:nth-child(3) {
+  top: 10px;
+}
+.header__toggle:hover .header__burger span:nth-child(2) {
+  width: 100%;
+}
+.header.is-open .header__burger span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+.header.is-open .header__burger span:nth-child(2) {
+  opacity: 0;
+}
+.header.is-open .header__burger span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
 }
 
 .header__cta {
@@ -129,22 +153,26 @@
   }
 }
 
-/* Mobile menu */
+/* Mobile menu: an orange slide with giant links, the live products, the
+   enquiry button and the K mark, so the whole screen is used */
 .menu {
   position: fixed;
   inset: 0;
   z-index: 90;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: calc(var(--header-h) + 2rem);
-  padding-bottom: 2rem;
-  background: var(--bg-2);
+  gap: clamp(1.1rem, 3svh, 2.5rem);
+  padding-top: calc(var(--header-h) + clamp(0.5rem, 2.5svh, 2rem));
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* `.grain` sets position: relative; the menu must stay fixed */
+.menu.grain {
+  position: fixed;
 }
 .menu__nav ol {
   display: grid;
-  gap: 0.2rem;
 }
 .menu__nav li {
   overflow: hidden;
@@ -152,35 +180,118 @@
 .menu__link {
   display: flex;
   align-items: baseline;
-  gap: 1rem;
-  padding-block: 0.35rem;
-  font-size: clamp(2.2rem, 10vw, 3.6rem);
+  gap: 0.85rem;
+  padding-block: 0.1rem;
+  font-family: var(--font-display);
+  /* sized by the screen height too, so short phones fit the whole menu */
+  font-size: clamp(2.1rem, 5.6svh + 1.5vw, 4.4rem);
   font-weight: 400;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
-  line-height: 1.05;
+  line-height: 1;
+  color: var(--cream);
+  transition: color 0.25s, transform 0.4s var(--ease-out);
+}
+.menu__link:hover,
+.menu__link.active {
+  color: var(--ink);
 }
 .menu__link:hover {
-  color: var(--accent);
+  transform: translateX(0.35rem);
 }
 .menu__index {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
-  color: var(--text-mute);
+  color: var(--ink);
+}
+.menu__head {
+  margin-bottom: 0.6rem;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.menu__products ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.menu__product {
+  display: grid;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.45rem 0.45rem 0.6rem;
+  transition: transform 0.4s var(--ease-out);
+}
+.menu__product:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+.menu__thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+.menu__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.menu__pname {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 0.8rem + 1vw, 1.3rem);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.menu__pkind {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
 }
 .menu__foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
   gap: 1rem;
-  padding-top: 2rem;
-  font-size: 0.9rem;
+  margin-top: auto;
+}
+.menu__contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+.menu__contact > .btn {
+  margin-bottom: 0.6rem;
+}
+.menu__contact > span {
   color: var(--text-dim);
+  font-size: var(--fs-small);
 }
 .menu__socials {
   display: flex;
   gap: 1.25rem;
+}
+.menu__checker {
+  width: 3.25rem;
+  margin-top: 0.6rem;
+  color: var(--ink);
+}
+/* The K stands in black at the bottom-right corner, cropped by the edge */
+.menu__mark {
+  align-self: end;
+  width: clamp(7.5rem, 36vw, 13rem);
+  margin-right: calc(-1 * var(--gutter) - 4vw);
+  color: var(--ink);
+  line-height: 0;
+}
+.menu__mark svg {
+  width: 100%;
+  height: auto;
 }
 
 /* Reading progress */

@@ -1,14 +1,9 @@
-/* Pop-up text (SplitText): letters spring up from their baseline */
+/* Scroll-linked text (SplitText): each word or letter rises with the scroll */
 :where(.split) {
   display: inline;
 }
-.split__word {
+.split__unit {
   display: inline-block;
-  white-space: nowrap;
-}
-.split__char {
-  display: inline-block;
-  transform-origin: 50% 90%;
   will-change: transform, opacity;
 }
 :where(.split--write) {

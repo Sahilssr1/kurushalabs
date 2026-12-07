@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import Picture from '../media/Picture'
 import Scribble from '../ui/Scribble'
 import Checker from '../ui/Checker'
-import { PopText, Reveal } from '../ui/Reveal'
+import { SplitText, Reveal } from '../ui/Reveal'
 import { projects } from '../../content/company'
 import { shots } from '../../content/media'
 import './Showcase.css'
@@ -46,13 +46,13 @@ function Feature({ project, index }) {
 
       <h3 id={`feature-${project.slug}`} className="display feature__name">
         <span className="feature__first">
-          <PopText text={first} />
+          <SplitText text={first} />
           {layout === 'band' && <Scribble variant="circle" />}
         </span>
         {rest.length > 0 && (
           <span className="feature__rest">
             {' '}
-            <PopText text={rest.join(' ')} delay={0.12} />
+            <SplitText text={rest.join(' ')} delay={0.12} />
           </span>
         )}
         {layout === 'top' && <Scribble variant="swoosh" className="feature__swoosh" />}

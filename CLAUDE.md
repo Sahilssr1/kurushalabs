@@ -57,7 +57,10 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   (`split`: two photo halves with giant word + script). The footer is the closing "thank you" slide on every
   page: an orange slab with a giant grunge `cta.giant`, `cta.script` across it and K silhouettes.
 - Every page opens on an orange slab (Hero or `PageHeader`), so the header uses black-on-orange tokens
-  while `is-top`. `PageHeader` takes `tall` for landing-style pages, not where a form follows. /products:
+  while `is-top` (and `is-open`); on orange the logo's slash turns cream (`--logo-slash`). Below 1000px the
+  menu button is a three-line burger; the menu is an orange slide (giant links, the live products from
+  `projects`, the enquiry button, contact and the K). The hero's K sits in the bottom grid row, not floating,
+  so the headline and card never run into it. `PageHeader` takes `tall` for landing-style pages, not where a form follows. /products:
   live products in notched frames, the screen gallery, product-line details, then `Split` with only the
   services half. /services: big service rows, a `Statement` with `servicesPage.statement`, Approach, then
   `Split` with the products half. Page copy is `productsPage` / `servicesPage` in `content/`.
@@ -81,9 +84,10 @@ inside `AnimatePresence`; Home is in the main bundle, all other pages are `React
   (`useLenis()`); it is `null` for reduced-motion users, so always handle the no-Lenis path.
 - **GSAP ScrollTrigger** (`lib/gsap.js` registers the plugin) is used only for scrubbed/pinned work:
   the Intro word scrub and the pinned horizontal Approach timeline (desktop, `gsap.matchMedia`).
-- **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText` pops display text up letter by letter with a
-  spring and writes `.script` text on like a pen stroke; `PopText` is the same for single giant words;
-  `Mixed` uses both; `Reveal` fades blocks up), parallax via `useScroll`,
+- **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText` reveals display text word by word — letter by
+  letter for a single word — tied to the scroll position via `useScroll`, so it follows Lenis' glide;
+  `.script` text is written on the same way; `animateOnMount` eases headlines already on screen at load;
+  `Mixed` uses it; `Reveal` fades blocks up), parallax via `useScroll`,
   page/menu transitions and the velocity gallery. `MotionConfig
   reducedMotion="user"` is set globally, but hand-rolled loops (rAF, `useAnimationFrame`, video
   autoplay) must check `usePrefersReducedMotion()` themselves, and CSS marquees stop under a

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import Picture from '../media/Picture'
 import Scribble from '../ui/Scribble'
 import Checker from '../ui/Checker'
-import { PopText, Reveal } from '../ui/Reveal'
+import { SplitText, Reveal } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
 import { about, company } from '../../content/site'
 import { principles } from '../../content/company'
@@ -26,7 +26,7 @@ export default function Manifesto() {
             <div key={r} className="manifesto__row display">
               {row.map((part, i) =>
                 typeof part === 'string' ? (
-                  <PopText key={i} text={part} className="manifesto__word" delay={r * 0.12 + i * 0.08} />
+                  <SplitText key={i} text={part} className="manifesto__word" delay={r * 0.12 + i * 0.08} />
                 ) : (
                   <motion.span
                     key={i}

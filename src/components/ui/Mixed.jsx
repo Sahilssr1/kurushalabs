@@ -3,7 +3,7 @@ import { SplitText } from './Reveal'
 
 /**
  * Renders headline copy made of plain strings and `{ script: '...' }` entries
- * (the signature accent face), with spaces between. Words pop up and script
+ * (the signature accent face), with spaces between. Words rise with the scroll and script
  * is written on as the headline scrolls into view.
  */
 export default function Mixed({ parts }) {

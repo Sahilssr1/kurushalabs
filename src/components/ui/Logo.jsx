@@ -3,7 +3,8 @@ import { company } from '../../content/site'
 /*
  * The Kurusa Labs logo, drawn from the supplied vector (kurusa-logo.svg).
  * The original navy is `currentColor` (the text colour) and the original
- * blue slash is the brand orange, so the logo only uses the theme colours.
+ * blue slash is the brand orange (`--logo-slash`, cream on orange slabs so it
+ * stays visible), so the logo only uses the theme colours.
  */
 const K_STEM = 'M0 0H92V56C92 62 90 67 86 72L45 121C41 126 39 131 39 137V232H0Z'
 const K_SLASH = 'M176 0H267L166 103C161 108 155 111 147 111H69L163 6C167 2 171 0 176 0Z'
@@ -15,7 +16,7 @@ function KPaths({ mono }) {
   return (
     <>
       <path fill="currentColor" d={K_STEM} />
-      <path fill={mono ? 'currentColor' : 'var(--brand)'} d={K_SLASH} />
+      <path fill={mono ? 'currentColor' : 'var(--logo-slash, var(--brand))'} d={K_SLASH} />
       <path fill="currentColor" d={K_LEG} />
     </>
   )

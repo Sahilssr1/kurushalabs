@@ -94,6 +94,11 @@ export const split = [
 ]
 
 /** The closing call to action, in the footer slab of every page. */
+/** The phone/tablet menu. */
+export const menu = {
+  products: 'Live products',
+}
+
 export const cta = {
   title: ['Have an idea?', { script: 'Let’s engineer it.' }],
   giant: 'Let’s talk',

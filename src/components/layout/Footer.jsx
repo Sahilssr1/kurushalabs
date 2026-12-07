@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { LogoMark } from '../ui/Logo'
 import Checker from '../ui/Checker'
 import Button from '../ui/Button'
-import { PopText, SplitText } from '../ui/Reveal'
+import { SplitText } from '../ui/Reveal'
 import { company, contact, cta, hero, navigation, socials } from '../../content/site'
 import { useLenis } from './lenisContext'
 import './Footer.css'
@@ -33,7 +33,7 @@ export default function Footer() {
 
       <div className="footer__stage">
         <h2 id="footer-title" className="footer__title">
-          <PopText text={cta.giant} className="footer__giant grunge" />
+          <SplitText text={cta.giant} className="footer__giant grunge" />
           <SplitText text={cta.script} className="script footer__script" delay={0.35} />
         </h2>
         <div className="footer__marks" aria-hidden="true">

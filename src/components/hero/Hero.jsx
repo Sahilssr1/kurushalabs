@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { LogoMark } from '../ui/Logo'
 import Checker from '../ui/Checker'
 import Picture from '../media/Picture'
-import { PopText } from '../ui/Reveal'
+import { SplitText } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
 import { company, hero } from '../../content/site'
 import { project, shots } from '../../content/media'
@@ -17,7 +17,8 @@ const rise = (delay, y = 40) => ({
 /*
  * The cover: an orange slab with one giant worn-print word, a script line
  * written across it, small poster labels in the corners and along the edges,
- * and the K mark standing in black at the bottom like a silhouette.
+ * and the K mark standing in black at the bottom right like a silhouette,
+ * cropped by the bottom edge.
  */
 export default function Hero() {
   const latest = project(hero.latest.project)
@@ -32,7 +33,7 @@ export default function Hero() {
       </div>
 
       <h1 id="hero-title" className="hero__title">
-        <PopText text={hero.giant} className="hero__giant grunge" animateOnMount delay={0.15} />
+        <SplitText text={hero.giant} className="hero__giant grunge" animateOnMount delay={0.15} />
         <motion.span
           className="script hero__script"
           initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
@@ -49,11 +50,7 @@ export default function Hero() {
         ))}
       </ul>
 
-      <motion.div className="hero__mark" aria-hidden="true" {...rise(0.4, 120)}>
-        <LogoMark mono />
-      </motion.div>
-
-      <div className="hero__foot container">
+      <div className="hero__bottom">
         <motion.p className="hero__lead" {...rise(0.8, 20)}>
           {hero.lead}
         </motion.p>
@@ -73,6 +70,10 @@ export default function Hero() {
           </motion.a>
         )}
         <Checker className="hero__checker" />
+        {/* In the layout (not floating), so the headline and card can never run into it */}
+        <motion.div className="hero__mark" aria-hidden="true" {...rise(0.4, 120)}>
+          <LogoMark mono />
+        </motion.div>
       </div>
     </section>
   )

@@ -334,6 +334,7 @@ ol {
   --accent-rgb: 0, 0, 0;
   --bg: var(--brand);
   --bg-rgb: var(--brand-rgb);
+  --logo-slash: var(--cream);
   background: var(--brand);
   color: var(--text);
 }

@@ -74,41 +74,56 @@
   color: var(--ink);
 }
 
-/* The K mark as a black silhouette, cropped by the bottom edge */
-.hero__mark {
-  position: absolute;
-  right: -3vw;
-  bottom: -9vw;
-  width: clamp(14rem, 34vw, 34rem);
-  color: var(--ink);
-  pointer-events: none;
-}
-.hero__mark svg {
-  width: 100%;
-  height: auto;
-}
-
-.hero__foot {
+/* Bottom band: lead, latest launch, checker and the K mark. The mark sits in
+   the grid, so its height is reserved and nothing overlaps it; a negative
+   bottom margin lets the hero's edge crop its foot. */
+.hero__bottom {
+  --k: clamp(9rem, 2rem + 26svh, 30rem);
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  gap: 1.5rem 2rem;
-  padding-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  grid-template-areas: 'lead latest checker mark';
+  align-items: end;
+  column-gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   width: 100%;
+  max-width: calc(var(--max) + (100vw - var(--max)) / 2);
+  margin-left: auto;
+  margin-right: 0;
+  padding-left: var(--gutter);
+  padding-top: 1.5rem;
 }
 .hero__lead {
+  grid-area: lead;
   max-width: 30ch;
+  padding-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   font-size: var(--fs-small);
   line-height: 1.4;
 }
 .hero__checker {
-  margin-left: auto;
+  grid-area: checker;
+  justify-self: end;
   width: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   color: var(--cream);
+}
+.hero__mark {
+  grid-area: mark;
+  height: var(--k);
+  margin-bottom: calc(var(--k) * -0.22);
+  margin-right: -1.5vw;
+  color: var(--ink);
+  pointer-events: none;
+}
+.hero__mark svg {
+  display: block;
+  height: 100%;
+  width: auto;
 }
 
 .hero__latest {
+  grid-area: latest;
+  margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas:
@@ -163,22 +178,54 @@
     display: block;
   }
 }
-@media (max-width: 699px) {
-  .hero__foot {
-    flex-wrap: wrap;
+/* Tablets: the card moves above the lead so the K keeps its own column */
+@media (max-width: 1099px) {
+  .hero__bottom {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'latest mark'
+      'lead mark'
+      'checker mark';
+    row-gap: 1rem;
   }
-  .hero__latest {
-    order: -1;
-    max-width: none;
-    width: 100%;
-  }
-  .hero__mark {
-    width: 52vw;
-    bottom: 22%;
-    right: -14vw;
-    opacity: 0.9;
+  .hero__latest,
+  .hero__lead,
+  .hero__checker {
+    margin-bottom: 0;
+    padding-bottom: 0;
   }
   .hero__checker {
-    margin-left: 0;
+    justify-self: start;
+    margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  }
+}
+/* Phones: card full width on top, then the lead beside a smaller K */
+@media (max-width: 699px) {
+  .hero__bottom {
+    --k: clamp(7.5rem, 22svh, 11rem);
+    grid-template-areas:
+      'latest latest'
+      'lead mark'
+      'checker mark';
+    padding-right: 0;
+  }
+  .hero__latest {
+    max-width: none;
+    margin-right: var(--gutter);
+  }
+  .hero__lead {
+    font-size: 0.9rem;
+  }
+  .hero__checker {
+    width: 3rem;
+  }
+  .hero__mark {
+    margin-right: -4vw;
+  }
+}
+/* Short landscape screens: a smaller K so the headline keeps the room */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero__bottom {
+    --k: clamp(6rem, 30svh, 9rem);
   }
 }
