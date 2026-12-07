@@ -20,7 +20,7 @@ const LAYOUTS = ['top', 'side', 'band']
 function Feature({ project, index }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
+  const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%'])
   const layout = LAYOUTS[index % LAYOUTS.length]
   const [first, ...rest] = project.title.split(' ')
   const clip = clips[project.slug]
@@ -33,11 +33,9 @@ function Feature({ project, index }) {
       aria-labelledby={`feature-${project.slug}`}
     >
       {clip ? (
-        // The product's own screen recording; it has its own pause/play button.
-        <div className="feature__media feature__media--video mono">
-          <motion.div className="feature__img" style={{ y }}>
-            <AutoVideo clip={clip} label={`${project.title} — screen recording of the live product`} sizes="(min-width: 900px) 70vw, 100vw" />
-          </motion.div>
+        // The product's own screen recording, whole and in colour, with its pause/play button.
+        <div className="feature__media feature__media--video">
+          <AutoVideo clip={clip} label={`${project.title} — screen recording of the live product`} sizes="(min-width: 900px) 90vw, 100vw" />
         </div>
       ) : (
         <a className="feature__media mono" href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">

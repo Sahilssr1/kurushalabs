@@ -16,25 +16,22 @@
   position: relative;
   display: block;
   overflow: hidden;
+  aspect-ratio: 16 / 10;
   background: var(--bg-3);
 }
-.feature__img {
-  position: absolute;
-  inset: -8% 0;
+/* Recordings keep their own 16:9 frame so nothing is cropped off */
+.feature__media--video {
+  aspect-ratio: 16 / 9;
 }
-/* A recording fills the parallax layer; its pause button is lifted above
-   the part of the layer that the frame crops off. */
-.feature__img .av {
+.feature__media--video .av {
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
-  background: transparent;
 }
-.feature__img .av__video {
-  object-position: top center;
-}
-.feature__img .av__toggle {
-  bottom: calc(7% + 0.85rem);
+/* Screenshots drift slightly inside their frame as the page scrolls */
+.feature__img {
+  position: absolute;
+  inset: -6% 0;
 }
 .feature__img picture,
 .feature__img img {
@@ -110,53 +107,53 @@
   background: var(--brand);
 }
 
-/* ---- Layouts (desktop) ---- */
+/* ---- Layouts (desktop) ----
+   Row 1: checker and tag. Row 2: the picture (and copy beside it in `side`
+   and `band`). Row 3: the giant name (with the copy beside it in `top`).
+   Nothing is laid over the picture. */
 @media (min-width: 900px) {
   .feature {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto auto;
+    align-content: center;
     column-gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    row-gap: clamp(1.25rem, 0.8rem + 1.2vw, 2.25rem);
   }
-
-  /* top: screen across the top 62%, name bottom-left, copy right */
-  .feature--top .feature__media {
-    grid-column: 1 / -1;
-    grid-row: 1 / 3;
-    margin-bottom: -0.4em;
-  }
-  .feature--top .feature__top {
+  .feature__top {
     grid-column: 1 / -1;
     grid-row: 1;
-    padding: 1.25rem;
-  }
-  .feature--top .feature__name {
-    grid-column: 1 / 9;
-    grid-row: 3;
-    align-self: end;
-    margin-top: -0.45em;
-  }
-  .feature--top .feature__copy {
-    grid-column: 9 / -1;
-    grid-row: 3;
-    padding-top: 1.5rem;
   }
 
-  /* side: screen left 7 cols, orange stripe, copy panel right */
+  /* top: the recording across the full width, name bottom-left, copy right */
+  .feature--top .feature__media {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    /* whole 16:9 frame, but never taller than about two thirds of the screen */
+    justify-self: center;
+    width: min(100%, calc(64svh * 16 / 9));
+  }
+  .feature--top .feature__name {
+    grid-column: 1 / 8;
+    grid-row: 3;
+    align-self: start;
+  }
+  .feature--top .feature__copy {
+    grid-column: 8 / -1;
+    grid-row: 3;
+    align-content: start;
+  }
+
+  /* side: picture left, orange stripe, copy right, name right-aligned below */
   .feature--side .feature__media {
     grid-column: 1 / 8;
-    grid-row: 1 / -1;
-    margin: calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) 0 calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) calc(-1 * var(--gutter));
+    grid-row: 2;
+    align-self: center;
+    margin-left: calc(-1 * var(--gutter));
   }
   .feature--side .feature__stripe {
     grid-column: 8;
-    grid-row: 1 / -1;
+    grid-row: 2;
     width: clamp(0.75rem, 1vw, 1.25rem);
-    margin: calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) 0;
-  }
-  .feature--side .feature__top {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    padding-left: 1rem;
   }
   .feature--side .feature__copy {
     grid-column: 9 / -1;
@@ -164,35 +161,30 @@
     align-content: center;
   }
   .feature--side .feature__name {
-    grid-column: 4 / -1;
+    grid-column: 1 / -1;
     grid-row: 3;
     justify-self: end;
     text-align: right;
   }
 
-  /* band: screen band top half, name two lines bottom-left circled, copy right */
-  .feature--band .feature__media {
-    grid-column: 1 / 10;
-    grid-row: 1 / 3;
-    margin: calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) 0 18% calc(-1 * var(--gutter));
+  /* band: copy left, picture right, name circled bottom-left */
+  .feature--band .feature__copy {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    align-content: center;
   }
-  .feature--band .feature__top {
-    grid-column: 1 / -1;
-    grid-row: 1;
+  .feature--band .feature__media {
+    grid-column: 5 / -1;
+    grid-row: 2;
+    margin-right: calc(-1 * var(--gutter));
   }
   .feature--band .feature__name {
-    grid-column: 1 / 9;
-    grid-row: 2 / 4;
-    align-self: end;
-  }
-  .feature--band .feature__copy {
-    grid-column: 9 / -1;
-    grid-row: 2 / 4;
-    align-content: center;
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 }
 
-/* ---- Phones and tablets: stacked ---- */
+/* ---- Phones and tablets: stacked, nothing overlapping ---- */
 @media (max-width: 899px) {
   .feature {
     gap: 1.25rem;
@@ -203,12 +195,10 @@
   }
   .feature__media {
     order: -1;
-    aspect-ratio: 16 / 10;
+    margin-inline: calc(-1 * var(--gutter));
   }
   .feature__stripe {
     height: 0.6rem;
-  }
-  .feature__name {
-    margin-top: -0.5em;
+    margin: -1.25rem calc(-1 * var(--gutter)) 0;
   }
 }

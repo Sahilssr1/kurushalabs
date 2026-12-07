@@ -16,7 +16,7 @@ export function SplitText({ text, as: Tag = 'span', delay = 0, className = '', a
   const MotionTag = motion[Tag] ?? motion.span
   const ref = useRef(null)
   const reduced = usePrefersReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 98%', 'start 62%'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 96%', 'start 70%'] })
   const clip = useTransform(scrollYProgress, [0, 1], ['inset(-60% 100% -60% -15%)', 'inset(-60% -15% -60% -15%)'])
   const script = /\bscript\b/.test(className)
 

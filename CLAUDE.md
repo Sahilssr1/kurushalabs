@@ -52,8 +52,9 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   small-caps pills (`primary`, `ghost`, `brand`).
 - Home is: Hero (orange cover: corner/edge labels, giant grunge word + script from `hero`, black K
   silhouette, "Latest launch" card), Manifesto (black slab: giant words with inline product shots, three
-  principles), Showcase (one slide per product in three layouts; products with a clip in `clips` play it through
-  `AutoVideo`, the rest show their screenshot), Statement (word-by-word scroll reveal),
+  principles), Showcase (one slide per product in three layouts — label row, picture row, name row — with nothing
+  laid over the picture; products with a clip in `clips` play it whole at 16:9 and in colour through
+  `AutoVideo`, the rest show their screenshot with a slight parallax), Statement (word-by-word scroll reveal),
   Mission (orange word panel / black copy / photo), Lines (circled heading, rolling 01/06 counter, a
   capabilities band that slides with the scroll, giant rows; on desktop a sticky notched frame shows the row
   crossing the middle of the screen — the live product's recording/screen or its `ProductVisual`, played via
