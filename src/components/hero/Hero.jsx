@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { LogoMark } from '../ui/Logo'
-import Checker from '../ui/Checker'
 import Picture from '../media/Picture'
 import { SplitText } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
@@ -69,7 +68,6 @@ export default function Hero() {
             </span>
           </motion.a>
         )}
-        <Checker className="hero__checker" />
         {/* In the layout (not floating), so the headline and card can never run into it */}
         <motion.div className="hero__mark" aria-hidden="true" {...rise(0.4, 120)}>
           <LogoMark mono />

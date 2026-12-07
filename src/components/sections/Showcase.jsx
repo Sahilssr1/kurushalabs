@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import Picture from '../media/Picture'
 import AutoVideo from '../media/AutoVideo'
 import Scribble from '../ui/Scribble'
-import Checker from '../ui/Checker'
 import { SplitText, Reveal } from '../ui/Reveal'
 import { projects } from '../../content/company'
 import { clips, shots } from '../../content/media'
@@ -47,7 +46,6 @@ function Feature({ project, index }) {
       {layout === 'side' && <span className="feature__stripe" aria-hidden="true" />}
 
       <div className="feature__top" aria-hidden="true">
-        <Checker />
         <span className="feature__tag">
           {String(index + 1).padStart(2, '0')} · {project.kind}
         </span>

@@ -74,7 +74,7 @@
   color: var(--ink);
 }
 
-/* Bottom band: lead, latest launch, checker and the K mark. The mark sits in
+/* Bottom band: lead, latest launch and the K mark. The mark sits in
    the grid, so its height is reserved and nothing overlaps it; a negative
    bottom margin lets the hero's edge crop its foot. */
 .hero__bottom {
@@ -83,7 +83,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: auto auto 1fr auto;
-  grid-template-areas: 'lead latest checker mark';
+  grid-template-areas: 'lead latest . mark';
   align-items: end;
   column-gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   width: 100%;
@@ -99,12 +99,6 @@
   padding-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   font-size: var(--fs-small);
   line-height: 1.4;
-}
-.hero__checker {
-  grid-area: checker;
-  justify-self: end;
-  width: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
-  margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
 }
 .hero__mark {
   grid-area: mark;
@@ -183,19 +177,11 @@
     grid-template-columns: 1fr auto;
     grid-template-areas:
       'latest mark'
-      'lead mark'
-      'checker mark';
+      'lead mark';
     row-gap: 1rem;
   }
-  .hero__latest,
-  .hero__lead,
-  .hero__checker {
+  .hero__latest {
     margin-bottom: 0;
-    padding-bottom: 0;
-  }
-  .hero__checker {
-    justify-self: start;
-    margin-bottom: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   }
 }
 /* Phones: card full width on top, then the lead beside a smaller K */
@@ -204,8 +190,7 @@
     --k: clamp(7.5rem, 22svh, 11rem);
     grid-template-areas:
       'latest latest'
-      'lead mark'
-      'checker mark';
+      'lead mark';
     padding-right: 0;
   }
   .hero__latest {
@@ -214,9 +199,6 @@
   }
   .hero__lead {
     font-size: 0.9rem;
-  }
-  .hero__checker {
-    width: 3rem;
   }
   .hero__mark {
     margin-right: -4vw;

@@ -5,7 +5,6 @@ import ProductVisual from '../visuals/ProductVisual'
 import Picture from '../media/Picture'
 import AutoVideo from '../media/AutoVideo'
 import Scribble from '../ui/Scribble'
-import Checker from '../ui/Checker'
 import { SplitText } from '../ui/Reveal'
 import { usePrefersReducedMotion } from '../../hooks/useMedia'
 import { EASE } from '../../lib/motion'
@@ -125,7 +124,6 @@ export default function Lines() {
                 line.category
               )}
             </span>
-            <Checker className="lines__checker" />
           </div>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

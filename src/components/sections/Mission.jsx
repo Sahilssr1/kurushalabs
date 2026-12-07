@@ -1,5 +1,4 @@
 import Picture from '../media/Picture'
-import Checker from '../ui/Checker'
 import Scribble from '../ui/Scribble'
 import { SplitText, Reveal } from '../ui/Reveal'
 import { company, mission } from '../../content/site'
@@ -26,7 +25,6 @@ export default function Mission() {
         <span className="mission__swoosh">
           <Scribble variant="swoosh" />
         </span>
-        <Checker />
       </div>
       <div className="mission__media mono section--brand">
         <Picture image={shots[mission.image]} sizes="(min-width: 900px) 40vw, 100vw" alt="" />

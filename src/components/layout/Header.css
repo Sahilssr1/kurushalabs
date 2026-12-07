@@ -276,10 +276,6 @@
   display: flex;
   gap: 1.25rem;
 }
-.menu__checker {
-  width: 3.25rem;
-  margin-top: 0.6rem;
-}
 /* The K stands in black at the bottom-right corner, cropped by the edge */
 .menu__mark {
   align-self: end;

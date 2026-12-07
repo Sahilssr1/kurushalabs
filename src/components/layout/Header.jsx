@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import Logo, { LogoMark } from '../ui/Logo'
-import Checker from '../ui/Checker'
 import Picture from '../media/Picture'
 import Button from '../ui/Button'
 import ThemeToggle from '../ui/ThemeToggle'
@@ -201,7 +200,6 @@ export default function Header() {
                     ))}
                   </ul>
                 )}
-                <Checker className="menu__checker" />
               </div>
               <span className="menu__mark" aria-hidden="true">
                 <LogoMark mono />

@@ -47,8 +47,8 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   rendered by `ui/Mixed.jsx`. Helpers: `.grunge` (worn-print mask, `public/grunge.png`) for giant words,
   `.grain` (paper grain overlay, `public/grain.png`), `.section--ink` (black slab with cream tokens in both
   themes; `.section--keep` keeps it pure black in dark) and `.section--brand` (violet slab with black
-  tokens, display headings cream, checker marks cream). `ui/Scribble.jsx` draws the hand-drawn violet `circle`/`swoosh`;
-  `ui/Checker.jsx` is the stepped-squares corner mark. `.mono` shows images and videos in black and white (colour on
+  tokens, display headings cream). `ui/Scribble.jsx` draws the hand-drawn violet `circle`/`swoosh`;
+  There is no stepped-squares checker mark anywhere (removed on request). `.mono` shows images and videos in black and white (colour on
   hover): product screens stand in for the template's photos — don't use stock photos. Buttons are
   small-caps pills (`primary`, `ghost`, `brand`).
 - Home is: Hero (violet cover: corner/edge labels, giant grunge word + script from `hero`, black K

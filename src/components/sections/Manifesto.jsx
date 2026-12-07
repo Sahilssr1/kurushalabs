@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import Picture from '../media/Picture'
 import Scribble from '../ui/Scribble'
-import Checker from '../ui/Checker'
 import { SplitText, Reveal } from '../ui/Reveal'
 import { EASE } from '../../lib/motion'
 import { about, company } from '../../content/site'
@@ -55,7 +54,6 @@ export default function Manifesto() {
         </ul>
 
         <div className="manifesto__foot">
-          <Checker />
           <p className="manifesto__label">
             {about.label}: {['influencer-league', 'mangadrifter', 'airesumecv'].map((s) => project(s)?.title).join(', ')}
           </p>

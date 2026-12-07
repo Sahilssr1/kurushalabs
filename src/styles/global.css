@@ -329,7 +329,7 @@ ol {
   color: var(--text);
 }
 /* Violet slab: violet ground, black body text, cream display type, black
-   script and cream corner marks, in both themes. */
+   script, in both themes. */
 .section--brand {
   --text: var(--on-brand);
   --text-rgb: 0, 0, 0;
@@ -344,9 +344,6 @@ ol {
   --logo-slash: var(--cream);
   background: var(--brand);
   color: var(--text);
-}
-.section--brand .checker {
-  color: var(--cream);
 }
 .section--brand .btn {
   --btn-hover-bg: var(--cream);
@@ -508,14 +505,6 @@ ol {
   .marquee {
     animation: none;
   }
-}
-
-/* Corner mark */
-.checker {
-  display: block;
-  width: 4.5rem;
-  height: auto;
-  color: var(--brand);
 }
 
 /* Product screens in black and white, as photos are in the print style;

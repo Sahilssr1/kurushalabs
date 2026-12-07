@@ -108,7 +108,7 @@
 }
 
 /* ---- Layouts (desktop) ----
-   Row 1: checker and tag. Row 2: the picture (and copy beside it in `side`
+   Row 1: the tag. Row 2: the picture (and copy beside it in `side`
    and `band`). Row 3: the giant name (with the copy beside it in `top`).
    Nothing is laid over the picture. */
 @media (min-width: 900px) {

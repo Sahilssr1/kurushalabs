@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { LogoMark } from '../ui/Logo'
-import Checker from '../ui/Checker'
 import Button from '../ui/Button'
 import { SplitText } from '../ui/Reveal'
 import { company, contact, cta, hero, navigation, socials } from '../../content/site'
@@ -73,7 +72,6 @@ export default function Footer() {
 
         <div className="footer__action">
           <Button to="/contact">{cta.action}</Button>
-          <Checker className="footer__checker" />
         </div>
       </div>
 
