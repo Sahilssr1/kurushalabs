@@ -12,7 +12,7 @@ import './Showcase.css'
 /*
  * One slab per live product, cycling through three poster layouts:
  *  - "top":   screen across the top, giant name bottom-left, copy right
- *  - "side":  screen on the left, an orange stripe, copy panel right
+ *  - "side":  screen on the left, a violet stripe, copy panel right
  *  - "band":  screen band, giant two-line name circled, copy right
  */
 const LAYOUTS = ['top', 'side', 'band']

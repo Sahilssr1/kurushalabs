@@ -68,7 +68,7 @@ export default function Header() {
   }, [open, lenis])
 
   const liveSocials = socials.filter((s) => s.href)
-  // Every page opens on an orange slab (the home cover or a PageHeader).
+  // Every page opens on a violet slab (the home cover or a PageHeader).
   const atTop = !scrolled && !open
 
   return (
@@ -125,7 +125,7 @@ export default function Header() {
           <motion.div
             id="mobile-menu"
             ref={menuRef}
-            className="menu section--orange grain"
+            className="menu section--brand grain"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"

@@ -7,14 +7,14 @@ import { shots } from '../../content/media'
 import './Mission.css'
 
 /*
- * Three panels side by side: an orange panel with the word set vertically in
+ * Three panels side by side: a violet panel with the word set vertically in
  * worn cream caps, a black copy column, and a product screen in black and
  * white with the company label over it.
  */
 export default function Mission() {
   return (
     <section className="mission" aria-labelledby="mission-title">
-      <div className="mission__word section--orange grain">
+      <div className="mission__word section--brand grain">
         <SplitText as="h2" id="mission-title" text={mission.word} className="display grunge" />
       </div>
       <div className="mission__copy section--ink">
@@ -28,7 +28,7 @@ export default function Mission() {
         </span>
         <Checker />
       </div>
-      <div className="mission__media mono section--orange">
+      <div className="mission__media mono section--brand">
         <Picture image={shots[mission.image]} sizes="(min-width: 900px) 40vw, 100vw" alt="" />
         <p className="mission__label">
           {company.name} {company.founded}

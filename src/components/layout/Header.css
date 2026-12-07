@@ -26,9 +26,9 @@
   z-index: 2;
   transition: opacity 0.4s, visibility 0.4s;
 }
-/* At the top of every page the header sits on an orange slab (the home cover
-   or a PageHeader), and over the orange menu while it is open: use the
-   black-on-orange tokens in both themes. */
+/* At the top of every page the header sits on a violet slab (the home cover
+   or a PageHeader), and over the violet menu while it is open: use the
+   black-on-violet tokens in both themes. */
 .header.is-top,
 .header.is-open {
   --text: var(--on-brand);
@@ -153,7 +153,7 @@
   }
 }
 
-/* Mobile menu: an orange slide with giant links, the live products, the
+/* Mobile menu: a violet slide with giant links, the live products, the
    enquiry button and the K mark, so the whole screen is used */
 .menu {
   position: fixed;
@@ -279,7 +279,6 @@
 .menu__checker {
   width: 3.25rem;
   margin-top: 0.6rem;
-  color: var(--ink);
 }
 /* The K stands in black at the bottom-right corner, cropped by the edge */
 .menu__mark {

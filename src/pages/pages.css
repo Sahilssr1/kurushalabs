@@ -53,7 +53,7 @@
     order: 2;
   }
 }
-/* Ink frame with the notched corner; an orange inner line lights up on hover */
+/* Ink frame with the notched corner; a violet inner line lights up on hover */
 .detail__visual {
   position: relative;
   aspect-ratio: 16 / 11;
@@ -156,7 +156,7 @@
   scroll-margin-top: 88px;
   isolation: isolate;
 }
-/* An orange wash rises behind the row on hover */
+/* An violet wash rises behind the row on hover */
 .svc-row::before {
   content: '';
   position: absolute;

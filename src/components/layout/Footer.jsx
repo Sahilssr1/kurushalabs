@@ -10,7 +10,7 @@ import './Footer.css'
 const YEAR = new Date().getFullYear()
 
 /*
- * The closing slide on every page: an orange slab with one giant worn word,
+ * The closing slide on every page: a violet slab with one giant worn word,
  * a script line written across it and the K mark standing in black at both
  * sides. Pages, contact, the enquiry button and the legal row sit below.
  */
@@ -24,7 +24,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="footer section--orange grain" aria-labelledby="footer-title">
+    <footer className="footer section--brand grain" aria-labelledby="footer-title">
       <div className="footer__corners container" aria-hidden="true">
         <span>{hero.corners[0]}</span>
         <span className="footer__year">Est. {company.founded}</span>

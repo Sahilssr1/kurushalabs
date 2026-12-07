@@ -29,12 +29,13 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   `company.js`, `media.js`). Components render from these; don't hard-code copy in components.
 - The brand name is **Kurusa Labs**; the domains are kurusalabs.in / kurusalabs.com (no "h"). The logo is
   the vector in `ui/Logo.jsx` (also `public/logo.svg`): its body is `currentColor`, its slash is `--brand`.
-- The theme is a bold grunge poster style with three colours only: Orange `#f63b05` (`--brand`, fills with
-  black text `--on-brand` on top), Black (`--ink`) and Cream `#fffae5` (`--cream`). Light theme: cream canvas
-  (`--bg`, tints `--bg-2`/`--bg-3`), black text, `--accent` `#b82c00` (orange deepened for small text on
-  cream). Dark theme (`:root[data-theme='dark']` in `global.css`): black canvas, cream text, `--accent` is the
-  orange itself. Cream on orange is for large display type only. Don't introduce other hues; use tokens,
-  never fixed colours, so both themes work.
+- The theme is a bold grunge poster style with three colours only: Violet `#8c52ff` (`--brand`, fills with
+  black text `--on-brand` on top), Black (`--ink`) and Cream `#fffae5` (`--cream`). No orange anywhere. Light
+  theme: cream canvas (`--bg`, violet-tinted `--bg-2`/`--bg-3`), black text, `--accent` `#6a2ee8` (violet
+  deepened for small text on cream). Dark theme (`:root[data-theme='dark']` in `global.css`): black canvas,
+  cream text, `--accent` is `--brand-lift` `#9d6bff` (violet lifted for small text on black, also used on `.section--ink`). Cream on violet is for large display type only. Don't introduce
+  other hues; use tokens, never fixed colours, so both themes work. The favicons, `icon-*.png` and
+  `og-image.png` in `public/` are violet with the black K and a cream slash.
 - Themes: `<html data-theme="light|dark">` is set before first paint by `public/theme-init.js` (the system
   setting, or the visitor's choice from `ui/ThemeToggle.jsx`, stored as `kl-theme`); `lib/theme.js` owns
   changes (`useTheme`, `setTheme`). The canvas colours are repeated in `lib/theme.js` and
@@ -45,25 +46,25 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   place and size it). Headline copy with script words is an array of strings and `{ script }` objects
   rendered by `ui/Mixed.jsx`. Helpers: `.grunge` (worn-print mask, `public/grunge.png`) for giant words,
   `.grain` (paper grain overlay, `public/grain.png`), `.section--ink` (black slab with cream tokens in both
-  themes; `.section--keep` keeps it pure black in dark) and `.section--orange` (orange slab with black
-  tokens, display headings cream). `ui/Scribble.jsx` draws the hand-drawn orange `circle`/`swoosh`;
+  themes; `.section--keep` keeps it pure black in dark) and `.section--brand` (violet slab with black
+  tokens, display headings cream, checker marks cream). `ui/Scribble.jsx` draws the hand-drawn violet `circle`/`swoosh`;
   `ui/Checker.jsx` is the stepped-squares corner mark. `.mono` shows images and videos in black and white (colour on
   hover): product screens stand in for the template's photos — don't use stock photos. Buttons are
   small-caps pills (`primary`, `ghost`, `brand`).
-- Home is: Hero (orange cover: corner/edge labels, giant grunge word + script from `hero`, black K
+- Home is: Hero (violet cover: corner/edge labels, giant grunge word + script from `hero`, black K
   silhouette, "Latest launch" card), Manifesto (black slab: giant words with inline product shots, three
   principles), Showcase (one slide per product in three layouts — label row, picture row, name row — with nothing
   laid over the picture; products with a clip in `clips` play it whole at 16:9 and in colour through
   `AutoVideo`, the rest show their screenshot with a slight parallax), Statement (word-by-word scroll reveal),
-  Mission (orange word panel / black copy / photo), Lines (circled heading, rolling 01/06 counter, a
+  Mission (violet word panel / black copy / photo), Lines (circled heading, rolling 01/06 counter, a
   capabilities band that slides with the scroll, giant rows; on desktop a sticky notched frame shows the row
   crossing the middle of the screen — the live product's recording/screen or its `ProductVisual`, played via
   `.pv-play`; phones get the picture inline), Split
   (`split`: two photo halves with giant word + script). The footer is the closing "thank you" slide on every
-  page: an orange slab with a giant grunge `cta.giant`, `cta.script` across it and K silhouettes.
-- Every page opens on an orange slab (Hero or `PageHeader`), so the header uses black-on-orange tokens
-  while `is-top` (and `is-open`); on orange the logo's slash turns cream (`--logo-slash`). Below 1000px the
-  menu button is a three-line burger; the menu is an orange slide (giant links, the live products from
+  page: a violet slab with a giant grunge `cta.giant`, `cta.script` across it and K silhouettes.
+- Every page opens on a violet slab (Hero or `PageHeader`), so the header uses black-on-violet tokens
+  while `is-top` (and `is-open`); on violet the logo's slash turns cream (`--logo-slash`). Below 1000px the
+  menu button is a three-line burger; the menu is a violet slide (giant links, the live products from
   `projects`, the enquiry button, contact and the K). The hero's K sits in the bottom grid row, not floating,
   so the headline and card never run into it. `PageHeader` takes `tall` for landing-style pages, not where a form follows. /products:
   live products in notched frames, the screen gallery, product-line details, then `Split` with only the
@@ -129,7 +130,7 @@ crawler defaults and JSON-LD) instead of rendering new ones.
 
 Plain CSS, one file per component, imported by the component. Design tokens (colours, type scale,
 spacing, easing) are CSS custom properties in `styles/global.css`. `.section--paper` switches to the
-orange-tinted cream (`--bg-2`); use `rgba(var(--brand-rgb), a)` / `rgba(var(--text-rgb), a)` rather
+violet-tinted cream (`--bg-2`); use `rgba(var(--brand-rgb), a)` / `rgba(var(--text-rgb), a)` rather
 than hard-coded colour values. When two `.section`s on the same
 background are adjacent, a rule in `global.css` drops the second one's top padding, so don't add
 per-pair spacing overrides.

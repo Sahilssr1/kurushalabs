@@ -1,4 +1,4 @@
-/* The closing slide: orange slab, giant worn word, script across it */
+/* The closing slide: violet slab, giant worn word, script across it */
 .footer {
   position: relative;
   overflow: hidden;
@@ -135,7 +135,6 @@
 }
 .footer__checker {
   width: 4.5rem;
-  color: var(--ink);
 }
 
 .footer__bar {

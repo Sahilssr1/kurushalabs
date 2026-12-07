@@ -3,7 +3,7 @@ import { company } from '../../content/site'
 /*
  * The Kurusa Labs logo, drawn from the supplied vector (kurusa-logo.svg).
  * The original navy is `currentColor` (the text colour) and the original
- * blue slash is the brand orange (`--logo-slash`, cream on orange slabs so it
+ * blue slash is the brand violet (`--logo-slash`, cream on violet slabs so it
  * stays visible), so the logo only uses the theme colours.
  */
 const K_STEM = 'M0 0H92V56C92 62 90 67 86 72L45 121C41 126 39 131 39 137V232H0Z'

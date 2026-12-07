@@ -143,7 +143,7 @@
     align-content: start;
   }
 
-  /* side: picture left, orange stripe, copy right, name right-aligned below */
+  /* side: picture left, violet stripe, copy right, name right-aligned below */
   .feature--side .feature__media {
     grid-column: 1 / 8;
     grid-row: 2;

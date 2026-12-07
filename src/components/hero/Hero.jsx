@@ -15,7 +15,7 @@ const rise = (delay, y = 40) => ({
 })
 
 /*
- * The cover: an orange slab with one giant worn-print word, a script line
+ * The cover: a violet slab with one giant worn-print word, a script line
  * written across it, small poster labels in the corners and along the edges,
  * and the K mark standing in black at the bottom right like a silhouette,
  * cropped by the bottom edge.
@@ -25,7 +25,7 @@ export default function Hero() {
   const shot = shots[hero.latest.project]
 
   return (
-    <section className="hero section--orange grain" aria-labelledby="hero-title">
+    <section className="hero section--brand grain" aria-labelledby="hero-title">
       <div className="hero__corners container" aria-hidden="true">
         <span>{hero.corners[0]}</span>
         <span className="hero__year">Est. {company.founded}</span>

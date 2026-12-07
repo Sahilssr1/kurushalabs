@@ -5,7 +5,7 @@ import { EASE } from '../../lib/motion'
 import './PageHeader.css'
 
 /**
- * Hero for inner pages, in the cover's style: an orange slab with grain, the
+ * Hero for inner pages, in the cover's style: a violet slab with grain, the
  * K mark standing in black at the bottom edge, a giant worn title with its
  * second part in script written across it, the lead and any extra content
  * (a jump nav) underneath. `tall` fills most of the first screen on
@@ -13,7 +13,7 @@ import './PageHeader.css'
  */
 export default function PageHeader({ label, title, accent, lead, tall = false, children }) {
   return (
-    <header className={`page-header section--orange grain${tall ? ' page-header--tall' : ''}`}>
+    <header className={`page-header section--brand grain${tall ? ' page-header--tall' : ''}`}>
       <div className="page-header__mark" aria-hidden="true">
         <LogoMark mono />
       </div>

@@ -3,7 +3,7 @@ import { EASE } from '../../lib/motion'
 import './Scribble.css'
 
 /*
- * Hand-drawn marks in the brand orange, drawn in when they scroll into view:
+ * Hand-drawn marks in the brand violet, drawn in when they scroll into view:
  * `circle` loops twice around the word it wraps, `swoosh` is a long wave
  * through or under a heading. Decorative only.
  */

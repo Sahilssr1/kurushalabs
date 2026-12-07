@@ -1,6 +1,6 @@
 /*
  * The small stepped block of squares used as a corner mark on slabs.
- * Fills with the orange by default; decorative.
+ * Violet by default, cream on violet slabs; decorative.
  */
 const CELLS = [
   [0, 0], [2, 0], [4, 0],

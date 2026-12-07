@@ -1,5 +1,5 @@
 .btn {
-  /* Primary: a filled ink pill in small caps; the hover fill wipes up in orange */
+  /* Primary: a filled ink pill in small caps; the hover fill wipes up in violet */
   --btn-bg: var(--text);
   --btn-fg: var(--bg);
   --btn-hover-bg: var(--brand);
@@ -67,7 +67,7 @@
   border-color: var(--text);
 }
 
-/* Brand: the orange pill (header call to action) */
+/* Brand: the violet pill (header call to action) */
 .btn--brand {
   --btn-bg: var(--brand);
   --btn-fg: var(--on-brand);

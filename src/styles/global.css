@@ -1,20 +1,22 @@
 /* ==========================================================================
    Kurusa Labs — design system
-   Bold grunge: orange-red, black and cream, condensed display type with a
+   Bold grunge: violet, black and cream, condensed display type with a
    script accent.
    ========================================================================== */
 
 :root {
-  /* Colour: three brand colours — Orange (#f63b05), Black and Cream. Every
+  /* Colour: three brand colours — Violet (#8c52ff), Black and Cream. Every
      other value is a tint of one of them. */
   --bg: #fffae5; /* Cream */
   --bg-rgb: 255, 250, 229;
-  --bg-2: #fbeed6; /* Cream with 6% Orange: cards, alternate sections */
-  --bg-3: #f7e2c8; /* Cream with 12% Orange */
-  --brand: #f63b05; /* Orange: slabs, fills, buttons, scribbles */
-  --brand-rgb: 246, 59, 5;
-  --on-brand: #000000; /* body text on orange, in both themes (5.5:1) */
-  --cream: #fffae5; /* cream itself in both themes: display type on orange and black */
+  --bg-2: #f8f0e7; /* Cream with 6% Violet: cards, alternate sections */
+  --bg-3: #f1e6e8; /* Cream with 12% Violet */
+  --brand: #8c52ff; /* Violet: slabs, fills, buttons, scribbles */
+  --brand-rgb: 140, 82, 255;
+  --brand-lift: #9d6bff; /* violet lifted for small text on black and lifted black (5.2:1 on #141414) */
+  --brand-lift-rgb: 157, 107, 255;
+  --on-brand: #000000; /* body text on violet, in both themes (4.8:1) */
+  --cream: #fffae5; /* cream itself in both themes: display type on violet and black */
   --cream-rgb: 255, 250, 229;
   --ink: #000000; /* black itself in both themes: the black slabs */
   --text: #000000;
@@ -23,11 +25,11 @@
   --text-mute: #5c574b;
   --line: rgba(var(--text-rgb), 0.12);
   --line-strong: rgba(var(--text-rgb), 0.24);
-  /* Orange deepened for small text, icons and thin lines on cream (5.9:1) */
-  --accent: #b82c00;
-  --accent-soft: rgba(246, 59, 5, 0.25);
-  --accent-rgb: 184, 44, 0;
-  --cool: #f63b05;
+  /* Violet deepened for small text, icons and thin lines on cream (6.3:1) */
+  --accent: #6a2ee8;
+  --accent-soft: rgba(140, 82, 255, 0.25);
+  --accent-rgb: 106, 46, 232;
+  --cool: #8c52ff;
   --error: #b3001b;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a463c' stroke-width='1.4'/%3E%3C/svg%3E");
 
@@ -63,7 +65,7 @@
   color-scheme: light;
 }
 
-/* Dark theme: black canvas, cream type, orange unchanged. data-theme is set
+/* Dark theme: black canvas, cream type, violet unchanged. data-theme is set
    before first paint by public/theme-init.js (system setting, or the
    visitor's toggle choice). */
 :root[data-theme='dark'] {
@@ -77,10 +79,10 @@
   --text-mute: #a8a392;
   --line: rgba(var(--text-rgb), 0.14);
   --line-strong: rgba(var(--text-rgb), 0.26);
-  /* Orange itself reads on black (5.5:1) */
-  --accent: #f63b05;
-  --accent-rgb: 246, 59, 5;
-  --cool: #ff6a3d;
+  /* Violet, lifted so small text reads on black and the lifted blacks */
+  --accent: var(--brand-lift);
+  --accent-rgb: var(--brand-lift-rgb);
+  --cool: #a77bff;
   --error: #ff8a8a;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23c9c4b0' stroke-width='1.4'/%3E%3C/svg%3E");
   color-scheme: dark;
@@ -251,7 +253,7 @@ ol {
   color: var(--text);
 }
 
-/* Script accent: a signature face set large, tilted and in orange. In a
+/* Script accent: a signature face set large, tilted and in violet. In a
    display heading it sits on its own line and overlaps the caps around it. */
 .script {
   font-family: var(--font-script);
@@ -308,7 +310,7 @@ ol {
   pointer-events: none;
 }
 
-/* Black slab (`.section--ink`): black ground, cream type, orange accents,
+/* Black slab (`.section--ink`): black ground, cream type, violet accents,
    in both themes. */
 .section--ink {
   --text: var(--cream);
@@ -317,8 +319,8 @@ ol {
   --text-mute: #a8a392;
   --line: rgba(var(--cream-rgb), 0.16);
   --line-strong: rgba(var(--cream-rgb), 0.3);
-  --accent: var(--brand);
-  --accent-rgb: var(--brand-rgb);
+  --accent: var(--brand-lift);
+  --accent-rgb: var(--brand-lift-rgb);
   --bg: var(--ink);
   --bg-rgb: 0, 0, 0;
   --bg-2: #141414;
@@ -326,9 +328,9 @@ ol {
   background: var(--ink);
   color: var(--text);
 }
-/* Orange slab: orange ground, black body text, cream display type and
-   black script, in both themes. */
-.section--orange {
+/* Violet slab: violet ground, black body text, cream display type, black
+   script and cream corner marks, in both themes. */
+.section--brand {
   --text: var(--on-brand);
   --text-rgb: 0, 0, 0;
   --text-dim: rgba(0, 0, 0, 0.82);
@@ -343,11 +345,14 @@ ol {
   background: var(--brand);
   color: var(--text);
 }
-.section--orange .btn {
+.section--brand .checker {
+  color: var(--cream);
+}
+.section--brand .btn {
   --btn-hover-bg: var(--cream);
   --btn-hover-fg: var(--ink);
 }
-.section--orange :is(.h2, .display, .footer__title, .page-header__title, .hero__title) {
+.section--brand :is(.h2, .display, .footer__title, .page-header__title, .hero__title) {
   color: var(--cream);
 }
 :root[data-theme='dark'] .section--ink:not(.section--keep) {
