@@ -47,13 +47,17 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   `.grain` (paper grain overlay, `public/grain.png`), `.section--ink` (black slab with cream tokens in both
   themes; `.section--keep` keeps it pure black in dark) and `.section--orange` (orange slab with black
   tokens, display headings cream). `ui/Scribble.jsx` draws the hand-drawn orange `circle`/`swoosh`;
-  `ui/Checker.jsx` is the stepped-squares corner mark. `.mono` shows images in black and white (colour on
+  `ui/Checker.jsx` is the stepped-squares corner mark. `.mono` shows images and videos in black and white (colour on
   hover): product screens stand in for the template's photos — don't use stock photos. Buttons are
   small-caps pills (`primary`, `ghost`, `brand`).
 - Home is: Hero (orange cover: corner/edge labels, giant grunge word + script from `hero`, black K
   silhouette, "Latest launch" card), Manifesto (black slab: giant words with inline product shots, three
-  principles), Showcase (one slide per product in three layouts), Statement (word-by-word scroll reveal),
-  Mission (orange word panel / black copy / photo), Lines (circled heading, product-line cards), Split
+  principles), Showcase (one slide per product in three layouts; products with a clip in `clips` play it through
+  `AutoVideo`, the rest show their screenshot), Statement (word-by-word scroll reveal),
+  Mission (orange word panel / black copy / photo), Lines (circled heading, rolling 01/06 counter, a
+  capabilities band that slides with the scroll, giant rows; on desktop a sticky notched frame shows the row
+  crossing the middle of the screen — the live product's recording/screen or its `ProductVisual`, played via
+  `.pv-play`; phones get the picture inline), Split
   (`split`: two photo halves with giant word + script). The footer is the closing "thank you" slide on every
   page: an orange slab with a giant grunge `cta.giant`, `cta.script` across it and K silhouettes.
 - Every page opens on an orange slab (Hero or `PageHeader`), so the header uses black-on-orange tokens

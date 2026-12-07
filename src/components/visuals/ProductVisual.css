@@ -67,17 +67,19 @@
   fill: var(--text-mute);
 }
 
-/* Depth layers — move apart on hover */
+/* Depth layers — move apart on hover (or while `.pv-play` is set) */
 .pv-layer {
   transition: transform 0.9s var(--ease-out);
   transform-box: fill-box;
 }
 .pv-host:hover .pv-layer--front,
-.pv-host:focus-within .pv-layer--front {
+.pv-host:focus-within .pv-layer--front,
+.pv-play .pv-layer--front {
   transform: translate(10px, -10px);
 }
 .pv-host:hover .pv-layer--back,
-.pv-host:focus-within .pv-layer--back {
+.pv-host:focus-within .pv-layer--back,
+.pv-play .pv-layer--back {
   transform: translate(-8px, 6px);
 }
 
@@ -87,7 +89,8 @@
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 1.2s var(--ease-out);
 }
-.pv-host:hover .pv-draw {
+.pv-host:hover .pv-draw,
+.pv-play .pv-draw {
   animation: draw 1.4s var(--ease-out);
 }
 @keyframes draw {
@@ -112,7 +115,8 @@
     stroke-dashoffset: -16;
   }
 }
-.pv-host:hover .pv-edge {
+.pv-host:hover .pv-edge,
+.pv-play .pv-edge {
   stroke: rgba(var(--text-rgb), 0.28);
 }
 .pv-node {
@@ -130,7 +134,8 @@
 .pv-node.pv-accent {
   fill: var(--accent);
 }
-.pv-host:hover .pv-node {
+.pv-host:hover .pv-node,
+.pv-play .pv-node {
   transform: scale(1.25);
 }
 .pv-pulse {
@@ -152,7 +157,8 @@
 .pv-row {
   transition: transform 0.7s var(--ease-out) calc(var(--i) * 60ms);
 }
-.pv-host:hover .pv-row {
+.pv-host:hover .pv-row,
+.pv-play .pv-row {
   transform: translateY(-4px);
 }
 .pv-notify {
@@ -167,7 +173,8 @@
 .pv-step {
   transition: transform 0.7s var(--ease-out) calc(var(--i) * 50ms);
 }
-.pv-host:hover .pv-step {
+.pv-host:hover .pv-step,
+.pv-play .pv-step {
   transform: translateY(-3px);
 }
 
@@ -177,7 +184,8 @@
   transform-origin: center;
   transition: transform 0.7s var(--ease-out) calc(var(--i) * 45ms), opacity 0.7s;
 }
-.pv-host:hover .pv-cell {
+.pv-host:hover .pv-cell,
+.pv-play .pv-cell {
   transform: scale(0.82) rotate(8deg);
 }
 

@@ -1,11 +1,12 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Picture from '../media/Picture'
+import AutoVideo from '../media/AutoVideo'
 import Scribble from '../ui/Scribble'
 import Checker from '../ui/Checker'
 import { SplitText, Reveal } from '../ui/Reveal'
 import { projects } from '../../content/company'
-import { shots } from '../../content/media'
+import { clips, shots } from '../../content/media'
 import './Showcase.css'
 
 /*
@@ -22,6 +23,7 @@ function Feature({ project, index }) {
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
   const layout = LAYOUTS[index % LAYOUTS.length]
   const [first, ...rest] = project.title.split(' ')
+  const clip = clips[project.slug]
 
   return (
     <article
@@ -30,11 +32,20 @@ function Feature({ project, index }) {
       className={`section section--ink feature feature--${layout}`}
       aria-labelledby={`feature-${project.slug}`}
     >
-      <a className="feature__media mono" href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-        <motion.span className="feature__img" style={{ y }}>
-          <Picture image={shots[project.slug]} sizes="(min-width: 900px) 70vw, 100vw" alt="" />
-        </motion.span>
-      </a>
+      {clip ? (
+        // The product's own screen recording; it has its own pause/play button.
+        <div className="feature__media feature__media--video mono">
+          <motion.div className="feature__img" style={{ y }}>
+            <AutoVideo clip={clip} label={`${project.title} — screen recording of the live product`} sizes="(min-width: 900px) 70vw, 100vw" />
+          </motion.div>
+        </div>
+      ) : (
+        <a className="feature__media mono" href={project.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+          <motion.span className="feature__img" style={{ y }}>
+            <Picture image={shots[project.slug]} sizes="(min-width: 900px) 70vw, 100vw" alt="" />
+          </motion.span>
+        </a>
+      )}
       {layout === 'side' && <span className="feature__stripe" aria-hidden="true" />}
 
       <div className="feature__top" aria-hidden="true">

@@ -209,6 +209,11 @@ ol {
   background: var(--bg-2);
 }
 
+/* SplitText's screen-reader copy: kept out of text selection so copying a
+   headline doesn't duplicate it */
+.split > .visually-hidden {
+  user-select: none;
+}
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -510,11 +515,11 @@ ol {
 
 /* Product screens in black and white, as photos are in the print style;
    colour comes back on hover. */
-.mono img {
+.mono :is(img, video) {
   filter: grayscale(1) contrast(1.15) brightness(0.95);
   transition: filter 0.8s var(--ease-out);
 }
-:is(a, .mono-host):hover .mono img,
-.mono:hover img {
+:is(a, .mono-host):hover .mono :is(img, video),
+.mono:hover :is(img, video) {
   filter: none;
 }

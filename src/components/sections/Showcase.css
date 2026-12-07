@@ -22,6 +22,20 @@
   position: absolute;
   inset: -8% 0;
 }
+/* A recording fills the parallax layer; its pause button is lifted above
+   the part of the layer that the frame crops off. */
+.feature__img .av {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: transparent;
+}
+.feature__img .av__video {
+  object-position: top center;
+}
+.feature__img .av__toggle {
+  bottom: calc(7% + 0.85rem);
+}
 .feature__img picture,
 .feature__img img {
   display: block;
