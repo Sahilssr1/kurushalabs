@@ -75,7 +75,7 @@ export const servicesPage = {
   accent: 'for ambitious teams.',
   lead: 'Strategy, design, engineering and operations under one roof. Engage us for a single discipline or the complete product lifecycle.',
   statement: [
-    'One team for', { serif: 'strategy,' }, 'design,', 'engineering and', { serif: 'operations' },
+    'One team for', { script: 'strategy,' }, 'design,', 'engineering and', { script: 'operations' },
     '— from the first workshop to the thousandth release.',
   ],
 }

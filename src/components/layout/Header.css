@@ -26,9 +26,24 @@
   z-index: 2;
   transition: opacity 0.4s, visibility 0.4s;
 }
-.header.is-home-top .header__brand {
-  opacity: 0;
-  visibility: hidden;
+/* At the top of every page the header sits on an orange slab (the home cover
+   or a PageHeader): use the black-on-orange tokens in both themes. */
+.header.is-top {
+  --text: var(--on-brand);
+  --text-rgb: 0, 0, 0;
+  --text-dim: rgba(0, 0, 0, 0.8);
+  --line: rgba(0, 0, 0, 0.2);
+  --line-strong: rgba(0, 0, 0, 0.4);
+  --bg: var(--brand);
+  --bg-rgb: var(--brand-rgb);
+  --accent: var(--ink);
+  color: var(--text);
+}
+.header.is-top .btn--brand {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--cream);
+  --btn-hover-bg: var(--cream);
+  --btn-hover-fg: var(--ink);
 }
 
 .header__nav {

@@ -13,7 +13,7 @@ export default function WhyUs() {
           <h2 id="why-title" className="why__title">
             <SplitText text="Built like a product company." />
             <br />
-            <SplitText text="Because we are one." className="serif" delay={0.2} />
+            <SplitText text="Because we are one." className="script" delay={0.2} />
           </h2>
         </div>
 

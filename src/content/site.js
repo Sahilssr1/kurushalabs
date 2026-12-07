@@ -44,39 +44,59 @@ export const navigation = [
 ]
 
 /**
- * Home page copy. In headline arrays, `{ serif: '...' }` marks words set in the
- * serif accent face; plain strings are set in the bold sans.
+ * Home page copy. In headline arrays, `{ script: '...' }` marks words set in the
+ * signature script face; plain strings are set in the condensed display caps.
  */
 export const hero = {
-  eyebrow: 'Product engineering company',
-  title: ['Engineering', { serif: 'digital' }, 'products'],
+  // The giant worn-print word, with the script line written across it.
+  giant: 'Engineering',
+  script: 'digital products',
+  // Small corner and edge labels, as on a printed poster.
+  corners: ['Kurusa Labs', 'Product engineering'],
+  edges: ['Build', 'Ship', 'Scale'],
   lead: 'We design, develop and scale intelligent digital products and technology solutions.',
   // The small card in the hero's corner, pointing at the newest live product.
   latest: { label: 'Latest launch', project: 'airesumecv' },
 }
 
-/** Words that scroll behind the card in the band under the hero. */
-export const ticker = ['SaaS platforms', 'Web apps', 'Mobile', 'AI products', 'Automation', 'Cloud']
+/**
+ * "About" slab: two rows of giant words with a product screen set between
+ * them (`{ image: slug }`), then three principles underneath.
+ */
+export const about = {
+  rows: [
+    ['We', { image: 'influencer-league' }, 'Design'],
+    ['And', { image: 'mangadrifter' }, 'Engineer'],
+  ],
+  label: 'Products we run ourselves',
+}
+
+/** Mission slab: the vertical word, the copy column and a product screen. */
+export const mission = {
+  word: 'Mission',
+  paragraphs: [
+    'Kurusa Labs is a product engineering and technology company that designs, develops and scales digital products, custom software and intelligent technology solutions.',
+    'Designing products, engineering them to last, shipping it all in-house — and building what’s next for the businesses we work with.',
+    'Every product we ship is one we would run ourselves. Three of them are live today.',
+  ],
+  image: 'airesumecv',
+}
 
 export const statement = [
-  { serif: 'Designing' }, 'products,', 'engineering them to', { serif: 'last,' },
-  'shipping it all in-house. Building', { serif: 'what’s next' }, 'for the businesses we work with.',
+  { script: 'Designing' }, 'products,', 'engineering them to', { script: 'last,' },
+  'shipping it all in-house. Building', { script: 'what’s next' }, 'for the businesses we work with.',
 ]
 
-/** A short line set in the serif beside the collage, signed with the K mark. */
-export const collageNotes = [
-  'It doesn’t matter how big the idea is, it’s how well it’s built.',
-  'Every product we ship is one we would run ourselves — and we do.',
-]
-
-/** The two doors under the collage, like "on track / off track". */
+/** The two doors near the end of the page: a script word over a giant word. */
 export const split = [
-  { top: 'Our', bottom: 'Products', text: 'Platforms we design, build and operate ourselves.', to: '/products' },
-  { top: 'Our', bottom: 'Services', text: 'Engineering for the businesses we partner with.', to: '/services' },
+  { top: 'Our', bottom: 'Products', text: 'Platforms we design, build and operate ourselves.', to: '/products', image: 'mangadrifter' },
+  { top: 'Our', bottom: 'Services', text: 'Engineering for the businesses we partner with.', to: '/services', image: 'influencer-league' },
 ]
 
-/** The closing call to action, in the footer card of every page. */
+/** The closing call to action, in the footer slab of every page. */
 export const cta = {
-  title: ['Have an idea?', { serif: 'Let’s engineer it.' }],
+  title: ['Have an idea?', { script: 'Let’s engineer it.' }],
+  giant: 'Let’s talk',
+  script: 'Have an idea?',
   action: 'Start a project',
 }

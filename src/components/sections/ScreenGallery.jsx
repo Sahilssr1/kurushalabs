@@ -85,7 +85,7 @@ function Rows() {
 export default function ScreenGallery() {
   const reduced = usePrefersReducedMotion()
   return (
-    <section className="section section--ink gal contours" aria-labelledby="gallery-title">
+    <section className="section section--ink gal grain" aria-labelledby="gallery-title">
       <div className="container">
         <div className="section-head section-head--center">
           <div className="section-head__title">

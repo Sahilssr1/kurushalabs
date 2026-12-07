@@ -12,5 +12,5 @@
   var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   var meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.content = dark ? '#251c3e' : '#f4ece8'
+  if (meta) meta.content = dark ? '#000000' : '#fffae5'
 })()

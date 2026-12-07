@@ -1,85 +1,68 @@
-import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { LogoMark } from '../ui/Logo'
-import Mixed from '../ui/Mixed'
+import Checker from '../ui/Checker'
 import Picture from '../media/Picture'
 import { EASE } from '../../lib/motion'
-import { useFinePointer, usePrefersReducedMotion } from '../../hooks/useMedia'
-import { hero } from '../../content/site'
+import { company, hero } from '../../content/site'
 import { project, shots } from '../../content/media'
 import './Hero.css'
 
-const rise = (delay) => ({
-  initial: { opacity: 0, y: 30 },
+const rise = (delay, y = 40) => ({
+  initial: { opacity: 0, y },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 1.1, ease: EASE, delay },
 })
 
 /*
- * The K mark at full height in the middle with the headline across it. On a
- * fine pointer a violet lens follows the cursor and shows the same scene
- * inverted underneath (a duplicate layer clipped to a circle).
+ * The cover: an orange slab with one giant worn-print word, a script line
+ * written across it, small poster labels in the corners and along the edges,
+ * and the K mark standing in black at the bottom like a silhouette.
  */
 export default function Hero() {
-  const ref = useRef(null)
-  const fine = useFinePointer()
-  const reduced = usePrefersReducedMotion()
-  const lens = fine && !reduced
   const latest = project(hero.latest.project)
   const shot = shots[hero.latest.project]
 
-  const move = (e) => {
-    const r = ref.current.getBoundingClientRect()
-    ref.current.style.setProperty('--mx', `${e.clientX - r.left}px`)
-    ref.current.style.setProperty('--my', `${e.clientY - r.top}px`)
-  }
-
-  const scene = (
-    <>
-      <div className="hero__mark">
-        <LogoMark />
-      </div>
-      <div className="hero__copy container">
-        <p className="label hero__eyebrow">{hero.eyebrow}</p>
-        <p className="hero__title" aria-hidden="true">
-          <Mixed parts={hero.title} />
-        </p>
-      </div>
-    </>
-  )
-
   return (
-    <section
-      ref={ref}
-      className={`hero contours${lens ? ' hero--lens' : ''}`}
-      aria-labelledby="hero-title"
-      onPointerMove={lens ? move : undefined}
-    >
-      <motion.div className="hero__layer" {...rise(0.15)}>
-        {scene}
-      </motion.div>
-      {lens && (
-        <div className="hero__layer hero__layer--lens" aria-hidden="true">
-          {scene}
-        </div>
-      )}
+    <section className="hero section--orange grain" aria-labelledby="hero-title">
+      <div className="hero__corners container" aria-hidden="true">
+        <span>{hero.corners[0]}</span>
+        <span className="hero__year">Est. {company.founded}</span>
+        <span>{hero.corners[1]}</span>
+      </div>
 
-      <h1 id="hero-title" className="visually-hidden">
-        {hero.title.map((p) => (typeof p === 'string' ? p : p.serif)).join(' ')}
+      <h1 id="hero-title" className="hero__title">
+        <motion.span className="hero__giant grunge" {...rise(0.1, 60)}>
+          {hero.giant}
+        </motion.span>
+        <motion.span
+          className="script hero__script"
+          initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
+          animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
+          transition={{ duration: 1.6, ease: EASE, delay: 0.6 }}
+        >
+          {hero.script}
+        </motion.span>
       </h1>
 
+      <ul className="hero__edges" aria-hidden="true">
+        {hero.edges.map((e) => (
+          <li key={e}>{e}</li>
+        ))}
+      </ul>
+
+      <motion.div className="hero__mark" aria-hidden="true" {...rise(0.4, 120)}>
+        <LogoMark mono />
+      </motion.div>
+
       <div className="hero__foot container">
+        <motion.p className="hero__lead" {...rise(0.8, 20)}>
+          {hero.lead}
+        </motion.p>
         {latest && (
-          <motion.a
-            className="hero__latest"
-            href={latest.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            {...rise(0.8)}
-          >
+          <motion.a className="hero__latest section--ink section--keep" href={latest.url} target="_blank" rel="noopener noreferrer" {...rise(0.95, 20)}>
             <span className="hero__latest-label">{hero.latest.label}</span>
             {shot && (
-              <span className="hero__latest-img">
+              <span className="hero__latest-img mono">
                 <Picture image={shot} sizes="192px" alt="" />
               </span>
             )}
@@ -90,9 +73,7 @@ export default function Hero() {
             </span>
           </motion.a>
         )}
-        <motion.p className="hero__lead" {...rise(0.95)}>
-          {hero.lead}
-        </motion.p>
+        <Checker className="hero__checker" />
       </div>
     </section>
   )

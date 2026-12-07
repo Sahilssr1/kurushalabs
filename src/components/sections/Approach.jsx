@@ -64,7 +64,7 @@ export default function Approach() {
             <p className="label">Our approach</p>
             <h2 id="approach-title" className="h2 approach__title">
               <SplitText text="From First Idea to" />{' '}
-              <SplitText text="Scalable Product." className="serif" delay={0.15} />
+              <SplitText text="Scalable Product." className="script" delay={0.15} />
             </h2>
           </div>
           <div className="approach__progress" aria-hidden="true">

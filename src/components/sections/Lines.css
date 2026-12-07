@@ -1,7 +1,10 @@
 .lines__title {
-  font-size: var(--fs-display);
-  text-align: center;
+  font-size: var(--fs-mega);
   margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
+}
+.lines__circled {
+  position: relative;
+  display: inline-block;
 }
 .lines__grid {
   display: grid;
@@ -21,7 +24,7 @@
   }
 }
 .lines__grid > li {
-  background: var(--lavender);
+  background: var(--bg);
 }
 /* Notched corner (top-right) with a border that lights up on hover */
 .lines__card {
@@ -45,11 +48,11 @@
 }
 .lines__card:hover,
 .lines__card:focus-visible {
-  background: rgba(var(--violet-rgb), 0.08);
+  background: rgba(var(--brand-rgb), 0.12);
 }
 .lines__card:hover::after,
 .lines__card:focus-visible::after {
-  border-color: var(--violet);
+  border-color: var(--brand);
 }
 .lines__num {
   font-size: var(--fs-label);
@@ -64,11 +67,11 @@
   height: 100%;
 }
 .lines__name {
-  font-size: var(--fs-h3);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 0.95;
 }
 .lines__meta {
   font-size: var(--fs-label);

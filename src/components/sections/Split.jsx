@@ -1,23 +1,29 @@
 import { Link } from 'react-router-dom'
-import ArrowRight from '../ui/ArrowRight'
+import Picture from '../media/Picture'
 import { split } from '../../content/site'
+import { shots } from '../../content/media'
 import './Split.css'
 
-/* Two halves (or one): a serif word over a bold one, each with a line and a link. */
+/*
+ * Two doors (or one): a product screen in black and white behind a giant
+ * cream word with the script word written across it, a line of copy under.
+ */
 export default function Split({ items = split }) {
   return (
-    <section className="section duo contours" aria-label={items.map((s) => `${s.top} ${s.bottom}`).join(", ")}>
+    <section className="section section--ink duo" aria-label={items.map((s) => `${s.top} ${s.bottom}`).join(', ')}>
       <div className={`container duo__grid${items.length === 1 ? ' duo__grid--one' : ''}`}>
         {items.map((s) => (
           <Link key={s.to} to={s.to} className="duo__half">
-            <h2 className="display duo__title">
-              <span className="serif">{s.top}</span>
-              <span>{s.bottom}</span>
-            </h2>
-            <p className="duo__text">{s.text}</p>
-            <span className="duo__go" aria-hidden="true">
-              <ArrowRight />
+            <span className="duo__bg mono" aria-hidden="true">
+              {s.image && shots[s.image] && <Picture image={shots[s.image]} sizes="(min-width: 900px) 50vw, 100vw" alt="" />}
             </span>
+            <h2 className="display duo__title">
+              <span className="duo__giant">{s.bottom}</span>
+              <span className="script duo__script">{s.top}</span>
+            </h2>
+            <p className="duo__text">
+              {s.text} <span aria-hidden="true">→</span>
+            </p>
           </Link>
         ))}
       </div>

@@ -24,8 +24,8 @@
   place-items: center;
   padding: clamp(1.25rem, 1rem + 3vw, 3.5rem) clamp(1rem, 0.5rem + 2.5vw, 3rem);
   background-image:
-    radial-gradient(90% 80% at 85% 0%, rgba(var(--violet-rgb), 0.35), transparent 60%),
-    radial-gradient(70% 70% at 0% 100%, rgba(var(--violet-rgb), 0.12), transparent 60%);
+    radial-gradient(90% 80% at 85% 0%, rgba(var(--brand-rgb), 0.35), transparent 60%),
+    radial-gradient(70% 70% at 0% 100%, rgba(var(--brand-rgb), 0.12), transparent 60%);
   overflow: hidden;
 }
 .project__media::before {
@@ -57,7 +57,7 @@
   text-transform: uppercase;
 }
 .project__idx {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.6rem, 2rem + 2vw, 4rem);
   line-height: 0.8;
   letter-spacing: 0;
@@ -68,9 +68,10 @@
 }
 .project__title {
   font-size: clamp(2.2rem, 1.4rem + 3vw, 4.25rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.005em;
   line-height: 0.92;
 }
 .project__summary {
@@ -130,7 +131,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(var(--violet-rgb), 0.3);
+  box-shadow: 0 0 0 4px rgba(var(--brand-rgb), 0.3);
   animation: blink 2s ease-in-out infinite;
 }
 

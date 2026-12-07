@@ -1,21 +1,23 @@
 import Seo from '../components/ui/Seo'
 import Hero from '../components/hero/Hero'
-import Ticker from '../components/sections/Ticker'
+import Manifesto from '../components/sections/Manifesto'
+import Showcase from '../components/sections/Showcase'
 import Statement from '../components/sections/Statement'
-import Collage from '../components/sections/Collage'
-import Split from '../components/sections/Split'
+import Mission from '../components/sections/Mission'
 import Lines from '../components/sections/Lines'
+import Split from '../components/sections/Split'
 
 export default function Home() {
   return (
     <>
       <Seo />
       <Hero />
-      <Ticker />
+      <Manifesto />
+      <Showcase />
       <Statement />
-      <Collage />
-      <Split />
+      <Mission />
       <Lines />
+      <Split />
     </>
   )
 }

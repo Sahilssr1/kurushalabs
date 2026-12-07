@@ -1,0 +1,200 @@
+.feature {
+  position: relative;
+  display: grid;
+  min-height: min(100svh, 62rem);
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.75rem) var(--gutter);
+  overflow: hidden;
+  scroll-margin-top: 0;
+}
+/* Consecutive black slabs keep their own padding: they are separate posters */
+.section.feature + .section.feature {
+  padding-top: clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+
+.feature__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+.feature__img {
+  position: absolute;
+  inset: -8% 0;
+}
+.feature__img picture,
+.feature__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.feature__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 2;
+  pointer-events: none;
+}
+.feature__tag {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.8rem);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.feature__name {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: clamp(3.2rem, 1rem + 9.5vw, 11.5rem);
+  line-height: 0.86;
+  pointer-events: none;
+}
+.feature__first {
+  position: relative;
+  display: inline-block;
+}
+.feature__rest {
+  display: inline-block;
+}
+.feature__swoosh {
+  left: -3%;
+  bottom: 8%;
+  width: 70%;
+  height: auto;
+}
+.feature__copy {
+  z-index: 2;
+  display: grid;
+  gap: 0.9rem;
+  align-content: end;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  max-width: 40ch;
+}
+.feature__sector {
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.feature__link {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  color: var(--text);
+  border-bottom: 2px solid var(--brand);
+  transition: color 0.3s;
+}
+.feature__link:hover {
+  color: var(--brand);
+}
+.feature__stripe {
+  background: var(--brand);
+}
+
+/* ---- Layouts (desktop) ---- */
+@media (min-width: 900px) {
+  .feature {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    column-gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  }
+
+  /* top: screen across the top 62%, name bottom-left, copy right */
+  .feature--top .feature__media {
+    grid-column: 1 / -1;
+    grid-row: 1 / 3;
+    margin-bottom: -0.4em;
+  }
+  .feature--top .feature__top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 1.25rem;
+  }
+  .feature--top .feature__name {
+    grid-column: 1 / 9;
+    grid-row: 3;
+    align-self: end;
+    margin-top: -0.45em;
+  }
+  .feature--top .feature__copy {
+    grid-column: 9 / -1;
+    grid-row: 3;
+    padding-top: 1.5rem;
+  }
+
+  /* side: screen left 7 cols, orange stripe, copy panel right */
+  .feature--side .feature__media {
+    grid-column: 1 / 8;
+    grid-row: 1 / -1;
+    margin: calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) 0 calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) calc(-1 * var(--gutter));
+  }
+  .feature--side .feature__stripe {
+    grid-column: 8;
+    grid-row: 1 / -1;
+    width: clamp(0.75rem, 1vw, 1.25rem);
+    margin: calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) 0;
+  }
+  .feature--side .feature__top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-left: 1rem;
+  }
+  .feature--side .feature__copy {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    align-content: center;
+  }
+  .feature--side .feature__name {
+    grid-column: 4 / -1;
+    grid-row: 3;
+    justify-self: end;
+    text-align: right;
+  }
+
+  /* band: screen band top half, name two lines bottom-left circled, copy right */
+  .feature--band .feature__media {
+    grid-column: 1 / 10;
+    grid-row: 1 / 3;
+    margin: calc(-1 * clamp(1.25rem, 0.8rem + 2vw, 2.75rem)) 0 18% calc(-1 * var(--gutter));
+  }
+  .feature--band .feature__top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .feature--band .feature__name {
+    grid-column: 1 / 9;
+    grid-row: 2 / 4;
+    align-self: end;
+  }
+  .feature--band .feature__copy {
+    grid-column: 9 / -1;
+    grid-row: 2 / 4;
+    align-content: center;
+  }
+}
+
+/* ---- Phones and tablets: stacked ---- */
+@media (max-width: 899px) {
+  .feature {
+    gap: 1.25rem;
+    min-height: 0;
+  }
+  .feature__top {
+    order: -2;
+  }
+  .feature__media {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+  .feature__stripe {
+    height: 0.6rem;
+  }
+  .feature__name {
+    margin-top: -0.5em;
+  }
+}

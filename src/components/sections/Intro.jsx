@@ -60,7 +60,7 @@ export default function Intro({ label = 'Company' }) {
             <SplitText text="Technology That" />
             <br />
             <SplitText text="Moves Businesses" delay={0.1} />{' '}
-            <SplitText text="Forward." className="serif" delay={0.2} />
+            <SplitText text="Forward." className="script" delay={0.2} />
           </h2>
         </div>
 

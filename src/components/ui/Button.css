@@ -1,9 +1,9 @@
 .btn {
-  /* Primary: a filled ink pill in small caps; the hover fill wipes up in violet */
+  /* Primary: a filled ink pill in small caps; the hover fill wipes up in orange */
   --btn-bg: var(--text);
   --btn-fg: var(--bg);
-  --btn-hover-bg: var(--violet);
-  --btn-hover-fg: var(--on-violet);
+  --btn-hover-bg: var(--brand);
+  --btn-hover-fg: var(--on-brand);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -67,10 +67,10 @@
   border-color: var(--text);
 }
 
-/* Violet: the accent pill (header call to action) */
-.btn--violet {
-  --btn-bg: var(--violet);
-  --btn-fg: var(--on-violet);
+/* Brand: the orange pill (header call to action) */
+.btn--brand {
+  --btn-bg: var(--brand);
+  --btn-fg: var(--on-brand);
   --btn-hover-bg: var(--text);
   --btn-hover-fg: var(--bg);
 }

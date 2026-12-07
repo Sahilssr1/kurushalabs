@@ -37,8 +37,8 @@
   transition: background 0.3s, color 0.3s, transform 0.4s var(--ease-out);
 }
 .av__toggle:hover {
-  background: var(--violet);
-  color: var(--on-violet);
+  background: var(--brand);
+  color: var(--on-brand);
   transform: scale(1.06);
 }
 .av__toggle:focus-visible {

@@ -1,43 +1,47 @@
 /* ==========================================================================
    Kurusa Labs — design system
-   Ivory canvas, violet accent, near-black type.
+   Bold grunge: orange-red, black and cream, condensed display type with a
+   script accent.
    ========================================================================== */
 
 :root {
-  /* Colour: two brand colours, Ivory and Violet, plus near-black text.
-     Every other value is a tint of one of them. */
-  --bg: #f4ece8; /* Ivory */
-  --bg-rgb: 244, 236, 232;
-  --bg-2: #eee3ea; /* Ivory with 8% Violet: cards, alternate sections */
-  --bg-3: #e9dbeb; /* Ivory with 15% Violet */
-  --violet: #ac7cfc; /* Violet: fills, panels, buttons */
-  --violet-rgb: 172, 124, 252;
-  --on-violet: #0c0820; /* text on violet, in both themes (6.6:1) */
-  /* Lavender: Violet mixed into Ivory, the ground of the feature bands in both themes */
-  --lavender: #dccbf8;
-  --lavender-rgb: 220, 203, 248;
-  --text: #0c0820;
-  --text-rgb: 12, 8, 32;
-  --text-dim: #4a4458;
-  --text-mute: #625c72;
-  --line: rgba(var(--text-rgb), 0.1);
-  --line-strong: rgba(var(--text-rgb), 0.18);
-  /* Violet deepened for text, icons and thin lines on ivory (6:1) */
-  --accent: #6c2bd9;
-  --accent-soft: rgba(172, 124, 252, 0.3);
-  --accent-rgb: 108, 43, 217;
-  --cool: #ac7cfc;
-  --error: #c0262d;
-  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a4458' stroke-width='1.4'/%3E%3C/svg%3E");
+  /* Colour: three brand colours — Orange (#f63b05), Black and Cream. Every
+     other value is a tint of one of them. */
+  --bg: #fffae5; /* Cream */
+  --bg-rgb: 255, 250, 229;
+  --bg-2: #fbeed6; /* Cream with 6% Orange: cards, alternate sections */
+  --bg-3: #f7e2c8; /* Cream with 12% Orange */
+  --brand: #f63b05; /* Orange: slabs, fills, buttons, scribbles */
+  --brand-rgb: 246, 59, 5;
+  --on-brand: #000000; /* body text on orange, in both themes (5.5:1) */
+  --cream: #fffae5; /* cream itself in both themes: display type on orange and black */
+  --cream-rgb: 255, 250, 229;
+  --ink: #000000; /* black itself in both themes: the black slabs */
+  --text: #000000;
+  --text-rgb: 0, 0, 0;
+  --text-dim: #4a463c;
+  --text-mute: #5c574b;
+  --line: rgba(var(--text-rgb), 0.12);
+  --line-strong: rgba(var(--text-rgb), 0.24);
+  /* Orange deepened for small text, icons and thin lines on cream (5.9:1) */
+  --accent: #b82c00;
+  --accent-soft: rgba(246, 59, 5, 0.25);
+  --accent-rgb: 184, 44, 0;
+  --cool: #f63b05;
+  --error: #b3001b;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a463c' stroke-width='1.4'/%3E%3C/svg%3E");
 
   /* Type */
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  /* Condensed heavy display face and a signature script for accent words */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-script: 'Mrs Saint Delafield', 'Brush Script MT', cursive;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --fs-mega: clamp(3.1rem, 1.2rem + 7.6vw, 9.5rem);
-  --fs-display: clamp(2.6rem, 1.4rem + 4.8vw, 6.25rem);
-  --fs-h2: clamp(2.1rem, 1.3rem + 3.2vw, 4.4rem);
+  --fs-giant: clamp(5rem, 1rem + 17vw, 17rem);
+  --fs-mega: clamp(3.4rem, 1.2rem + 9vw, 11rem);
+  --fs-display: clamp(2.8rem, 1.4rem + 5.6vw, 7rem);
+  --fs-h2: clamp(2.3rem, 1.3rem + 3.8vw, 5rem);
   --fs-h3: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
   --fs-lead: clamp(1.06rem, 0.98rem + 0.4vw, 1.3rem);
   --fs-body: 1rem;
@@ -59,26 +63,26 @@
   color-scheme: light;
 }
 
-/* Dark theme: the same two colours with the roles swapped — near-black
-   canvas, ivory type, violet unchanged. data-theme is set before first paint
-   by public/theme-init.js (system setting, or the visitor's toggle choice). */
+/* Dark theme: black canvas, cream type, orange unchanged. data-theme is set
+   before first paint by public/theme-init.js (system setting, or the
+   visitor's toggle choice). */
 :root[data-theme='dark'] {
-  --bg: #251c3e; /* deep lavender-purple */
-  --bg-rgb: 37, 28, 62;
-  --bg-2: #30254f; /* lifted 8% toward Violet */
-  --bg-3: #3c2f60; /* lifted 15% toward Violet */
-  --text: #f4ece8;
-  --text-rgb: 244, 236, 232;
-  --text-dim: #b3aabd;
-  --text-mute: #aaa2bb;
-  --line: rgba(var(--text-rgb), 0.1);
-  --line-strong: rgba(var(--text-rgb), 0.18);
-  /* Violet itself reads on the deep lavender (5.4:1) */
-  --accent: #ac7cfc;
-  --accent-rgb: 172, 124, 252;
-  --cool: #c4a3ff;
+  --bg: #000000;
+  --bg-rgb: 0, 0, 0;
+  --bg-2: #141414; /* lifted black: cards, alternate sections */
+  --bg-3: #202020;
+  --text: #fffae5;
+  --text-rgb: 255, 250, 229;
+  --text-dim: #c9c4b0;
+  --text-mute: #a8a392;
+  --line: rgba(var(--text-rgb), 0.14);
+  --line-strong: rgba(var(--text-rgb), 0.26);
+  /* Orange itself reads on black (5.5:1) */
+  --accent: #f63b05;
+  --accent-rgb: 246, 59, 5;
+  --cool: #ff6a3d;
   --error: #ff8a8a;
-  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23b3aabd' stroke-width='1.4'/%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23c9c4b0' stroke-width='1.4'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -171,8 +175,8 @@ ol {
 }
 
 ::selection {
-  background: var(--violet);
-  color: var(--on-violet);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 :focus-visible {
@@ -221,8 +225,8 @@ ol {
   z-index: 200;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--violet);
-  color: var(--on-violet);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform 0.3s var(--ease-out);
@@ -242,65 +246,106 @@ ol {
   color: var(--text);
 }
 
-.serif {
-  font-family: var(--font-serif);
-  font-style: italic;
+/* Script accent: a signature face set large, tilted and in orange. In a
+   display heading it sits on its own line and overlaps the caps around it. */
+.script {
+  font-family: var(--font-script);
+  font-style: normal;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .h2 {
   font-size: var(--fs-h2);
-  line-height: 1;
 }
 
-/* Display headings: heavy caps, set tight, with `.serif` accent words in
-   Instrument Serif (upright, accent colour) — bold sans + serif pairing. */
+/* Display headings: condensed heavy caps (Anton), set tight, with `.script`
+   accent words in the signature face. */
 :root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
-}
-:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) .serif {
-  font-family: var(--font-serif);
-  font-style: normal;
+  font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
+}
+/* Zero specificity so component rules can place and size their script line. */
+:where(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) :where(.script) {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: 1.05em;
+  line-height: 0.6;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent);
+  transform: rotate(-6deg);
+  padding: 0 0.12em 0.1em;
 }
 
-/* Faint topographic contours behind a section. The colour comes from the
-   text token, so it works in both themes. */
-.contours {
+/* Worn-print texture for giant words: a speckled mask eats into the ink. */
+.grunge {
+  -webkit-mask: url('/grunge.png') 0 0 / 340px repeat;
+  mask: url('/grunge.png') 0 0 / 340px repeat;
+}
+
+/* Fine print grain over a section (decorative, colour from the text token). */
+.grain {
   position: relative;
   isolation: isolate;
 }
-.contours::before {
+.grain::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(var(--text-rgb), 0.09);
-  -webkit-mask: url('/contours.svg') center / cover no-repeat;
-  mask: url('/contours.svg') center / cover no-repeat;
+  background: url('/grain.png') 0 0 / 256px repeat;
+  opacity: 0.5;
   pointer-events: none;
 }
 
-/* Feature bands (`.section--ink`): a lavender ground with the light-theme
-   text tokens, in both themes, so they stand out from either canvas. */
+/* Black slab (`.section--ink`): black ground, cream type, orange accents,
+   in both themes. */
 .section--ink {
-  --text: var(--on-violet);
-  --text-rgb: 12, 8, 32;
-  --text-dim: rgba(12, 8, 32, 0.78);
-  --text-mute: rgba(12, 8, 32, 0.66);
-  --line: rgba(12, 8, 32, 0.14);
-  --line-strong: rgba(12, 8, 32, 0.28);
-  --accent: #6c2bd9; /* the deepened violet, as in the light theme */
-  --accent-rgb: 108, 43, 217;
-  background: var(--lavender);
+  --text: var(--cream);
+  --text-rgb: var(--cream-rgb);
+  --text-dim: #c9c4b0;
+  --text-mute: #a8a392;
+  --line: rgba(var(--cream-rgb), 0.16);
+  --line-strong: rgba(var(--cream-rgb), 0.3);
+  --accent: var(--brand);
+  --accent-rgb: var(--brand-rgb);
+  --bg: var(--ink);
+  --bg-rgb: 0, 0, 0;
+  --bg-2: #141414;
+  --bg-3: #202020;
+  background: var(--ink);
   color: var(--text);
+}
+/* Orange slab: orange ground, black body text, cream display type and
+   black script, in both themes. */
+.section--orange {
+  --text: var(--on-brand);
+  --text-rgb: 0, 0, 0;
+  --text-dim: rgba(0, 0, 0, 0.82);
+  --text-mute: rgba(0, 0, 0, 0.72);
+  --line: rgba(0, 0, 0, 0.2);
+  --line-strong: rgba(0, 0, 0, 0.38);
+  --accent: var(--ink);
+  --accent-rgb: 0, 0, 0;
+  --bg: var(--brand);
+  --bg-rgb: var(--brand-rgb);
+  background: var(--brand);
+  color: var(--text);
+}
+.section--orange .btn {
+  --btn-hover-bg: var(--cream);
+  --btn-hover-fg: var(--ink);
+}
+.section--orange :is(.h2, .display, .footer__title, .page-header__title, .hero__title) {
+  color: var(--cream);
+}
+:root[data-theme='dark'] .section--ink:not(.section--keep) {
+  background: #0d0d0d;
 }
 
 /* Large text link with a long arrow: "View all work (3) →" */
@@ -452,4 +497,23 @@ ol {
   .marquee {
     animation: none;
   }
+}
+
+/* Corner mark */
+.checker {
+  display: block;
+  width: 4.5rem;
+  height: auto;
+  color: var(--brand);
+}
+
+/* Product screens in black and white, as photos are in the print style;
+   colour comes back on hover. */
+.mono img {
+  filter: grayscale(1) contrast(1.15) brightness(0.95);
+  transition: filter 0.8s var(--ease-out);
+}
+:is(a, .mono-host):hover .mono img,
+.mono:hover img {
+  filter: none;
 }

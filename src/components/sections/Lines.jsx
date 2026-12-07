@@ -1,15 +1,20 @@
 import { Link } from 'react-router-dom'
 import ProductVisual from '../visuals/ProductVisual'
+import Scribble from '../ui/Scribble'
 import { products } from '../../content/products'
 import './Lines.css'
 
-/* Ink grid of notched cards, one per product line, live product noted where there is one. */
+/* Black slab: the heading with its first word circled, then a grid of cards, one per product line. */
 export default function Lines() {
   return (
-    <section className="section section--ink lines" aria-labelledby="lines-title">
+    <section className="section section--ink lines grain" aria-labelledby="lines-title">
       <div className="container">
         <h2 id="lines-title" className="display lines__title">
-          <span className="serif">Product</span> lines
+          <span className="lines__circled">
+            Product
+            <Scribble variant="circle" />
+          </span>{' '}
+          lines
         </h2>
         <ul className="lines__grid">
           {products.map((p, i) => (

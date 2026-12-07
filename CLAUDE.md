@@ -28,37 +28,41 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
 - All company-specific copy and data lives in `src/content/` (`site.js`, `products.js`, `services.js`,
   `company.js`, `media.js`). Components render from these; don't hard-code copy in components.
 - The brand name is **Kurusa Labs**; the domains are kurusalabs.in / kurusalabs.com (no "h"). The logo is
-  the vector in `ui/Logo.jsx` (also `public/logo.svg`): its navy is `currentColor`, its slash is violet.
-- The theme uses two colours only: Ivory `#f4ece8` (`--bg`, tints `--bg-2`/`--bg-3`) and Violet `#ac7cfc`
-  (`--violet`, fills with dark text on top), plus near-black text `#0c0820`. `--accent` (`#6c2bd9`) is the
-  violet deepened for text, icons and thin lines on ivory. Don't introduce other hues.
+  the vector in `ui/Logo.jsx` (also `public/logo.svg`): its body is `currentColor`, its slash is `--brand`.
+- The theme is a bold grunge poster style with three colours only: Orange `#f63b05` (`--brand`, fills with
+  black text `--on-brand` on top), Black (`--ink`) and Cream `#fffae5` (`--cream`). Light theme: cream canvas
+  (`--bg`, tints `--bg-2`/`--bg-3`), black text, `--accent` `#b82c00` (orange deepened for small text on
+  cream). Dark theme (`:root[data-theme='dark']` in `global.css`): black canvas, cream text, `--accent` is the
+  orange itself. Cream on orange is for large display type only. Don't introduce other hues; use tokens,
+  never fixed colours, so both themes work.
 - Themes: `<html data-theme="light|dark">` is set before first paint by `public/theme-init.js` (the system
   setting, or the visitor's choice from `ui/ThemeToggle.jsx`, stored as `kl-theme`); `lib/theme.js` owns
-  changes (`useTheme`, `setTheme`). The `:root[data-theme='dark']` block in `global.css`
-  swaps the roles (deep lavender-purple canvas `#251c3e`, ivory text, `--accent` becomes the violet
-  itself); the dark canvas colour is repeated in `lib/theme.js` and `public/theme-init.js` for the
-  `theme-color` meta. Text on violet fills uses `--on-violet` (dark in both themes). Use tokens, never
-  fixed colours, so both themes work.
-- Design language (modelled on a motorsport-driver portfolio): big headings are Geist at weight 700,
-  uppercase and tightly tracked, with `.serif` accent words in Instrument Serif (upright, `--accent`),
-  set by one `:root :is(...)` rule in `global.css` (add `.display` to use it elsewhere). Headline copy with
-  serif words is an array of strings and `{ serif }` objects rendered by `ui/Mixed.jsx`. `.contours` adds
-  the faint topographic background (`public/contours.svg` as a mask); `.section--ink` is the feature band:
-  a `--lavender` ground (Violet mixed into Ivory) with the light-theme text tokens, in both themes. `.marquee` / `.marquee__group` (global) is the
-  infinite band. Buttons are small-caps pills (`primary`, `ghost`, `violet`).
-- Home is: hero (contours, faded K mark, bold + serif headline from `hero`, a violet cursor lens on fine
-  pointers that duplicates the scene inside a clip-path circle, "Latest launch" card), Ticker (giant
-  marquee of `ticker` behind a product clip), Statement (ink, word-by-word scroll reveal), Collage
-  (scattered product captures with `collageNotes` quotes), Split (`split`: serif word over bold word),
-  Lines (lavender grid of notched product-line cards). The footer is the closing call to action on every page:
-  a lavender card with a notch tab on a ground fading to violet (copy in `cta` in `content/site.js`).
-- Inner pages use the same language: `PageHeader` is a centred hero (contours, faded K, bold title + serif
-  `accent`; pass `tall` for landing-style pages, not where a form follows). /products: live products in
-  notched ink frames, the screen gallery on ink, product-line details, then `Split` with only the services
-  half. /services: big service rows (serif index, bold title, violet hover wash), a `Statement` with
-  `servicesPage.statement`, Approach, then `Split` with the products half. Page copy is `productsPage` /
-  `servicesPage` in `content/`. `.section-head--center` and `.notched` are global helpers. Don't name a
-  class `.split` — that belongs to `SplitText` (the Split section uses `.duo`).
+  changes (`useTheme`, `setTheme`). The canvas colours are repeated in `lib/theme.js` and
+  `public/theme-init.js` for the `theme-color` meta.
+- Design language (modelled on a grunge digital-marketing slide deck): display headings are Anton, uppercase,
+  set by one `:root :is(...)` rule in `global.css` (add `.display` to use it elsewhere), with `.script` accent
+  words in Mrs Saint Delafield written across them (a `:where(...) .script` rule, so component rules can
+  place and size it). Headline copy with script words is an array of strings and `{ script }` objects
+  rendered by `ui/Mixed.jsx`. Helpers: `.grunge` (worn-print mask, `public/grunge.png`) for giant words,
+  `.grain` (paper grain overlay, `public/grain.png`), `.section--ink` (black slab with cream tokens in both
+  themes; `.section--keep` keeps it pure black in dark) and `.section--orange` (orange slab with black
+  tokens, display headings cream). `ui/Scribble.jsx` draws the hand-drawn orange `circle`/`swoosh`;
+  `ui/Checker.jsx` is the stepped-squares corner mark. `.mono` shows images in black and white (colour on
+  hover): product screens stand in for the template's photos — don't use stock photos. Buttons are
+  small-caps pills (`primary`, `ghost`, `brand`).
+- Home is: Hero (orange cover: corner/edge labels, giant grunge word + script from `hero`, black K
+  silhouette, "Latest launch" card), Manifesto (black slab: giant words with inline product shots, three
+  principles), Showcase (one slide per product in three layouts), Statement (word-by-word scroll reveal),
+  Mission (orange word panel / black copy / photo), Lines (circled heading, product-line cards), Split
+  (`split`: two photo halves with giant word + script). The footer is the closing "thank you" slide on every
+  page: an orange slab with a giant grunge `cta.giant`, `cta.script` across it and K silhouettes.
+- Every page opens on an orange slab (Hero or `PageHeader`), so the header uses black-on-orange tokens
+  while `is-top`. `PageHeader` takes `tall` for landing-style pages, not where a form follows. /products:
+  live products in notched frames, the screen gallery, product-line details, then `Split` with only the
+  services half. /services: big service rows, a `Statement` with `servicesPage.statement`, Approach, then
+  `Split` with the products half. Page copy is `productsPage` / `servicesPage` in `content/`.
+  `.section-head--center` and `.notched` are global helpers. Don't name a class `.split` — that belongs to
+  `SplitText` (the Split section uses `.duo`).
 - Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
   products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
   `null` until real ones exist (null entries are hidden).
@@ -114,7 +118,7 @@ crawler defaults and JSON-LD) instead of rendering new ones.
 
 Plain CSS, one file per component, imported by the component. Design tokens (colours, type scale,
 spacing, easing) are CSS custom properties in `styles/global.css`. `.section--paper` switches to the
-violet-tinted ivory (`--bg-2`); use `rgba(var(--violet-rgb), a)` / `rgba(var(--text-rgb), a)` rather
+orange-tinted cream (`--bg-2`); use `rgba(var(--brand-rgb), a)` / `rgba(var(--text-rgb), a)` rather
 than hard-coded colour values. When two `.section`s on the same
 background are adjacent, a rule in `global.css` drops the second one's top padding, so don't add
 per-pair spacing overrides.

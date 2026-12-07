@@ -39,7 +39,7 @@ export default function ProductsPage() {
 
       <ScreenGallery />
 
-      <section className="section contours" aria-labelledby="lines-title">
+      <section className="section grain" aria-labelledby="lines-title">
         <div className="container">
           <div className="section-head section-head--center">
             <div className="section-head__title">
@@ -80,7 +80,7 @@ export default function ProductsPage() {
                   </ul>
                 </Reveal>
                 <Reveal delay={0.2}>
-                  <Button to={`/contact?topic=${encodeURIComponent(p.name)}`} variant="violet" className="btn--small">
+                  <Button to={`/contact?topic=${encodeURIComponent(p.name)}`} variant="brand" className="btn--small">
                     Discuss this product line
                   </Button>
                 </Reveal>

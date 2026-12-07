@@ -5,16 +5,17 @@ import { EASE } from '../../lib/motion'
 import './PageHeader.css'
 
 /**
- * Hero for inner pages, in the home hero's style: contours, the faded K mark,
- * a centred bold title with its second part in serif, the lead and any extra
- * content (a jump nav) underneath. `tall` fills most of the first screen on
+ * Hero for inner pages, in the cover's style: an orange slab with grain, the
+ * K mark standing in black at the bottom edge, a giant worn title with its
+ * second part in script written across it, the lead and any extra content
+ * (a jump nav) underneath. `tall` fills most of the first screen on
  * wider viewports (landing-style pages); leave it off where a form follows.
  */
 export default function PageHeader({ label, title, accent, lead, tall = false, children }) {
   return (
-    <header className={`page-header contours${tall ? ' page-header--tall' : ''}`}>
+    <header className={`page-header section--orange grain${tall ? ' page-header--tall' : ''}`}>
       <div className="page-header__mark" aria-hidden="true">
-        <LogoMark />
+        <LogoMark mono />
       </div>
       <div className="container page-header__inner">
         <motion.p
@@ -26,8 +27,10 @@ export default function PageHeader({ label, title, accent, lead, tall = false, c
           {label}
         </motion.p>
         <h1 className="page-header__title">
-          <SplitText text={title} animateOnMount delay={0.35} />
-          {accent && <SplitText text={accent} className="serif" animateOnMount delay={0.5} />}
+          <span className="grunge">
+            <SplitText text={title} animateOnMount delay={0.35} />
+          </span>
+          {accent && <SplitText text={accent} className="script" animateOnMount delay={0.5} />}
         </h1>
         {lead && (
           <motion.p

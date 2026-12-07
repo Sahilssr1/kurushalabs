@@ -18,7 +18,7 @@
   stroke: rgba(var(--text-rgb), 0.06);
 }
 .pv-panel--glass {
-  fill: rgba(var(--violet-rgb), 0.16);
+  fill: rgba(var(--brand-rgb), 0.16);
   stroke: rgba(var(--text-rgb), 0.18);
 }
 .pv-fill-2 {

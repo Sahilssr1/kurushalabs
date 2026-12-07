@@ -77,7 +77,7 @@
   box-shadow: 0 0 0 6px var(--accent-soft);
 }
 .step__num {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 4rem;
   line-height: 0.9;
   color: transparent;

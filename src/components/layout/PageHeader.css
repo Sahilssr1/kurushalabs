@@ -1,4 +1,6 @@
 .page-header {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
   padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 4vw, 6rem));
@@ -10,21 +12,20 @@
     min-height: min(92svh, 60rem);
   }
 }
+/* The K mark as a black silhouette, cropped by the bottom-right corner */
 .page-header__mark {
   position: absolute;
-  inset: var(--header-h) 0 0;
+  right: -4vw;
+  bottom: -10vw;
   z-index: -1;
-  display: grid;
-  place-items: center;
+  width: clamp(12rem, 30vw, 30rem);
+  color: var(--ink);
+  opacity: 0.9;
   pointer-events: none;
 }
 .page-header__mark svg {
-  width: min(64vw, 56vh, 560px);
+  width: 100%;
   height: auto;
-  color: rgba(var(--text-rgb), 0.06);
-}
-.page-header__mark svg path[fill^='var'] {
-  fill: rgba(var(--violet-rgb), 0.3);
 }
 .page-header__inner {
   display: grid;
@@ -41,23 +42,38 @@
   content: '';
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--violet);
+  background: var(--ink);
 }
 .page-header__title {
   margin-top: 1.5rem;
   font-size: var(--fs-mega);
   max-width: 14ch;
 }
-.page-header__title .serif {
+.page-header__title .grunge {
   display: block;
-  font-size: 1.05em;
-  line-height: 0.88;
+}
+/* The script line sits over the bottom of the worn word, in black */
+.page-header__title .script {
+  display: block;
+  margin-top: -0.32em;
+  font-size: 0.82em;
+  line-height: 1;
+  color: var(--ink);
+  text-transform: none;
 }
 .page-header__lead {
   margin-top: 2rem;
   max-width: 46ch;
   margin-inline: auto;
+  color: var(--text);
+}
+
+@media (max-width: 699px) {
+  .page-header__mark {
+    opacity: 0.2;
+    bottom: -6vw;
+    width: 60vw;
+  }
 }
 
 /* Shared layout chrome */
@@ -68,6 +84,6 @@
   position: fixed;
   inset: 0;
   z-index: 150;
-  background: var(--bg-3);
+  background: var(--brand);
   pointer-events: none;
 }

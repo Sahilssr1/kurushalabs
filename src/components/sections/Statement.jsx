@@ -5,10 +5,10 @@ import './Statement.css'
 
 function Word({ part, range, progress }) {
   const opacity = useTransform(progress, range, [0.18, 1])
-  const serif = typeof part !== 'string'
+  const script = typeof part !== 'string'
   return (
-    <motion.span className={serif ? 'serif' : undefined} style={{ opacity }}>
-      {serif ? part.serif : part}
+    <motion.span className={script ? "script" : undefined} style={{ opacity }}>
+      {script ? part.script : part}
     </motion.span>
   )
 }
@@ -19,10 +19,10 @@ export default function Statement({ parts = statement, label = 'About Kurusa Lab
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] })
   // Split the string parts into single words so the reveal moves word by word.
   const words = parts.flatMap((p) => (typeof p === 'string' ? p.split(' ') : [p]))
-  const text = parts.map((p) => (typeof p === 'string' ? p : p.serif)).join(' ')
+  const text = parts.map((p) => (typeof p === 'string' ? p : p.script)).join(' ')
 
   return (
-    <section className="section section--ink statement contours" aria-label={label}>
+    <section className="section section--ink statement grain" aria-label={label}>
       <div className="container">
         <p ref={ref} className="display statement__text">
           <span className="visually-hidden">{text}</span>

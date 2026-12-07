@@ -34,7 +34,7 @@ export default function TechStack() {
           <div className="section-head__title">
             <p className="label">Technology stack</p>
             <h2 id="tech-title" className="h2">
-              <SplitText text="Proven tools," /> <SplitText text="chosen deliberately." className="serif" delay={0.1} />
+              <SplitText text="Proven tools," /> <SplitText text="chosen deliberately." className="script" delay={0.1} />
             </h2>
           </div>
           <Reveal as="p" className="lead" delay={0.2}>
