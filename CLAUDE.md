@@ -64,10 +64,12 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
   lead or actions); `ui/Tilt.jsx` gives cards a slight pointer tilt (mouse only).
 - Home (`pages/Home.jsx`): Hero (violet, no eyebrow: the plain promise headline with a script word, lead,
   two CTAs, a 3D stack of real product screens + phone with tag badges, then a black band scrolling the
-  service names). The whole hero fits the first screen at every size, from 360×640 phones and phones
-  held sideways up to 2560px desktops: type is sized by `svh` as well as `vw`, and the screen stack is a
-  size container (`cqw`/`cqh`) that fills the leftover space and hides when under 140px tall. Keep it
-  that way when changing hero copy. Services (bento cards, each with a real product screen from `services[].example`), Audiences
+  service names). The whole hero fits the first screen at every size, from 320px phones and phones
+  held sideways up to 2560px desktops — test phones at their *browser* height (toolbars take 100–200px,
+  e.g. iPhone 13 Safari is 390×664), not the full screen. Type is sized by `svh` as well as `vw`; on
+  phones the headline runs three lines and both buttons share a row. The screen stack is a size
+  container (`cqw`/`cqh`) that fills the leftover space; `--rig` (its width) also scales the badges and
+  browser chrome, and it hides when under 96px tall. Keep it that way when changing hero copy. Services (bento cards, each with a real product screen from `services[].example`), Audiences
   (black: founders vs established businesses), Work (the live products as stacked case-study cards),
   Facts (violet), Process (six steps; `id="process"`), WhyUs (principles), Testimonials (hidden while
   empty), TechStack (black), Faq (accordion). The footer is on every page: a violet "Let's talk" CTA slab

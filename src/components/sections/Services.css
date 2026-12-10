@@ -54,6 +54,7 @@
 .svc-card__num {
   grid-column: 2;
   grid-row: 1;
+  align-self: center;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   color: var(--text-mute);

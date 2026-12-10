@@ -57,15 +57,17 @@
   perspective: 1600px;
   pointer-events: none;
 }
-/* As large as the space allows, keeping its shape */
+/* As large as the space allows, keeping its shape. `--rig` is its width; the
+   badges and browser chrome inside scale with it (resolved against the stage). */
 .hero__rig {
+  --rig: min(100cqw, 112cqh, 640px);
   position: relative;
-  width: min(100cqw, 112cqh, 640px);
+  width: var(--rig);
   aspect-ratio: 1 / 0.86;
   transform-style: preserve-3d;
 }
 /* Too little room left for the screens to read: leave the space empty */
-@container (max-height: 140px) {
+@container (max-height: 96px) {
   .hero__rig {
     display: none;
   }
@@ -99,7 +101,26 @@
   transform: translateZ(110px);
 }
 .hero__card .shot {
+  border-radius: clamp(6px, calc(var(--rig) * 0.022), 14px);
   box-shadow: var(--shadow-2);
+}
+/* Browser chrome in proportion to the card, however small the stage gets */
+.hero__card .shot__bar {
+  gap: clamp(0.3rem, calc(var(--rig) * 0.019), 0.75rem);
+  height: clamp(14px, calc(var(--rig) * 0.053), 34px);
+  padding-inline: clamp(0.4rem, calc(var(--rig) * 0.021), 0.85rem);
+}
+.hero__card .shot__dots {
+  gap: clamp(2px, calc(var(--rig) * 0.008), 5px);
+}
+.hero__card .shot__dots i {
+  width: clamp(4px, calc(var(--rig) * 0.0125), 8px);
+  height: clamp(4px, calc(var(--rig) * 0.0125), 8px);
+}
+.hero__card .shot__url {
+  padding: 0.15em 1em;
+  font-size: clamp(0.42rem, calc(var(--rig) * 0.0165), 0.66rem);
+  transform: translateX(-1.8em);
 }
 .hero__card--back .shot {
   filter: saturate(0.85) brightness(0.92);
@@ -122,7 +143,7 @@
 }
 @keyframes hero-float {
   50% {
-    translate: 0 -10px;
+    translate: 0 calc(var(--rig) * -0.016);
   }
 }
 
@@ -133,20 +154,20 @@
 .hero__badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.9rem 0.5rem 0.6rem;
+  gap: 0.55em;
+  padding: 0.6em 1.1em 0.6em 0.75em;
   border-radius: 999px;
   background: var(--cream);
   color: var(--ink);
-  font-size: 0.82rem;
+  font-size: clamp(0.62rem, calc(var(--rig) * 0.032), 0.82rem);
   font-weight: 600;
   box-shadow: var(--shadow-2);
   white-space: nowrap;
 }
 .hero__badge::before {
   content: '';
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 0.67em;
+  height: 0.67em;
   border-radius: 50%;
   background: var(--brand);
 }
@@ -202,29 +223,59 @@
     height: 100%;
   }
 }
-/* Phones: tighter buttons so both sit on one row */
+/*
+ * Phones. Browser toolbars take 100–200px of the screen, so every line counts:
+ * the headline runs three lines, the spacing tightens and both buttons share
+ * one row, which leaves the screen stack room to show on all common phones.
+ */
 @media (max-width: 599px) {
+  .hero__grid {
+    gap: clamp(0.75rem, 2svh, 1.5rem);
+    padding-top: calc(var(--header-h) + clamp(0rem, 1svh, 1rem));
+    padding-bottom: clamp(0.5rem, 1.5svh, 1.25rem);
+  }
+  .hero__copy {
+    gap: clamp(0.7rem, 1.9svh, 1.25rem);
+  }
   .hero .hero__title {
-    font-size: clamp(2rem, min(1rem + 8.6vw, 6svh), 3.6rem);
+    max-width: none;
+    font-size: clamp(1.75rem, min(0.6rem + 8.4vw, 6svh), 3.4rem);
+  }
+  .hero .hero__lead {
+    font-size: clamp(0.85rem, min(0.78rem + 0.55vw, 2.3svh), 1.05rem);
+    line-height: 1.5;
   }
   .hero__actions {
+    width: 100%;
     gap: 0.5rem;
   }
   .hero__actions .btn {
     flex: 1 1 auto;
-    min-height: 46px;
-    padding: 0.5rem 0.75rem 0.5rem 1rem;
-    font-size: 0.9rem;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.35rem 0.4rem 0.35rem 0.95rem;
+    font-size: clamp(0.8rem, 0.62rem + 0.9vw, 0.9rem);
+  }
+  .hero__actions .btn__icon {
+    width: 1.5rem;
+    height: 1.5rem;
   }
   .hero__band {
-    padding-block: 0.7rem;
+    padding-block: 0.6rem;
   }
-  .hero__badge {
-    font-size: 0.72rem;
-    padding: 0.4rem 0.7rem 0.4rem 0.5rem;
+  .hero__band li {
+    font-size: 1.05rem;
+  }
+  /* The cards and badges reach past the rig's edges (more so once tilted in
+     3D): leave a margin all round so they stay on screen and clear of the buttons */
+  .hero__rig {
+    --rig: min(92cqw, 104cqh, 640px);
+  }
+  .hero__badge-pos--1 {
+    top: 10%;
   }
   .hero__badge-pos--2 {
-    left: -2%;
+    left: 9%;
   }
 }
 /* Short landscape screens (phones held sideways): wider, shorter headline */
@@ -259,5 +310,24 @@
   .hero__badge-pos--1 {
     top: 18%;
     right: 2%;
+  }
+}
+/* Very short narrow screens (old 4-inch phones, upright or sideways): no room
+   for the screens, so centre the copy rather than leave a gap above the band */
+@media (max-width: 599px) and (max-height: 500px) {
+  .hero__grid {
+    grid-template-rows: 1fr;
+  }
+  .hero__stage {
+    display: none;
+  }
+  .hero .hero__title {
+    max-width: none;
+  }
+  .hero__actions {
+    width: auto;
+  }
+  .hero__actions .btn {
+    flex: 0 0 auto;
   }
 }
