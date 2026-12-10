@@ -1,23 +1,29 @@
 import Seo from '../components/ui/Seo'
 import Hero from '../components/hero/Hero'
-import Manifesto from '../components/sections/Manifesto'
-import Showcase from '../components/sections/Showcase'
-import Statement from '../components/sections/Statement'
-import Mission from '../components/sections/Mission'
-import Lines from '../components/sections/Lines'
-import Split from '../components/sections/Split'
+import Services from '../components/sections/Services'
+import Audiences from '../components/sections/Audiences'
+import Work from '../components/sections/Work'
+import Facts from '../components/sections/Facts'
+import Process from '../components/sections/Process'
+import WhyUs from '../components/sections/WhyUs'
+import Testimonials from '../components/sections/Testimonials'
+import TechStack from '../components/sections/TechStack'
+import Faq from '../components/sections/Faq'
 
 export default function Home() {
   return (
     <>
       <Seo />
       <Hero />
-      <Manifesto />
-      <Showcase />
-      <Statement />
-      <Mission />
-      <Lines />
-      <Split />
+      <Services />
+      <Audiences />
+      <Work />
+      <Facts />
+      <Process />
+      <WhyUs />
+      <Testimonials />
+      <TechStack />
+      <Faq />
     </>
   )
 }

@@ -1,5 +1,5 @@
 .btn {
-  /* Primary: a filled ink pill in small caps; the hover fill wipes up in violet */
+  /* Primary: a filled ink pill; the hover fill wipes up in violet */
   --btn-bg: var(--text);
   --btn-fg: var(--bg);
   --btn-hover-bg: var(--brand);
@@ -8,17 +8,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 1.15rem;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0.6rem 1.15rem 0.6rem 1.4rem;
   border: 1px solid var(--btn-bg);
   border-radius: 999px;
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   isolation: isolate;
   overflow: hidden;
   white-space: nowrap;
@@ -48,11 +47,25 @@
 
 .btn__icon {
   display: inline-grid;
-  transition: transform 0.5s var(--ease-out);
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--btn-fg);
+  color: var(--btn-bg);
+  transition:
+    transform 0.5s var(--ease-out),
+    background-color 0.3s,
+    color 0.3s;
+}
+.btn:hover .btn__icon,
+.btn:focus-visible .btn__icon {
+  background: var(--btn-hover-fg);
+  color: var(--btn-hover-bg);
 }
 .btn__icon svg {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 0.7rem;
+  height: 0.7rem;
 }
 .btn:hover .btn__icon {
   transform: rotate(45deg);
@@ -64,7 +77,11 @@
   --btn-fg: var(--text);
   --btn-hover-bg: var(--text);
   --btn-hover-fg: var(--bg);
-  border-color: var(--text);
+  border-color: var(--line-strong);
+}
+.btn--ghost .btn__icon {
+  background: var(--text);
+  color: var(--bg);
 }
 
 /* Brand: the violet pill (header call to action) */
@@ -76,9 +93,13 @@
 }
 
 .btn--small {
-  min-height: 36px;
-  padding: 0.35rem 0.9rem;
-  font-size: 0.75rem;
+  min-height: 42px;
+  padding: 0.4rem 0.5rem 0.4rem 1rem;
+  font-size: 0.875rem;
+}
+.btn--small .btn__icon {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 /* Text link with sliding underline */

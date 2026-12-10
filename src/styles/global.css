@@ -1,18 +1,22 @@
 /* ==========================================================================
    Kurusa Labs — design system
-   Bold grunge: violet, black and cream, condensed display type with a
-   script accent.
+   A premium digital studio: violet, black and cream; bold condensed display
+   type with a signature script accent; calm cards, generous whitespace and
+   soft violet light.
    ========================================================================== */
 
 :root {
   /* Colour: three brand colours — Violet (#8c52ff), Black and Cream. Every
      other value is a tint of one of them. */
-  --bg: #fffae5; /* Cream */
+  --bg: #fffae5; /* Cream: the reading canvas */
   --bg-rgb: 255, 250, 229;
-  --bg-2: #f8f0e7; /* Cream with 6% Violet: cards, alternate sections */
+  --bg-2: #f8f0e7; /* Cream with 6% Violet: alternate sections */
   --bg-3: #f1e6e8; /* Cream with 12% Violet */
+  --surface: #fffdf6; /* Cream lifted toward white: cards */
+  --surface-2: #f8f2ec;
   --brand: #8c52ff; /* Violet: slabs, fills, buttons, scribbles */
   --brand-rgb: 140, 82, 255;
+  --brand-deep: #5b21d6; /* violet deepened: gradient shadows */
   --brand-lift: #9d6bff; /* violet lifted for small text on black and lifted black (5.2:1 on #141414) */
   --brand-lift-rgb: 157, 107, 255;
   --on-brand: #000000; /* body text on violet, in both themes (4.8:1) */
@@ -21,10 +25,10 @@
   --ink: #000000; /* black itself in both themes: the black slabs */
   --text: #000000;
   --text-rgb: 0, 0, 0;
-  --text-dim: #4a463c;
+  --text-dim: #3f3b33;
   --text-mute: #5c574b;
-  --line: rgba(var(--text-rgb), 0.12);
-  --line-strong: rgba(var(--text-rgb), 0.24);
+  --line: rgba(var(--text-rgb), 0.1);
+  --line-strong: rgba(var(--text-rgb), 0.2);
   /* Violet deepened for small text, icons and thin lines on cream (6.3:1) */
   --accent: #6a2ee8;
   --accent-soft: rgba(140, 82, 255, 0.25);
@@ -32,6 +36,10 @@
   --cool: #8c52ff;
   --error: #b3001b;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%234a463c' stroke-width='1.4'/%3E%3C/svg%3E");
+
+  /* Depth: soft, violet-tinted shadows */
+  --shadow-1: 0 1px 2px rgba(30, 12, 70, 0.05), 0 10px 30px -14px rgba(30, 12, 70, 0.16);
+  --shadow-2: 0 2px 6px rgba(30, 12, 70, 0.06), 0 40px 80px -30px rgba(70, 25, 170, 0.38);
 
   /* Type */
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -41,27 +49,27 @@
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --fs-giant: clamp(5rem, 1rem + 17vw, 17rem);
-  --fs-mega: clamp(3.4rem, 1.2rem + 9vw, 11rem);
-  --fs-display: clamp(2.8rem, 1.4rem + 5.6vw, 7rem);
-  --fs-h2: clamp(2.3rem, 1.3rem + 3.8vw, 5rem);
-  --fs-h3: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
-  --fs-lead: clamp(1.06rem, 0.98rem + 0.4vw, 1.3rem);
+  --fs-hero: clamp(3rem, 1.1rem + 6.4vw, 7.6rem);
+  --fs-display: clamp(2.7rem, 1.3rem + 5vw, 6.2rem);
+  --fs-h2: clamp(2.3rem, 1.25rem + 3.6vw, 4.6rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --fs-lead: clamp(1.06rem, 0.98rem + 0.4vw, 1.28rem);
   --fs-body: 1rem;
   --fs-small: 0.875rem;
-  --fs-label: 0.72rem;
+  --fs-label: 0.75rem;
 
   /* Space & shape */
   --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
-  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
-  --max: 1440px;
-  --radius-s: 10px;
-  --radius: 18px;
+  --section-y: clamp(4.5rem, 2.5rem + 7vw, 9rem);
+  --max: 1360px;
+  --radius-s: 12px;
+  --radius: 20px;
   --radius-l: 28px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --header-h: 72px;
+  --header-h: 76px;
   color-scheme: light;
 }
 
@@ -71,19 +79,23 @@
 :root[data-theme='dark'] {
   --bg: #000000;
   --bg-rgb: 0, 0, 0;
-  --bg-2: #141414; /* lifted black: cards, alternate sections */
-  --bg-3: #202020;
+  --bg-2: #0e0d12; /* lifted black: alternate sections */
+  --bg-3: #1b1a20;
+  --surface: #121116;
+  --surface-2: #1a1920;
   --text: #fffae5;
   --text-rgb: 255, 250, 229;
-  --text-dim: #c9c4b0;
+  --text-dim: #cfcab6;
   --text-mute: #a8a392;
-  --line: rgba(var(--text-rgb), 0.14);
-  --line-strong: rgba(var(--text-rgb), 0.26);
+  --line: rgba(var(--text-rgb), 0.12);
+  --line-strong: rgba(var(--text-rgb), 0.24);
   /* Violet, lifted so small text reads on black and the lifted blacks */
   --accent: var(--brand-lift);
   --accent-rgb: var(--brand-lift-rgb);
   --cool: #a77bff;
   --error: #ff8a8a;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 30px -14px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.5), 0 40px 80px -30px rgba(90, 40, 220, 0.45);
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8l4-3.5' fill='none' stroke='%23c9c4b0' stroke-width='1.4'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
@@ -131,7 +143,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
@@ -187,7 +199,83 @@ ol {
   border-radius: 4px;
 }
 
-/* ---------- Utilities ---------- */
+/* ---------- Type ---------- */
+
+/* Display headings: condensed heavy caps (Anton), set tight, with `.script`
+   accent words in the signature face. */
+:root :is(.h1, .h2, .page-header__title, .footer__giant, .display) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+.h1 {
+  font-size: var(--fs-hero);
+}
+.h2 {
+  font-size: var(--fs-h2);
+}
+
+/* Script accent: one signature word in a heading, tilted and in violet.
+   Zero specificity so component rules can place and size it. */
+.script {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:where(.h1, .h2, .page-header__title, .footer__giant, .display) :where(.script) {
+  display: inline-block;
+  font-size: 1.08em;
+  line-height: 0.6;
+  color: var(--accent);
+  transform: rotate(-6deg);
+  padding: 0 0.12em 0.1em;
+}
+
+/* Card and sub-section titles: the readable sans, not the display face */
+.h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: 52ch;
+}
+
+/* Small caps label in a pill, with a violet dot */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.eyebrow::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
+}
+
+/* ---------- Layout ---------- */
 
 .container {
   width: 100%;
@@ -201,7 +289,7 @@ ol {
   padding-block: var(--section-y);
 }
 /* Consecutive sections on the same background share one gap, not two */
-.section:not(.section--paper, .section--ink) + .section:not(.section--paper, .section--ink),
+.section:not(.section--paper, .section--ink, .section--brand) + .section:not(.section--paper, .section--ink, .section--brand),
 .section--paper + .section--paper,
 .section--ink + .section--ink {
   padding-top: 0;
@@ -210,6 +298,184 @@ ol {
 .section--paper {
   background: var(--bg-2);
 }
+
+.section-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+}
+.section-head__title {
+  display: grid;
+  gap: 1.25rem;
+}
+.section-head__aside {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+    gap: 3rem;
+  }
+  .section-head__aside {
+    justify-self: end;
+    max-width: 52ch;
+  }
+}
+/* Centred head: eyebrow, display heading and lead stacked in the middle */
+.section-head--center {
+  grid-template-columns: none !important;
+  justify-items: center;
+  text-align: center;
+}
+.section-head--center .section-head__title {
+  justify-items: center;
+}
+.section-head--center .section-head__aside {
+  justify-self: center !important;
+  justify-items: center;
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Black slab (`.section--ink`): black ground, cream type, violet accents and
+   a soft violet light, in both themes. */
+.section--ink {
+  --text: var(--cream);
+  --text-rgb: var(--cream-rgb);
+  --text-dim: #cfcab6;
+  --text-mute: #a8a392;
+  --line: rgba(var(--cream-rgb), 0.14);
+  --line-strong: rgba(var(--cream-rgb), 0.28);
+  --accent: var(--brand-lift);
+  --accent-rgb: var(--brand-lift-rgb);
+  --bg: var(--ink);
+  --bg-rgb: 0, 0, 0;
+  --bg-2: #141414;
+  --bg-3: #202020;
+  --surface: #111014;
+  --surface-2: #1a1920;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 30px -14px rgba(0, 0, 0, 0.7);
+  background: var(--ink);
+  color: var(--text);
+}
+.section--glow {
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgba(var(--brand-rgb), 0.28), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, rgba(var(--brand-rgb), 0.18), transparent 70%),
+    var(--bg);
+}
+
+/* Violet slab: violet ground with soft light, black body text, cream display
+   type and black script, in both themes. */
+.section--brand {
+  --text: var(--on-brand);
+  --text-rgb: 0, 0, 0;
+  --text-dim: rgba(0, 0, 0, 0.82);
+  --text-mute: rgba(0, 0, 0, 0.72);
+  --line: rgba(0, 0, 0, 0.16);
+  --line-strong: rgba(0, 0, 0, 0.32);
+  --accent: var(--ink);
+  --accent-rgb: 0, 0, 0;
+  --bg: var(--brand);
+  --bg-rgb: var(--brand-rgb);
+  --surface: rgba(255, 250, 229, 0.16);
+  --logo-slash: var(--cream);
+  background:
+    radial-gradient(70% 60% at 88% 8%, rgba(255, 250, 229, 0.2), transparent 65%),
+    radial-gradient(60% 70% at 0% 100%, rgba(59, 16, 160, 0.45), transparent 70%),
+    var(--brand);
+  color: var(--text);
+}
+.section--brand .btn {
+  --btn-hover-bg: var(--cream);
+  --btn-hover-fg: var(--ink);
+}
+.section--brand :is(.h1, .h2, .display, .page-header__title, .footer__giant) {
+  color: var(--cream);
+}
+:root[data-theme='dark'] .section--ink:not(.section--keep) {
+  background-color: #08080a;
+}
+
+/* Card: a lifted surface with a hairline edge and a soft shadow */
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+/* Fine print grain over a slab (decorative). */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/grain.png') 0 0 / 256px repeat;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* Worn-print texture, kept for the footer's giant word only. */
+.grunge {
+  -webkit-mask: url('/grunge.png') 0 0 / 340px repeat;
+  mask: url('/grunge.png') 0 0 / 340px repeat;
+}
+
+/* Notched corner (top-right): the studio's signature frame for media */
+.notched {
+  --notch: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem);
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35em 0.8em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* Tick list for benefits */
+.ticks {
+  display: grid;
+  gap: 0.7rem;
+}
+.ticks li {
+  position: relative;
+  padding-left: 1.85rem;
+  line-height: 1.45;
+}
+.ticks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.3 2.3 2.2 4.7-5' fill='none' stroke='%23fffae5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat,
+    var(--accent);
+}
+.section--brand .ticks li::before {
+  background-color: var(--ink);
+}
+
+/* ---------- Utilities ---------- */
 
 /* SplitText's screen-reader copy: kept out of text selection so copying a
    headline doesn't duplicate it */
@@ -242,244 +508,9 @@ ol {
   transform: none;
 }
 
-/* Section labels: small plain caps */
-.label {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-
-/* Script accent: a signature face set large, tilted and in violet. In a
-   display heading it sits on its own line and overlaps the caps around it. */
-.script {
-  font-family: var(--font-script);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.h2 {
-  font-size: var(--fs-h2);
-}
-
-/* Display headings: condensed heavy caps (Anton), set tight, with `.script`
-   accent words in the signature face. */
-:root :is(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
-  line-height: 0.9;
-}
-/* Zero specificity so component rules can place and size their script line. */
-:where(.h2, .hero__title, .page-header__title, .cta__title, .why__title, .intro__title, .footer__title, .display) :where(.script) {
-  display: inline-block;
-  font-family: var(--font-script);
-  font-size: 1.05em;
-  line-height: 0.6;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--accent);
-  transform: rotate(-6deg);
-  padding: 0 0.12em 0.1em;
-}
-
-/* Worn-print texture for giant words: a speckled mask eats into the ink. */
-.grunge {
-  -webkit-mask: url('/grunge.png') 0 0 / 340px repeat;
-  mask: url('/grunge.png') 0 0 / 340px repeat;
-}
-
-/* Fine print grain over a section (decorative, colour from the text token). */
-.grain {
-  position: relative;
-  isolation: isolate;
-}
-.grain::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('/grain.png') 0 0 / 256px repeat;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* Black slab (`.section--ink`): black ground, cream type, violet accents,
-   in both themes. */
-.section--ink {
-  --text: var(--cream);
-  --text-rgb: var(--cream-rgb);
-  --text-dim: #c9c4b0;
-  --text-mute: #a8a392;
-  --line: rgba(var(--cream-rgb), 0.16);
-  --line-strong: rgba(var(--cream-rgb), 0.3);
-  --accent: var(--brand-lift);
-  --accent-rgb: var(--brand-lift-rgb);
-  --bg: var(--ink);
-  --bg-rgb: 0, 0, 0;
-  --bg-2: #141414;
-  --bg-3: #202020;
-  background: var(--ink);
-  color: var(--text);
-}
-/* Violet slab: violet ground, black body text, cream display type, black
-   script, in both themes. */
-.section--brand {
-  --text: var(--on-brand);
-  --text-rgb: 0, 0, 0;
-  --text-dim: rgba(0, 0, 0, 0.82);
-  --text-mute: rgba(0, 0, 0, 0.72);
-  --line: rgba(0, 0, 0, 0.2);
-  --line-strong: rgba(0, 0, 0, 0.38);
-  --accent: var(--ink);
-  --accent-rgb: 0, 0, 0;
-  --bg: var(--brand);
-  --bg-rgb: var(--brand-rgb);
-  --logo-slash: var(--cream);
-  background: var(--brand);
-  color: var(--text);
-}
-.section--brand .btn {
-  --btn-hover-bg: var(--cream);
-  --btn-hover-fg: var(--ink);
-}
-.section--brand :is(.h2, .display, .footer__title, .page-header__title, .hero__title) {
-  color: var(--cream);
-}
-:root[data-theme='dark'] .section--ink:not(.section--keep) {
-  background: #0d0d0d;
-}
-
-/* Large text link with a long arrow: "View all work (3) →" */
-.big-link {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 0.35em;
-  font-size: clamp(1.9rem, 1rem + 2.4vw, 3.4rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-}
-.big-link sup {
-  font-size: 0.24em;
-  letter-spacing: 0;
-  line-height: 1;
-}
-.big-link svg {
-  align-self: center;
-  width: 0.8em;
-  height: 0.8em;
-  margin-left: 0.15em;
-  transition: transform 0.5s var(--ease-out);
-}
-.big-link:hover svg,
-.big-link:focus-visible svg {
-  transform: translateX(0.2em);
-}
-
-.lead {
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--text-dim);
-  max-width: 46ch;
-}
-
-.section-head {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-}
-@media (min-width: 900px) {
-  .section-head {
-    grid-template-columns: 1.3fr 1fr;
-    align-items: end;
-    gap: 3rem;
-  }
-  .section-head .lead {
-    justify-self: end;
-  }
-}
-.section-head__title {
-  display: grid;
-  gap: 1.25rem;
-}
-/* Centred head: label, display heading and lead stacked in the middle */
-.section-head--center {
-  grid-template-columns: none !important;
-  justify-items: center;
-  text-align: center;
-}
-.section-head--center .section-head__title {
-  justify-items: center;
-}
-.section-head--center .h2 {
-  font-size: var(--fs-display);
-}
-.section-head--center .lead {
-  justify-self: center !important;
-  max-width: 46ch;
-}
-
-/* Notched corner (top-right), the shape of the product-line cards */
-.notched {
-  --notch: clamp(1.25rem, 0.8rem + 1.5vw, 2.25rem);
-  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35em 0.8em;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0.3;
-  }
-}
-
-/* Fine film grain over the whole canvas. Desktop only: a fixed full-screen
-   layer is composited every frame, which phones pay for in battery. */
-@media (hover: hover) and (pointer: fine) {
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 120;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
-@media print {
-  body::after {
-    display: none;
-  }
+/* Anchor targets clear the fixed header (Lenis honours this too) */
+[id] {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
 /* Infinite marquee: render the content twice inside .marquee as two .marquee__group */
@@ -492,6 +523,12 @@ ol {
   animation-direction: reverse;
   animation-duration: 56s;
 }
+/* Soft pulse for "live" dots and cursors */
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -501,19 +538,17 @@ ol {
   display: flex;
   flex: none;
 }
+
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     animation: none;
   }
-}
-
-/* Product screens in black and white, as photos are in the print style;
-   colour comes back on hover. */
-.mono :is(img, video) {
-  filter: grayscale(1) contrast(1.15) brightness(0.95);
-  transition: filter 0.8s var(--ease-out);
-}
-:is(a, .mono-host):hover .mono :is(img, video),
-.mono:hover :is(img, video) {
-  filter: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

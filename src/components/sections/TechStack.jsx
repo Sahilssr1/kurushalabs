@@ -1,52 +1,38 @@
-import { SplitText, Reveal } from '../ui/Reveal'
-import { technologies } from '../../content/company'
+import SectionHead from '../ui/SectionHead'
+import { Reveal } from '../ui/Reveal'
+import { technologies, techIntro } from '../../content/company'
 import './TechStack.css'
 
-function Row({ items, reverse }) {
-  // Content is duplicated for a seamless loop; the copy is hidden from AT.
-  return (
-    <div className={`marquee ${reverse ? 'marquee--reverse' : ''}`}>
-      {[0, 1].map((copy) => (
-        <ul key={copy} className="marquee__group" aria-hidden={copy === 1 || undefined}>
-          {items.map((t) => (
-            <li key={t.name} className="marquee__item">
-              <span className="marquee__name">{t.name}</span>
-              <span className="marquee__star" aria-hidden="true">☆</span>
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  )
-}
-
+/*
+ * Technology: a slow marquee of the tools (decorative) above the same names,
+ * readable, in groups. Black slab.
+ */
 export default function TechStack() {
-  const half = Math.ceil(technologies.length / 2)
   const groups = technologies.reduce((acc, t) => {
     ;(acc[t.group] ||= []).push(t.name)
     return acc
   }, {})
 
   return (
-    <section id="technology" className="section tech" aria-labelledby="tech-title">
+    <section id="technology" className="section section--ink section--glow tech" aria-labelledby="tech-title">
       <div className="container">
-        <div className="section-head">
-          <div className="section-head__title">
-            <p className="label">Technology stack</p>
-            <h2 id="tech-title" className="h2">
-              <SplitText text="Proven tools," /> <SplitText text="chosen deliberately." className="script" delay={0.1} />
-            </h2>
-          </div>
-          <Reveal as="p" className="lead" delay={0.2}>
-            We pick technology for longevity, hiring and fit — then use it deeply.
-          </Reveal>
-        </div>
+        <SectionHead id="tech-title" label={techIntro.label} title={techIntro.title} lead={techIntro.lead} />
       </div>
 
       {/* Decorative: the same names are listed, readable, in the groups below */}
-      <div className="tech__marquees" aria-hidden="true">
-        <Row items={technologies.slice(0, half)} />
-        <Row items={technologies.slice(half)} reverse />
+      <div className="tech__band" aria-hidden="true">
+        <div className="marquee">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="marquee__group">
+              {technologies.map((t) => (
+                <li key={t.name}>
+                  {t.name}
+                  <span>✦</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
 
       <div className="container">
@@ -56,7 +42,9 @@ export default function TechStack() {
               <dt>{group}</dt>
               <dd>
                 {names.map((n) => (
-                  <span key={n}>{n}</span>
+                  <span key={n} className="tag">
+                    {n}
+                  </span>
                 ))}
               </dd>
             </Reveal>

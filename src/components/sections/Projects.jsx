@@ -2,34 +2,36 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import ProductShot from '../visuals/ProductShot'
 import PhoneFrame from '../media/PhoneFrame'
+import SectionHead from '../ui/SectionHead'
+import Button from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
-import Mixed from '../ui/Mixed'
 import { EASE } from '../../lib/motion'
 import { projects } from '../../content/company'
 import { phones } from '../../content/media'
-import { productsPage } from '../../content/products'
+import { workPage } from '../../content/products'
 import './Projects.css'
 
+/** One case study: the product's screen (and phone) beside what, why and how. */
 function Project({ project, index }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['4%', '-4%'])
-  const phoneY = useTransform(scrollYProgress, [0, 1], ['22%', '-14%'])
+  const y = useTransform(scrollYProgress, [0, 1], ['3%', '-3%'])
+  const phoneY = useTransform(scrollYProgress, [0, 1], ['18%', '-12%'])
   const phone = phones[project.slug]
 
   return (
     <article
       id={project.slug}
       ref={ref}
-      className={`project ${index % 2 ? 'project--flip' : ''}`}
+      className={`project${index % 2 ? ' project--flip' : ''}`}
       aria-labelledby={`project-${project.slug}`}
     >
       <motion.div
-        className={`project__media notched section--ink ${phone ? 'project__media--phone' : ''}`}
-        initial={{ opacity: 0, scale: 0.94 }}
-        whileInView={{ opacity: 1, scale: 1 }}
+        className={`project__media section--ink section--keep${phone ? ' project__media--phone' : ''}`}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-        transition={{ duration: 1.4, ease: EASE }}
+        transition={{ duration: 1.1, ease: EASE }}
       >
         <motion.div className="project__frame" style={{ y }}>
           <ProductShot slug={project.slug} title={project.title} domain={project.domain} />
@@ -44,9 +46,9 @@ function Project({ project, index }) {
       <div className="project__info">
         <Reveal className="project__top">
           <span className="project__idx">{String(index + 1).padStart(2, '0')}</span>
-          <span className="project__sector">{project.sector}</span>
+          <span>{project.sector}</span>
         </Reveal>
-        <Reveal as="h3" id={`project-${project.slug}`} className="project__title" delay={0.05}>
+        <Reveal as="h3" id={`project-${project.slug}`} className="display project__title" delay={0.05}>
           {project.title}
         </Reveal>
         <Reveal as="p" className="project__summary" delay={0.1}>
@@ -54,57 +56,56 @@ function Project({ project, index }) {
         </Reveal>
         <Reveal as="dl" className="project__details" delay={0.15}>
           <div>
-            <dt>Problem</dt>
+            <dt>The challenge</dt>
             <dd>{project.problem}</dd>
           </div>
           <div>
-            <dt>Solution</dt>
+            <dt>What we built</dt>
             <dd>{project.solution}</dd>
           </div>
           <div>
-            <dt>Stack</dt>
+            <dt>Key features</dt>
+            <dd>
+              <ul className="ticks">
+                {project.capabilities.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Technology</dt>
             <dd className="project__stack">
               {project.stack.map((s) => (
-                <span key={s} className="tag">{s}</span>
+                <span key={s} className="tag">
+                  {s}
+                </span>
               ))}
             </dd>
           </div>
         </Reveal>
         <Reveal className="project__foot" delay={0.2}>
+          <Button href={project.url} target="_blank" rel="noopener noreferrer" variant="primary" className="btn--small">
+            Visit {project.domain}
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </Button>
           <span className="project__status">
             <span className="project__live" aria-hidden="true" />
             {project.status}
           </span>
-          <a className="link-arrow" href={project.url} target="_blank" rel="noopener noreferrer">
-            Visit {project.domain}
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-              <path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
-            <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
         </Reveal>
       </div>
     </article>
   )
 }
 
-export default function Projects({ label = 'Featured work', id = 'work' }) {
+/* The /work case studies: each live product with its screen, story and stack. */
+export default function Projects({ id = 'case-studies' }) {
   if (!projects.length) return null
   return (
     <section id={id} className="section projects" aria-labelledby={`${id}-title`}>
       <div className="container">
-        <div className="section-head section-head--center">
-          <div className="section-head__title">
-            <p className="label">{label}</p>
-            <Reveal as="h2" id={`${id}-title`} className="h2">
-              <Mixed parts={productsPage.liveTitle} />
-            </Reveal>
-          </div>
-          <Reveal as="p" className="lead" delay={0.2}>
-            {productsPage.liveLead}
-          </Reveal>
-        </div>
-
+        <SectionHead id={`${id}-title`} label={workPage.caseLabel} title={workPage.caseTitle} lead={workPage.caseLead} />
         <div className="projects__list">
           {projects.map((p, i) => (
             <Project key={p.slug} project={p} index={i} />

@@ -25,56 +25,61 @@ Deploys go to Vercel (`vercel.json`: Vite preset, SPA rewrite to `index.html`, i
 
 ## Content rules
 
-- All company-specific copy and data lives in `src/content/` (`site.js`, `products.js`, `services.js`,
-  `company.js`, `media.js`). Components render from these; don't hard-code copy in components.
+- All company-specific copy and data lives in `src/content/` (`site.js`, `services.js`, `products.js`,
+  `company.js`, `media.js`, `gallery.js`). Components render from these; don't hard-code copy in components
+  (small UI labels such as "Learn more" are the exception).
 - The brand name is **Kurusa Labs**; the domains are kurusalabs.in / kurusalabs.com (no "h"). The logo is
   the vector in `ui/Logo.jsx` (also `public/logo.svg`): its body is `currentColor`, its slash is `--brand`.
-- The theme is a bold grunge poster style with three colours only: Violet `#8c52ff` (`--brand`, fills with
-  black text `--on-brand` on top), Black (`--ink`) and Cream `#fffae5` (`--cream`). No orange anywhere. Light
-  theme: cream canvas (`--bg`, violet-tinted `--bg-2`/`--bg-3`), black text, `--accent` `#6a2ee8` (violet
-  deepened for small text on cream). Dark theme (`:root[data-theme='dark']` in `global.css`): black canvas,
-  cream text, `--accent` is `--brand-lift` `#9d6bff` (violet lifted for small text on black, also used on `.section--ink`). Cream on violet is for large display type only. Don't introduce
-  other hues; use tokens, never fixed colours, so both themes work. The favicons, `icon-*.png` and
-  `og-image.png` in `public/` are violet with the black K and a cream slash.
+- Audience: young founders who want a modern, creative site *and* 35–50-year-old owners and directors who
+  want clarity and trust. Copy is plain language and benefit-first (what it does for the business), never
+  jargon-first. Navigation leads with Services.
+- Honesty: never add testimonials, client logos, statistics, metrics or awards that aren't real. The three
+  live products (Influencer League, MangaDrifter, AiResumeCV) are the only named products and the only
+  "work" shown. `testimonials.items` in `site.js` is empty, so the section is hidden until real quotes exist.
+  The `facts` band only shows numbers derived from content or true facts (founding year, reply time).
+  Social URLs are `null` until real ones exist (null entries are hidden). No stock photos and no drawn
+  stand-in illustrations: imagery is real product screens and recordings, in colour.
+- Colours: three only — Violet `#8c52ff` (`--brand`, black text `--on-brand` on top), Black (`--ink`) and Cream
+  `#fffae5` (`--cream`). No orange or other hues. Light theme: cream canvas (`--bg`, violet-tinted
+  `--bg-2`/`--bg-3`, `--surface` for cards), black text, `--accent` `#6a2ee8` for small violet text on cream.
+  Dark theme (`:root[data-theme='dark']` in `global.css`): black canvas, cream text, `--accent` is
+  `--brand-lift` `#9d6bff` (also used on `.section--ink`). Cream on violet is for large display type only.
+  Use tokens, never fixed colours, so both themes work. The favicons, `icon-*.png` and `og-image.png` in
+  `public/` are violet with the black K and a cream slash.
 - Themes: `<html data-theme="light|dark">` is set before first paint by `public/theme-init.js` (the system
   setting, or the visitor's choice from `ui/ThemeToggle.jsx`, stored as `kl-theme`); `lib/theme.js` owns
   changes (`useTheme`, `setTheme`). The canvas colours are repeated in `lib/theme.js` and
   `public/theme-init.js` for the `theme-color` meta.
-- Design language (modelled on a grunge digital-marketing slide deck): display headings are Anton, uppercase,
-  set by one `:root :is(...)` rule in `global.css` (add `.display` to use it elsewhere), with `.script` accent
-  words in Mrs Saint Delafield written across them (a `:where(...) .script` rule, so component rules can
-  place and size it). Headline copy with script words is an array of strings and `{ script }` objects
-  rendered by `ui/Mixed.jsx`. Helpers: `.grunge` (worn-print mask, `public/grunge.png`) for giant words,
-  `.grain` (paper grain overlay, `public/grain.png`), `.section--ink` (black slab with cream tokens in both
-  themes; `.section--keep` keeps it pure black in dark) and `.section--brand` (violet slab with black
-  tokens, display headings cream). `ui/Scribble.jsx` draws the hand-drawn violet `circle`/`swoosh`;
-  There is no stepped-squares checker mark anywhere (removed on request). `.mono` shows images and videos in black and white (colour on
-  hover): product screens stand in for the template's photos — don't use stock photos. Buttons are
-  small-caps pills (`primary`, `ghost`, `brand`).
-- Home is: Hero (violet cover: corner/edge labels, giant grunge word + script from `hero`, black K
-  silhouette, "Latest launch" card), Manifesto (black slab: giant words with inline product shots, three
-  principles), Showcase (one slide per product in three layouts — label row, picture row, name row — with nothing
-  laid over the picture; products with a clip in `clips` play it whole at 16:9 and in colour through
-  `AutoVideo`, the rest show their screenshot with a slight parallax), Statement (word-by-word scroll reveal),
-  Mission (violet word panel / black copy / photo), Lines (circled heading, rolling 01/06 counter, a
-  capabilities band that slides with the scroll, giant rows; on desktop a sticky notched frame shows the row
-  crossing the middle of the screen — the live product's recording/screen or its `ProductVisual`, played via
-  `.pv-play`; phones get the picture inline), Split
-  (`split`: two photo halves with giant word + script). The footer is the closing "thank you" slide on every
-  page: a violet slab with a giant grunge `cta.giant`, `cta.script` across it and K silhouettes.
-- Every page opens on a violet slab (Hero or `PageHeader`), so the header uses black-on-violet tokens
-  while `is-top` (and `is-open`); on violet the logo's slash turns cream (`--logo-slash`). Below 1000px the
-  menu button is a three-line burger; the menu is a violet slide (giant links, the live products from
-  `projects`, the enquiry button, contact and the K). The hero's K sits in the bottom grid row, not floating,
-  so the headline and card never run into it. `PageHeader` takes `tall` for landing-style pages, not where a form follows. /products:
-  live products in notched frames, the screen gallery, product-line details, then `Split` with only the
-  services half. /services: big service rows, a `Statement` with `servicesPage.statement`, Approach, then
-  `Split` with the products half. Page copy is `productsPage` / `servicesPage` in `content/`.
-  `.section-head--center` and `.notched` are global helpers. Don't name a class `.split` — that belongs to
-  `SplitText` (the Split section uses `.duo`).
-- Never add testimonials, client logos, statistics, metrics or awards that aren't real. The three live
-  products (Influencer League, MangaDrifter, AiResumeCV) are the only named products; social URLs are
-  `null` until real ones exist (null entries are hidden).
+- Design system (`styles/global.css`): a premium studio look — Anton display headings (uppercase, set by one
+  `:root :is(.h1, .h2, .page-header__title, .footer__giant, .display)` rule) with a sparing `.script` accent
+  (Mrs Saint Delafield) on one word or phrase; body text and `.h3` in Geist. Headline copy with script words
+  is an array of strings and `{ script }` objects rendered by `ui/Mixed.jsx`; keep punctuation inside a
+  string part (a lone "—" part breaks onto its own line). Section rhythm alternates slabs: `.section--brand`
+  (violet, black text, cream display headings), `.section--ink` (black with cream tokens in both themes;
+  `.section--keep` keeps it pure black in dark; `.section--glow` adds violet light), `.section--paper`
+  (`--bg-2`) and plain cream. Helpers: `.card`, `.eyebrow` (pill label with a violet dot), `.lead`, `.ticks`
+  (check list), `.tag`, `.grain` (paper grain on violet slabs), `.marquee`. `.grunge` (worn-print mask) is
+  only for the footer's giant word. Buttons (`ui/Button.jsx`) are sentence-case pills with a round arrow icon
+  (`primary`, `ghost`, `brand`; `.btn--small`). Every section opens with `ui/SectionHead.jsx` (eyebrow, h2,
+  lead or actions); `ui/Tilt.jsx` gives cards a slight pointer tilt (mouse only).
+- Home (`pages/Home.jsx`): Hero (violet: eyebrow, the plain promise headline with a script word, two CTAs,
+  a 3D stack of real product screens + phone with tag badges, then a black band scrolling the service
+  names), Services (bento cards, each with a real product screen from `services[].example`), Audiences
+  (black: founders vs established businesses), Work (the live products as stacked case-study cards),
+  Facts (violet), Process (six steps; `id="process"`), WhyUs (principles), Testimonials (hidden while
+  empty), TechStack (black), Faq (accordion). The footer is on every page: a violet "Let's talk" CTA slab
+  (giant grunge `cta.giant`, script across it, K marks) above a black link footer.
+- Inner pages open on `layout/PageHeader.jsx` (violet slab, eyebrow, title + script accent, lead, optional
+  `.jump` chips; `tall` for landing-style pages, not where a form follows). /services: one detail block per
+  service (real screen, summary, benefits, deliverables, ideal for, CTA), Process, Faq. /work: case
+  studies (`Projects`), the screen gallery (`ScreenGallery`), product lines (`products`). /about: story,
+  Facts, WhyUs, Process (`/about#process` is the nav's "Process"), TechStack. /contact: details, "what
+  happens next" and the form; `?topic=` preselects the topic. `/products` redirects to `/work` (client side
+  and in `vercel.json`), keeping the hash. Page copy is `servicesPage`, `workPage`, `aboutPage`,
+  `contactPage` in `content/`.
+- Header: transparent black-on-violet while `is-top` (every page opens on violet; the logo's slash turns
+  cream via `--logo-slash`), a floating glass pill once scrolled. Nav links to a `#section` never show as
+  the active page (`NavItem`). Below 1000px the burger opens a violet full-screen menu.
 - Product media (`src/assets/media`, `gallery`, `products/*-mobile-*`) is captured from the live sites.
 
 ## Architecture
@@ -88,13 +93,13 @@ inside `AnimatePresence`; Home is in the main bundle, all other pages are `React
 - **Lenis** (`layout/SmoothScroll.jsx`) smooth-scrolls the native document and is driven by GSAP's
   ticker, calling `ScrollTrigger.update` on scroll. The instance is shared via `lenisContext.js`
   (`useLenis()`); it is `null` for reduced-motion users, so always handle the no-Lenis path.
-- **GSAP ScrollTrigger** (`lib/gsap.js` registers the plugin) is used only for scrubbed/pinned work:
-  the Intro word scrub and the pinned horizontal Approach timeline (desktop, `gsap.matchMedia`).
+- **GSAP ScrollTrigger** (`lib/gsap.js` registers the plugin) is used only in `Process`: it lights each step
+  as it crosses the middle of the screen and scrubs the line joining them (phones/tablets).
 - **Framer Motion** does reveals (`ui/Reveal.jsx`: `SplitText` reveals display text word by word — letter by
   letter for a single word — tied to the scroll position via `useScroll`, so it follows Lenis' glide;
   `.script` text is written on the same way; `animateOnMount` eases headlines already on screen at load;
-  `Mixed` uses it; `Reveal` fades blocks up), parallax via `useScroll`,
-  page/menu transitions and the velocity gallery. `MotionConfig
+  `Mixed` uses it; `Reveal` fades blocks up), parallax via `useScroll` (hero stage, case studies), the
+  stacked Work cards, the hero's pointer tilt, page/menu transitions and the velocity gallery. `MotionConfig
   reducedMotion="user"` is set globally, but hand-rolled loops (rAF, `useAnimationFrame`, video
   autoplay) must check `usePrefersReducedMotion()` themselves, and CSS marquees stop under a
   `prefers-reduced-motion` media query.
@@ -107,7 +112,7 @@ inside `AnimatePresence`; Home is in the main bundle, all other pages are `React
 `PageTransition` resets scroll on route change and resolves `#hash` targets by retrying until the lazy
 route has rendered, then calls `lenis.resize()` and `ScrollTrigger.refresh()`. Anchor offsets come only
 from CSS `scroll-margin-top` (Lenis honours it) — don't add a second offset in JS. After layout changes
-that affect height, `ScrollTrigger.refresh()` is needed for pinned sections to stay aligned.
+that affect height, `ScrollTrigger.refresh()` is needed for scroll-triggered sections to stay aligned.
 
 ### Media
 
@@ -116,14 +121,15 @@ only while ≥20% visible and the tab is visible, uses the 360p encode on phones
 reduced-motion/Save-Data users, and always renders a pause/play button (WCAG 2.2.2). The site uses the normal system
 cursor (no custom cursor or cursor bubble). Images render through
 `media/Picture.jsx` (AVIF + WebP `srcset`s) from the sets that `responsive()` in `content/media.js` builds
-via `import.meta.glob`. The /products gallery data lives in `content/gallery.js` so it stays out of the
-main bundle.
+via `import.meta.glob`. `visuals/ProductShot.jsx` frames a product's recording or screenshot as a browser
+window (`image`/`alt` show another real screen); `visuals/ServiceExample.jsx` shows a service's `example`
+— a screen from `content/gallery.js` (`screenByKey`) or phone screens from `phones` — captioned with the
+product it comes from.
 
 ### Sections and pages
 
-Home composes the sections in `components/sections/` in order and the inner pages reuse them. Section
-labels are plain text (no "01 —" numbering); only `Intro` and `Projects` take a `label` prop, for
-page-specific wording. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
+Home composes the sections in `components/sections/` in order and the inner pages reuse them (`Process`
+takes an `id`). Section labels are plain text in an `.eyebrow`, from the content files. `ui/Seo.jsx` updates the meta tags already present in `index.html` (which holds the
 crawler defaults and JSON-LD) instead of rendering new ones.
 
 ### Styling
@@ -131,6 +137,6 @@ crawler defaults and JSON-LD) instead of rendering new ones.
 Plain CSS, one file per component, imported by the component. Design tokens (colours, type scale,
 spacing, easing) are CSS custom properties in `styles/global.css`. `.section--paper` switches to the
 violet-tinted cream (`--bg-2`); use `rgba(var(--brand-rgb), a)` / `rgba(var(--text-rgb), a)` rather
-than hard-coded colour values. When two `.section`s on the same
+than hard-coded colour values. Inner-page styles live in `pages/pages.css`. When two `.section`s on the same
 background are adjacent, a rule in `global.css` drops the second one's top padding, so don't add
 per-pair spacing overrides.

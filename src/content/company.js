@@ -1,21 +1,33 @@
 /** Process, principles, technology stack and featured work. */
 
+export const processIntro = {
+  label: 'How we work',
+  title: ['A clear process,', { script: 'no surprises.' }],
+  lead: 'Six steps from the first conversation to a product that keeps improving. At every step you know what is happening, what comes next and what you get.',
+}
+
 export const process = [
-  { step: 'Discover', text: 'Understand business needs, users and constraints before a single line of code.' },
-  { step: 'Strategize', text: 'Define the product roadmap, architecture and the smallest release worth shipping.' },
-  { step: 'Design', text: 'Create intuitive user experiences and a design system engineering can build on.' },
-  { step: 'Develop', text: 'Engineer reliable solutions in short, reviewable iterations with automated tests.' },
-  { step: 'Launch', text: 'Deploy with CI/CD, monitor real usage and optimise what matters.' },
-  { step: 'Scale', text: 'Continuously improve features, performance and infrastructure as you grow.' },
+  { step: 'Discover', text: 'We learn your business, your customers and your goals before anything is designed.', gets: 'A clear brief' },
+  { step: 'Plan', text: 'We agree the scope, the timeline and the smallest first release worth launching.', gets: 'Written proposal' },
+  { step: 'Design', text: 'You see and click through the screens before development starts.', gets: 'Clickable prototype' },
+  { step: 'Build', text: 'We develop in short cycles and show you working progress along the way.', gets: 'Regular demos' },
+  { step: 'Launch', text: 'We test, deploy and set up analytics so you can see how it performs.', gets: 'A live product' },
+  { step: 'Grow', text: 'We support, market and improve it as your business grows.', gets: 'Ongoing support' },
 ]
 
+export const principlesIntro = {
+  label: 'Why Kurusa Labs',
+  title: ['Built like a product company,', { script: 'because we are one.' }],
+  lead: 'We run our own platforms, so we know what it takes to launch, support and grow software that real people rely on.',
+}
+
 export const principles = [
-  { title: 'Product-first mindset', text: 'We think in outcomes and users, not tickets. Every feature has to earn its place.' },
-  { title: 'Modern technology stack', text: 'Proven, well-supported tools chosen for the problem — never for the trend.' },
-  { title: 'Scalable architecture', text: 'Systems designed to carry tomorrow’s load without a rewrite.' },
-  { title: 'User-focused engineering', text: 'Performance, accessibility and clarity treated as engineering requirements.' },
-  { title: 'Reliable development', text: 'Code reviews, automated testing and transparent progress, every sprint.' },
-  { title: 'Long-term partnerships', text: 'We stay after launch — maintaining, improving and scaling what we build.' },
+  { icon: 'target', title: 'Focused on results', text: 'We think in customers and outcomes, not tickets. Every feature has to earn its place.' },
+  { icon: 'layers', title: 'Modern, proven technology', text: 'Well-supported tools chosen for your problem — never for the trend.' },
+  { icon: 'growth', title: 'Built to scale', text: 'Systems designed to carry tomorrow’s customers without a rewrite.' },
+  { icon: 'user', title: 'Designed for people', text: 'Fast, accessible and clear — treated as requirements, not extras.' },
+  { icon: 'shield', title: 'Reliable delivery', text: 'Code reviews, testing and transparent progress you can follow.' },
+  { icon: 'link', title: 'Long-term partners', text: 'We stay after launch — maintaining, improving and growing what we build.' },
 ]
 
 /**
@@ -23,6 +35,12 @@ export const principles = [
  * kurusalabs.in; the rest come from the redesign brief — keep only what you deliver with.
  * `group` drives the grouping on the Technology section.
  */
+export const techIntro = {
+  label: 'Technology',
+  title: ['Modern tools,', { script: 'chosen with care.' }],
+  lead: 'We use proven, well-supported technology so your product is fast, secure and easy to grow — and easy for any good team to maintain.',
+}
+
 export const technologies = [
   { name: 'React', group: 'Frontend' },
   { name: 'Next.js', group: 'Frontend' },
@@ -103,3 +121,32 @@ export const projects = [
     stack: ['Generative AI', 'Next.js', 'Cloud Storage', 'Serverless PDF'],
   },
 ]
+
+/** The /about page. */
+export const aboutPage = {
+  label: 'About us',
+  title: 'A studio that builds',
+  accent: 'its own products.',
+  lead: 'Kurusa Labs is a digital product studio in Patna, India. We design, build and run products of our own — and bring the same team and standards to your business.',
+  storyLabel: 'Who we are',
+  storyTitle: ['Owners’ thinking,', { script: 'studio craft.' }],
+  story: [
+    'We started by building products of our own. Influencer League, MangaDrifter and AiResumeCV are live today and used every day — designed, engineered and operated by our team.',
+    'Now we bring that experience to businesses: websites, mobile apps, web applications, custom software, AI and the marketing that brings people to them.',
+    'Because we run products ourselves, we think like owners — about cost, speed, security and what happens a year after launch, not just on launch day.',
+  ],
+}
+
+/** The /contact page. */
+export const contactPage = {
+  label: 'Contact',
+  title: 'Tell us about',
+  accent: 'your project.',
+  lead: 'A few lines about what you want to build or improve is enough. We reply within 24 hours with clear next steps — no jargon, no obligation.',
+  nextTitle: 'What happens next',
+  next: [
+    'We reply within 24 hours to understand your goals.',
+    'A short call to scope the work — free, with no obligation.',
+    'A written proposal with the scope, timeline and cost.',
+  ],
+}

@@ -5,16 +5,12 @@ import Seo from '../components/ui/Seo'
 import PageHeader from '../components/layout/PageHeader'
 import { EASE } from '../lib/motion'
 import { contact, socials } from '../content/site'
+import { contactPage as copy } from '../content/company'
 import { products } from '../content/products'
 import { services } from '../content/services'
 import './pages.css'
 
-const TOPICS = [
-  'New product',
-  ...products.map((p) => p.name),
-  ...services.map((s) => s.title),
-  'Something else',
-]
+const TOPICS = ['New product', ...services.map((s) => s.title), ...products.map((p) => p.name), 'Something else']
 const uniqueTopics = [...new Set(TOPICS)]
 
 function validate(values) {
@@ -119,13 +115,11 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact" description="Start a project with Kurusa Labs. Tell us about your product, platform or idea." />
-      <PageHeader
-        label="Contact"
-        title="Have an idea?"
-        accent="Let’s engineer it."
-        lead="Tell us what you are building. We read every message and reply with clear next steps."
+      <Seo
+        title="Contact"
+        description="Start a project with Kurusa Labs. Tell us about your website, app, software or marketing needs — we reply within 24 hours."
       />
+      <PageHeader label={copy.label} title={copy.title} accent={copy.accent} lead={copy.lead} />
 
       <section className="section contact" aria-label="Contact form">
         <div className="container contact__grid">
@@ -167,14 +161,20 @@ export default function Contact() {
                 </ul>
               </div>
             )}
-            <ol className="contact__steps">
-              <li><span>01</span>We reply to discuss your goals.</li>
-              <li><span>02</span>A short discovery call to scope the work.</li>
-              <li><span>03</span>A clear proposal with timeline and approach.</li>
-            </ol>
+            <div className="contact__next">
+              <h2 className="contact__h">{copy.nextTitle}</h2>
+              <ol className="contact__steps">
+                {copy.next.map((step, i) => (
+                  <li key={step}>
+                    <span aria-hidden="true">{i + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
           </aside>
 
-          <div className="contact__panel">
+          <div className="contact__panel card">
             <AnimatePresence mode="wait">
               {status === 'sent' || status === 'mailto' ? (
                 <motion.div

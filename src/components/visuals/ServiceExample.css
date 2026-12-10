@@ -1,0 +1,72 @@
+/* Fills its (positioned) panel: the screen centred, or peeking from the top */
+.ex {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 7% 8% 14%;
+}
+.ex__window {
+  width: 100%;
+  transition: transform 0.8s var(--ease-out);
+}
+.ex--peek {
+  place-items: start center;
+  padding: 7% 8% 0;
+}
+
+/* Two phone screens, the second set lower */
+.ex__phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6%;
+  width: 100%;
+  transition: transform 0.8s var(--ease-out);
+}
+.ex__phone {
+  width: 34%;
+  max-width: 190px;
+}
+.ex__phone:nth-child(2) {
+  margin-top: 9%;
+}
+
+/* Where the screen comes from */
+.ex__cap {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ex__cap span {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Cards lift the screen slightly on hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, .ex-host):hover .ex__window,
+  :is(a, .ex-host):hover .ex__phones {
+    transform: translateY(-3%);
+  }
+}

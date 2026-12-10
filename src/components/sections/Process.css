@@ -1,0 +1,110 @@
+.process__body {
+  position: relative;
+}
+/* The line joining the steps, drawn with the scroll (phones and tablets) */
+.process__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(clamp(1.25rem, 1rem + 1vw, 2rem) + 1.6rem - 1px);
+  z-index: 1;
+  width: 2px;
+  background: var(--line-strong);
+}
+.process__line span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 50% 0;
+}
+.process__list {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.5rem 1.25rem;
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  transition:
+    border-color 0.5s,
+    box-shadow 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+.step__num {
+  position: relative;
+  z-index: 2;
+  grid-row: span 3;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-mute);
+  transition:
+    background-color 0.5s,
+    color 0.5s,
+    border-color 0.5s;
+}
+.step__text {
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+.step__gets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.step__gets span {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.step.is-active {
+  border-color: rgba(var(--brand-rgb), 0.5);
+  box-shadow: var(--shadow-2);
+}
+.step.is-active .step__num {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+/* Desktop: three to a row, the number on top; no joining line */
+@media (min-width: 900px) {
+  .process__line {
+    display: none;
+  }
+  .process__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .step {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    padding: 2rem;
+  }
+  .step__num {
+    grid-row: auto;
+    margin-bottom: 0.75rem;
+  }
+  .step.is-active {
+    transform: translateY(-6px);
+  }
+}

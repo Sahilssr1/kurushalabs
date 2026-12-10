@@ -1,0 +1,30 @@
+.testimonials__list {
+  display: grid;
+  gap: 1.25rem;
+}
+.quote {
+  display: grid;
+  gap: 1.5rem;
+  height: 100%;
+  padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+}
+.quote blockquote p {
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.5;
+}
+.quote figcaption {
+  display: grid;
+  gap: 0.2rem;
+  align-self: end;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.quote figcaption span {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+@media (min-width: 800px) {
+  .testimonials__list {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}

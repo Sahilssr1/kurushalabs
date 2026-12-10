@@ -1,9 +1,0 @@
-.statement {
-  padding-block: clamp(6rem, 4rem + 8vw, 12rem);
-}
-.statement__text {
-  max-width: 22ch;
-  margin-inline: auto;
-  text-align: center;
-  font-size: var(--fs-display);
-}

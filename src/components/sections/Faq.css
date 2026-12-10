@@ -1,0 +1,114 @@
+.faq__grid {
+  display: grid;
+  gap: 0.5rem;
+}
+.faq .section-head {
+  grid-template-columns: none;
+  margin-bottom: 2rem;
+}
+.faq .section-head__aside {
+  justify-self: start;
+}
+
+.faq__list {
+  border-top: 1px solid var(--line-strong);
+}
+.faq__item {
+  border-bottom: 1px solid var(--line-strong);
+}
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding-block: 1.4rem;
+  text-align: left;
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: color 0.3s;
+}
+.faq__q:hover {
+  color: var(--accent);
+}
+/* Plus that turns into a minus */
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition:
+    background-color 0.4s,
+    border-color 0.4s;
+}
+.faq__icon::before,
+.faq__icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.85rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s var(--ease-out);
+}
+.faq__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq__item.is-open .faq__icon {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+.faq__item.is-open .faq__icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* Height animates via grid rows; a closed answer is hidden from everyone */
+.faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.5s var(--ease-out),
+    visibility 0s 0.5s;
+}
+.faq__a > div {
+  overflow: hidden;
+}
+.faq__a p {
+  max-width: 62ch;
+  padding-bottom: 1.5rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+.faq__item.is-open .faq__a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.5s var(--ease-out),
+    visibility 0s;
+}
+
+@media (min-width: 1000px) {
+  .faq__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: 5rem;
+    align-items: start;
+  }
+  .faq__head {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq__a,
+  .faq__item.is-open .faq__a {
+    transition: none;
+  }
+}

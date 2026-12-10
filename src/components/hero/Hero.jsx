@@ -1,77 +1,149 @@
-import { motion } from 'framer-motion'
-import { LogoMark } from '../ui/Logo'
-import Picture from '../media/Picture'
-import { SplitText } from '../ui/Reveal'
+import { useRef } from 'react'
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import Button from '../ui/Button'
+import Mixed from '../ui/Mixed'
+import ProductShot from '../visuals/ProductShot'
+import PhoneFrame from '../media/PhoneFrame'
+import { useHoverMotion, usePrefersReducedMotion } from '../../hooks/useMedia'
 import { EASE } from '../../lib/motion'
-import { company, hero } from '../../content/site'
-import { project, shots } from '../../content/media'
+import { hero } from '../../content/site'
+import { services } from '../../content/services'
+import { project, phones } from '../../content/media'
 import './Hero.css'
 
-const rise = (delay, y = 40) => ({
+const rise = (delay, y = 24) => ({
   initial: { opacity: 0, y },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 1.1, ease: EASE, delay },
+  transition: { duration: 1, ease: EASE, delay },
 })
 
+const CARDS = ['back', 'mid', 'front']
+
 /*
- * The cover: a violet slab with one giant worn-print word, a script line
- * written across it, small poster labels in the corners and along the edges,
- * and the K mark standing in black at the bottom right like a silhouette,
- * cropped by the bottom edge.
+ * The cover: a violet slab that says plainly what the studio does, with two
+ * calls to action, and a 3D stage of real product screens that tilts gently
+ * toward the pointer. A black band of services runs along the bottom.
  */
 export default function Hero() {
-  const latest = project(hero.latest.project)
-  const shot = shots[hero.latest.project]
+  const root = useRef(null)
+  const hover = useHoverMotion()
+  const reduced = usePrefersReducedMotion()
+
+  // Pointer tilt (mouse users only), eased with springs.
+  const px = useMotionValue(0)
+  const py = useMotionValue(0)
+  const spring = { stiffness: 90, damping: 18, mass: 0.6 }
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-20, -6]), spring)
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [12, 2]), spring)
+
+  // The stage drifts up and flattens as the hero scrolls away.
+  const { scrollYProgress } = useScroll({ target: root, offset: ['start start', 'end start'] })
+  const stageY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%'])
+
+  const onMove = (e) => {
+    if (!hover || !root.current) return
+    const r = root.current.getBoundingClientRect()
+    px.set((e.clientX - r.left) / r.width - 0.5)
+    py.set((e.clientY - r.top) / r.height - 0.5)
+  }
+  const onLeave = () => {
+    px.set(0)
+    py.set(0)
+  }
+
+  const stage = hero.stage.map(project).filter(Boolean)
+  const phone = phones[stage[stage.length - 1]?.slug]
 
   return (
-    <section className="hero section--brand grain" aria-labelledby="hero-title">
-      <div className="hero__corners container" aria-hidden="true">
-        <span>{hero.corners[0]}</span>
-        <span className="hero__year">Est. {company.founded}</span>
-        <span>{hero.corners[1]}</span>
+    <section
+      ref={root}
+      className="hero section--brand grain"
+      aria-labelledby="hero-title"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
+      <div className="container hero__grid">
+        <div className="hero__copy">
+          <motion.p className="eyebrow" {...rise(0.15, 12)}>
+            {hero.eyebrow}
+          </motion.p>
+          <h1 id="hero-title" className="h1 hero__title">
+            <Mixed parts={hero.title} animateOnMount delay={0.2} />
+          </h1>
+          <motion.p className="lead hero__lead" {...rise(0.6)}>
+            {hero.lead}
+          </motion.p>
+          <motion.div className="hero__actions" {...rise(0.75)}>
+            <Button to={hero.primary.to}>{hero.primary.label}</Button>
+            <Button to={hero.secondary.to} variant="ghost">
+              {hero.secondary.label}
+            </Button>
+          </motion.div>
+        </div>
+
+        <motion.div className="hero__stage" style={reduced ? undefined : { y: stageY }} aria-hidden="true">
+          <motion.div
+            className="hero__rig"
+            style={hover ? { rotateX, rotateY } : { rotateX: 7, rotateY: -13 }}
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}
+          >
+            {stage.map((p, i) => (
+              <div key={p.slug} className={`hero__card hero__card--${CARDS[i]}`}>
+                <motion.div className="hero__float" {...rise(0.45 + i * 0.15, 60)}>
+                  <ProductShot
+                    slug={p.slug}
+                    title={p.title}
+                    domain={p.domain}
+                    still
+                    priority={i === stage.length - 1}
+                    sizes="(min-width: 1000px) 32vw, 70vw"
+                  />
+                </motion.div>
+              </div>
+            ))}
+            {phone && (
+              <div className="hero__card hero__card--phone">
+                <motion.div className="hero__float" {...rise(0.95, 80)}>
+                  <PhoneFrame image={phone} alt="" />
+                </motion.div>
+              </div>
+            )}
+            {hero.badges.map((b, i) => (
+              <span key={b} className={`hero__badge-pos hero__badge-pos--${i + 1}`}>
+                <motion.span
+                  className="hero__badge"
+                  initial={{ opacity: 0, scale: 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, ease: EASE, delay: 1.1 + i * 0.12 }}
+                >
+                  {b}
+                </motion.span>
+              </span>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
 
-      <h1 id="hero-title" className="hero__title">
-        <SplitText text={hero.giant} className="hero__giant grunge" animateOnMount delay={0.15} />
-        <motion.span
-          className="script hero__script"
-          initial={{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
-          transition={{ duration: 1.6, ease: EASE, delay: 0.6 }}
-        >
-          {hero.script}
-        </motion.span>
-      </h1>
-
-      <ul className="hero__edges" aria-hidden="true">
-        {hero.edges.map((e) => (
-          <li key={e}>{e}</li>
-        ))}
-      </ul>
-
-      <div className="hero__bottom">
-        <motion.p className="hero__lead" {...rise(0.8, 20)}>
-          {hero.lead}
-        </motion.p>
-        {latest && (
-          <motion.a className="hero__latest section--ink section--keep" href={latest.url} target="_blank" rel="noopener noreferrer" {...rise(0.95, 20)}>
-            <span className="hero__latest-label">{hero.latest.label}</span>
-            {shot && (
-              <span className="hero__latest-img mono">
-                <Picture image={shot} sizes="192px" alt="" />
-              </span>
-            )}
-            <span className="hero__latest-name">{latest.title}</span>
-            <span className="hero__latest-kind">
-              {latest.kind} · {latest.domain}
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </span>
-          </motion.a>
-        )}
-        {/* In the layout (not floating), so the headline and card can never run into it */}
-        <motion.div className="hero__mark" aria-hidden="true" {...rise(0.4, 120)}>
-          <LogoMark mono />
-        </motion.div>
+      <div className="hero__band section--ink">
+        <div className="marquee">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              className="marquee__group"
+              aria-label={copy === 0 ? 'Our services' : undefined}
+              aria-hidden={copy > 0 || undefined}
+            >
+              {services.map((s) => (
+                <li key={s.slug}>
+                  {s.title}
+                  <span aria-hidden="true">✦</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
   )

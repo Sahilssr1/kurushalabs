@@ -12,6 +12,11 @@ import { useLenis } from './lenisContext'
 import { EASE } from '../../lib/motion'
 import './Header.css'
 
+/* Page links show the active state; links to a section of a page (#hash) never do. */
+function NavItem({ to, ...rest }) {
+  return to.includes('#') ? <Link to={to} {...rest} /> : <NavLink to={to} end {...rest} />
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -78,7 +83,7 @@ export default function Header() {
         animate={{ y: hidden && !open ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <div className="header__inner container">
+        <div className="header__inner">
           <Link to="/" className="header__brand" aria-label="Kurusa Labs — home">
             <Logo decorative />
           </Link>
@@ -87,9 +92,9 @@ export default function Header() {
             <ul>
               {navigation.map((item) => (
                 <li key={item.to}>
-                  <NavLink to={item.to} end={!item.to.includes('#')} className="header__link">
+                  <NavItem to={item.to} className="header__link">
                     <span data-text={item.label}>{item.label}</span>
-                  </NavLink>
+                  </NavItem>
                 </li>
               ))}
             </ul>
@@ -98,7 +103,7 @@ export default function Header() {
           <div className="header__actions">
             <ThemeToggle />
             <Button to="/contact" variant="brand" className="btn--small header__cta">
-              Start a Project
+              Let’s talk
             </Button>
             <button
               ref={toggleRef}
@@ -144,10 +149,10 @@ export default function Header() {
                         exit={{ y: '-110%', transition: { duration: 0.35, ease: EASE } }}
                         transition={{ duration: 0.7, ease: EASE, delay: 0.15 + i * 0.05 }}
                       >
-                        <NavLink to={item.to} end={!item.to.includes('#')} className="menu__link">
+                        <NavItem to={item.to} className="menu__link">
                           <span className="menu__index">0{i + 1}</span>
                           {item.label}
-                        </NavLink>
+                        </NavItem>
                       </motion.div>
                     </li>
                   ),
@@ -165,7 +170,7 @@ export default function Header() {
                 {projects.map((p) => (
                   <li key={p.slug}>
                     <a className="menu__product section--ink section--keep" href={p.url} target="_blank" rel="noopener noreferrer">
-                      <span className="menu__thumb mono">
+                      <span className="menu__thumb">
                         <Picture image={shots[p.slug]} sizes="160px" alt="" />
                       </span>
                       <span className="menu__pname">{p.title}</span>

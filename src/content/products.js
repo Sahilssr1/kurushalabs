@@ -8,8 +8,7 @@
  *
  * To feature a real product, add an object with the same shape and set
  * `name` to the product's name, `category` to its product line and `href`
- * to its own page or website. `visual` picks one of the illustrations in
- * src/components/visuals/ProductVisual.jsx.
+ * to its own page or website.
  */
 
 export const products = [
@@ -22,7 +21,6 @@ export const products = [
     description:
       'Multi-tenant platforms with subscription billing, role-based access and dashboards — engineered to grow from first customer to thousands.',
     capabilities: ['Multi-tenancy', 'Billing & plans', 'Admin consoles', 'Usage analytics'],
-    visual: 'saas',
   },
   {
     slug: 'ai-products',
@@ -33,7 +31,6 @@ export const products = [
     description:
       'Products with intelligence built into the core: assistants, document understanding, search and prediction that work on real business data.',
     capabilities: ['LLM integration', 'RAG pipelines', 'Classification', 'Agents & copilots'],
-    visual: 'ai',
   },
   {
     slug: 'web-applications',
@@ -44,7 +41,6 @@ export const products = [
     description:
       'Fast, accessible web applications with real-time interfaces, clean architecture and performance budgets set from the first sprint.',
     capabilities: ['React & Next.js', 'Realtime data', 'Progressive web apps', 'SEO-ready'],
-    visual: 'web',
   },
   {
     slug: 'mobile-applications',
@@ -53,7 +49,6 @@ export const products = [
     description:
       'Native-quality iOS and Android apps from a shared codebase, with offline support, push notifications and store-ready releases.',
     capabilities: ['iOS & Android', 'Offline-first', 'Push & deep links', 'Store releases'],
-    visual: 'mobile',
   },
   {
     slug: 'business-automation',
@@ -62,7 +57,6 @@ export const products = [
     description:
       'Workflow engines that remove repetitive work — approvals, document flows, notifications and integrations running on their own.',
     capabilities: ['Workflow engines', 'Integrations', 'Scheduled jobs', 'Audit trails'],
-    visual: 'automation',
   },
   {
     slug: 'custom-software',
@@ -71,21 +65,25 @@ export const products = [
     description:
       'Purpose-built software for the processes off-the-shelf tools cannot handle — designed around how your team actually works.',
     capabilities: ['Domain modelling', 'Internal tools', 'Legacy modernisation', 'Secure by design'],
-    visual: 'custom',
   },
 ]
 
-/** Copy for the /products page. */
-export const productsPage = {
-  label: 'Products',
-  title: 'Products we design,',
-  accent: 'build and operate.',
-  lead: 'Kurusa Labs builds products across six product lines. Each is engineered as a long-lived platform — designed for real users, run on scalable infrastructure and improved continuously.',
-  liveTitle: ['Live products,', { script: 'built in-house.' }],
-  liveLead: 'Platforms we designed, engineered and operate ourselves — the same product discipline we bring to every client engagement.',
+/** Copy for the /work page and the home page work section. */
+export const workPage = {
+  label: 'Our work',
+  title: 'Products we built',
+  accent: 'and still run.',
+  lead: 'We design, engineer and operate our own platforms. They are live, used every day — and the best proof of what we can build for you.',
+  homeLabel: 'Selected work',
+  homeTitle: ['Real products,', { script: 'live today.' }],
+  homeLead: 'We don’t just build for clients — we build and run our own platforms. Open them, use them, and judge the quality yourself.',
+  caseLabel: 'Case studies',
+  caseTitle: ['Three products,', { script: 'in detail.' }],
+  caseLead: 'What each product does, the problem it solves and how we built it. Each one is live — visit it and try it yourself.',
   galleryLabel: 'Inside the products',
   galleryTitle: ['Screens from', { script: 'production.' }],
   galleryLead: 'Real interfaces from Influencer League, MangaDrifter and AiResumeCV — captured from the live products, not mock-ups.',
-  linesTitle: ['Product', { script: 'lines' }],
-  linesLead: 'The six product lines we design and engineer — for our own portfolio and for clients.',
+  linesLabel: 'What we can build for you',
+  linesTitle: ['Your product,', { script: 'our playbook.' }],
+  linesLead: 'The same experience, applied to your business. These are the kinds of products we design and build for clients.',
 }

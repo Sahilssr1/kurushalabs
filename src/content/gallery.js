@@ -1,6 +1,6 @@
 /**
- * Desktop screens from inside the products, for the Products page gallery band.
- * Kept apart from media.js so these URLs load only with that page.
+ * Desktop screens from inside the live products: the /work gallery band and
+ * the real examples on the service cards (`screenByKey`).
  */
 import { project, responsive } from './media'
 
@@ -10,6 +10,7 @@ const screen = (key, slug, page) => ({
   key,
   page,
   product: project(slug)?.title,
+  domain: project(slug)?.domain,
   img: responsive(files, `../assets/gallery/${key}`, [480, 960], 960, 540),
 })
 
@@ -29,3 +30,5 @@ export const screens = [
     screen('md-trending', 'mangadrifter', 'Trending & latest'),
   ],
 ]
+
+export const screenByKey = Object.fromEntries(screens.flat().map((s) => [s.key, s]))

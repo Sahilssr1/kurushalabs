@@ -1,0 +1,42 @@
+.facts .section-head .h2 {
+  max-width: 18ch;
+}
+.facts__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--line);
+}
+.facts__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 0.8rem + 1.6vw, 2.25rem);
+  background: rgba(var(--brand-rgb), 0.96);
+  backdrop-filter: blur(4px);
+}
+.facts__value {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 2rem + 4vw, 6.4rem);
+  line-height: 0.9;
+  color: var(--cream);
+}
+.facts__suffix {
+  font-size: 0.55em;
+  margin-left: 0.05em;
+}
+.facts__label {
+  max-width: 24ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .facts__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

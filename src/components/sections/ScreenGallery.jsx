@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform, useVelocity, wrap } from 'framer-motion'
 import Picture from '../media/Picture'
-import { Reveal } from '../ui/Reveal'
-import Mixed from '../ui/Mixed'
+import SectionHead from '../ui/SectionHead'
 import { usePrefersReducedMotion } from '../../hooks/useMedia'
 import { screens } from '../../content/gallery'
-import { productsPage } from '../../content/products'
+import { workPage } from '../../content/products'
 import './ScreenGallery.css'
 
 // Two copies loop seamlessly because one copy (5 cards) is always wider than the viewport.
@@ -85,19 +84,9 @@ function Rows() {
 export default function ScreenGallery() {
   const reduced = usePrefersReducedMotion()
   return (
-    <section className="section section--ink gal grain" aria-labelledby="gallery-title">
+    <section className="section section--ink section--glow gal" aria-labelledby="gallery-title">
       <div className="container">
-        <div className="section-head section-head--center">
-          <div className="section-head__title">
-            <p className="label">{productsPage.galleryLabel}</p>
-            <Reveal as="h2" id="gallery-title" className="h2">
-              <Mixed parts={productsPage.galleryTitle} />
-            </Reveal>
-          </div>
-          <Reveal as="p" className="lead" delay={0.2}>
-            {productsPage.galleryLead}
-          </Reveal>
-        </div>
+        <SectionHead id="gallery-title" label={workPage.galleryLabel} title={workPage.galleryTitle} lead={workPage.galleryLead} />
       </div>
 
       {reduced ? (
