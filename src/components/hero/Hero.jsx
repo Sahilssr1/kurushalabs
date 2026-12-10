@@ -22,7 +22,9 @@ const CARDS = ['back', 'mid', 'front']
 /*
  * The cover: a violet slab that says plainly what the studio does, with two
  * calls to action, and a 3D stage of real product screens that tilts gently
- * toward the pointer. A black band of services runs along the bottom.
+ * toward the pointer. A black band of services runs along the bottom. The
+ * whole cover, band included, fits the first screen at every size: type is
+ * sized by the screen's width and height, and the stage takes the space left.
  */
 export default function Hero() {
   const root = useRef(null)
@@ -64,9 +66,6 @@ export default function Hero() {
     >
       <div className="container hero__grid">
         <div className="hero__copy">
-          <motion.p className="eyebrow" {...rise(0.15, 12)}>
-            {hero.eyebrow}
-          </motion.p>
           <h1 id="hero-title" className="h1 hero__title">
             <Mixed parts={hero.title} animateOnMount delay={0.2} />
           </h1>

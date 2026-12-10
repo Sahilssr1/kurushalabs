@@ -1,37 +1,44 @@
-/* The cover: violet slab, clear promise on the left, 3D product stage right */
+/*
+ * The cover fills exactly the first screen, services band included, at every
+ * size. The headline, lead and buttons are sized by the screen's width *and*
+ * height; the 3D stage takes whatever space is left (a size container), and
+ * steps aside on screens too short for it.
+ */
 .hero {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: max(100svh, 680px);
-  padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 3vw, 4rem));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 .hero__grid {
-  flex: 1;
   display: grid;
-  align-items: center;
-  gap: clamp(2.5rem, 1rem + 4vw, 4rem);
-  padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(1rem, 3svh, 2.5rem);
+  padding-top: calc(var(--header-h) + clamp(0.5rem, 2.5svh, 2.5rem));
+  padding-bottom: clamp(1rem, 3svh, 2.5rem);
 }
 .hero__copy {
   position: relative;
   z-index: 2;
   display: grid;
   justify-items: start;
-  gap: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  align-content: center;
+  gap: clamp(0.85rem, 2.4svh, 1.75rem);
 }
-.hero__title {
+.hero .hero__title {
   max-width: 13ch;
-  font-size: clamp(3rem, 1rem + 5.4vw, 6.8rem);
+  font-size: clamp(2.2rem, min(1rem + 6vw, 10.5svh), 6.8rem);
 }
 .hero__title .script {
   font-size: 1.15em;
   margin-inline: 0.05em 0.1em;
 }
-.hero__lead {
+.hero .hero__lead {
   max-width: 50ch;
   color: var(--text);
+  font-size: clamp(0.95rem, min(0.85rem + 0.5vw, 2.4svh), 1.3rem);
 }
 .hero__actions {
   display: flex;
@@ -43,16 +50,25 @@
 .hero__stage {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 640px;
-  justify-self: center;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
   perspective: 1600px;
   pointer-events: none;
 }
+/* As large as the space allows, keeping its shape */
 .hero__rig {
   position: relative;
+  width: min(100cqw, 112cqh, 640px);
   aspect-ratio: 1 / 0.86;
   transform-style: preserve-3d;
+}
+/* Too little room left for the screens to read: leave the space empty */
+@container (max-height: 140px) {
+  .hero__rig {
+    display: none;
+  }
 }
 .hero__card {
   position: absolute;
@@ -175,25 +191,33 @@
 }
 
 /* ---------- Layouts ---------- */
-@media (min-width: 1000px) {
+/* Side by side: desktops, and phones or tablets held sideways */
+@media (min-width: 1000px), (orientation: landscape) and (min-width: 640px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: 1fr;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
   }
   .hero__stage {
-    justify-self: end;
+    height: 100%;
   }
 }
-@media (max-width: 999px) {
-  .hero__stage {
-    max-width: 560px;
-  }
-}
+/* Phones: tighter buttons so both sit on one row */
 @media (max-width: 599px) {
-  .hero__title {
-    font-size: clamp(2.6rem, 1rem + 8.6vw, 3.6rem);
+  .hero .hero__title {
+    font-size: clamp(2rem, min(1rem + 8.6vw, 6svh), 3.6rem);
+  }
+  .hero__actions {
+    gap: 0.5rem;
   }
   .hero__actions .btn {
     flex: 1 1 auto;
+    min-height: 46px;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  .hero__band {
+    padding-block: 0.7rem;
   }
   .hero__badge {
     font-size: 0.72rem;
@@ -203,9 +227,37 @@
     left: -2%;
   }
 }
-/* Short landscape screens: let the hero grow with its content */
-@media (max-height: 620px) and (orientation: landscape) {
-  .hero {
-    min-height: 0;
+/* Short landscape screens (phones held sideways): wider, shorter headline */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero__grid {
+    padding-top: var(--header-h);
+    padding-bottom: 0.75rem;
+  }
+  .hero__copy {
+    gap: 0.7rem;
+  }
+  .hero .hero__title {
+    max-width: 20ch;
+    font-size: clamp(1.75rem, 8.5svh, 3rem);
+  }
+  .hero .hero__lead {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .hero__actions .btn {
+    min-height: 42px;
+    padding: 0.4rem 0.7rem 0.4rem 1rem;
+    font-size: 0.85rem;
+  }
+  .hero__band {
+    padding-block: 0.55rem;
+  }
+  .hero__band li {
+    font-size: 1rem;
+  }
+  /* keep the top badge clear of the header buttons */
+  .hero__badge-pos--1 {
+    top: 18%;
+    right: 2%;
   }
 }

@@ -54,7 +54,6 @@ export const navigation = [
  * signature script face; plain strings are set in the condensed display caps.
  */
 export const hero = {
-  eyebrow: 'Digital product studio · Patna, India',
   title: ['Websites, apps & software that', { script: 'grow' }, 'your business'],
   lead: 'We design, build and market websites, mobile apps, web applications, custom software and AI solutions — one accountable team from the first idea to launch and beyond.',
   primary: { label: 'Start a project', to: '/contact' },
